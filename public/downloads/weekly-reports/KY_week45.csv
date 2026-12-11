@@ -1,0 +1,7 @@
+﻿Record-ID,Visit date,Patient ID,Full Name,Sex,Age,Site,Service type
+KY-45-01,02/11/2026,430718265,Nour Hamdan,Female,23,Site C – Khan Younis,Antenatal care
+KY-45-02,03/11/2026,816402937,yousef radi,M,31,Site D – Khan Younis,Wound care
+KY-45-03,04/11/2026,862039471,Rania  Zaqout,F,1,Site C – Khan Younis,Child health (<5)
+KY-45-04,04/11/2026,862039471,Rania Zaqout,F,1,Site C – Khan Younis,Child health (<5)
+KY-45-05,06/11/2026,408173526,adel FARRA,Male,45,Site D – Khan Younis,Referral only
+KY-45-06,08/11/2026,839260154,Mariam Tafesh,Female,68,Site C – Khan Younis,NCD follow-up

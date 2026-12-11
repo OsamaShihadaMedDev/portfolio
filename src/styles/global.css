@@ -1,0 +1,368 @@
+@import '@fontsource-variable/archivo/wdth.css';
+
+/* Report-navy ink on paper, one working blue, white sheets with 1px rules. */
+:root {
+  --paper: #fbfbf9;
+  --sheet: #ffffff;
+  --rule: #cfd7df;
+  --rule-strong: #14263a;
+
+  --ink: #13202d;
+  --ink-2: #3b4957;
+  --ink-3: #56636f;
+
+  --navy: #14263a;
+  --navy-2: #1e3550;
+  --on-navy: #ffffff;
+  --on-navy-2: #b9c8d8;
+
+  --blue: #1d5c9e;
+  --blue-wash: #e8f0f8;
+
+
+  --font: 'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif;
+
+  --wrap: 76rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 4.5rem;
+  color-scheme: light;
+  scrollbar-color: #9aa8b6 var(--paper);
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-stretch: 100%;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--blue);
+  color: #fff;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-stretch: 78%;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+  color: var(--navy);
+}
+
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* A measurement frame: date, window, n. Small, condensed, never a heading label. */
+.frame {
+  font-stretch: 85%;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  letter-spacing: 0.01em;
+}
+
+/* A sheet: a white page laid on the chart paper. */
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+}
+
+/* Page sections */
+.section {
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+.section > .wrap > h2,
+.section-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  max-width: 30ch;
+  margin-bottom: 0.6rem;
+}
+
+/* Prose measure */
+.prose {
+  max-width: 68ch;
+}
+.prose h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  margin: 2.6rem 0 0.7rem;
+}
+.prose h3 {
+  font-size: 1.25rem;
+  margin: 1.8rem 0 0.4rem;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.2rem;
+  margin: 0 0 1em;
+}
+.prose li {
+  margin-bottom: 0.35rem;
+}
+
+/* Buttons: square, ruled, navy. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  font-family: var(--font);
+  font-stretch: 85%;
+  font-weight: 650;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  padding: 0.55rem 1.15rem;
+  border: 1.5px solid var(--navy);
+  border-radius: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+.btn.primary {
+  background: var(--navy);
+  color: var(--on-navy);
+}
+.btn.primary:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.btn.ghost {
+  background: var(--sheet);
+  color: var(--navy);
+}
+.btn.ghost:hover {
+  background: var(--blue-wash);
+}
+
+/* Report data table */
+.table-scroll {
+  overflow-x: auto;
+}
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+table.data th {
+  text-align: left;
+  font-stretch: 85%;
+  font-weight: 650;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  padding: 0.55rem 1rem 0.55rem 0;
+  border-bottom: 2px solid var(--rule-strong);
+  vertical-align: bottom;
+}
+table.data td {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+table.data td.num,
+table.data th.num {
+  text-align: right;
+}
+
+/* ---------- Standard sections: heading in the margin, content beside it ---------- */
+/* One heading per section, in the plain words recruiters and CV parsers look for
+   (Summary, Skills, Experience, Education, Certifications, Languages, Contact). */
+.sec {
+  padding-block: clamp(1.75rem, 4vw, 2.6rem);
+}
+.sec-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 1rem clamp(2rem, 5vw, 4rem);
+  padding-top: 1.1rem;
+}
+/* The 2px navy rule that opens every section; it draws itself in as the section arrives. */
+.sec-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--gutter) auto;
+  height: 2px;
+  background: var(--rule-strong);
+  transform-origin: left;
+}
+.sec-head {
+  font-size: clamp(1.45rem, 2.4vw, 1.8rem);
+  font-stretch: 78%;
+  align-self: start;
+  position: sticky;
+  top: 4.6rem;
+  scroll-margin-top: 5rem;
+}
+.sec-body {
+  min-width: 0;
+}
+@media (max-width: 860px) {
+  .sec-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sec-head {
+    position: static;
+  }
+}
+
+/* ---------- Motion: a few drawn rules and nudges, all CSS, none of it needed to read the page ---------- */
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes wash-in {
+  from {
+    background-size: 0% 100%;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Arrows lean the way they point. */
+.btn svg,
+.nudge svg {
+  transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn:hover svg.to-right,
+.btn:focus-visible svg.to-right,
+.nudge:hover svg.to-right,
+.nudge:focus-visible svg.to-right {
+  transform: translateX(3px);
+}
+.btn:hover svg.to-down,
+.btn:focus-visible svg.to-down,
+.nudge:hover svg.to-down,
+.nudge:focus-visible svg.to-down {
+  transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll-linked, where supported: each section's rule is drawn as it comes into view, and in the
+     work samples each correction is marked in as its row arrives. Without support they are simply there. */
+  @supports (animation-timeline: view()) and (animation-range: 0% 100%) {
+    .sec-grid::before {
+      animation: rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    .now {
+      animation: wash-in linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 30%;
+    }
+  }
+}
+
+/* Moving between pages: the navy bar stays put and the page underneath cross-fades. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #fff;
+    font-size: 10pt;
+  }
+  /* keep real word spaces in the PDF text layer for keyword search */
+  *,
+  h1,
+  h2,
+  h3 {
+    letter-spacing: 0 !important;
+    word-spacing: 0.06em !important;
+    font-kerning: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .section {
+    padding-block: 0.8rem;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .sheet {
+    border: 0;
+  }
+  .sec-head {
+    position: static;
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.env
+.DS_Store
+.impeccable/review/
+.impeccable/live/
+
+# Kept off the public repository (the site does not need them)
+.impeccable/
+archive/
+PRODUCT.md
+.claude/
+
+.vercel
+.env*

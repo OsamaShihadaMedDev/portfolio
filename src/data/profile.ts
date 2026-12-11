@@ -1,0 +1,216 @@
+// Single source of truth for facts about Osama. Edit here; every page reads from it.
+// Anything marked `todo` shows a yellow note in `npm run dev` only, never on the live site.
+
+export const profile = {
+  name: 'Osama Shihada',
+  title: 'MBBS graduate',
+  focus: 'Health information, MEAL and data',
+  location: 'Gaza, Palestine',
+  email: 'osama200az@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/osamashihada',
+  linkedinLabel: 'linkedin.com/in/osamashihada',
+  updated: '2026-12-11',
+  availability: 'Available immediately',
+  pitch:
+    'I bring clinical experience from a war-time trauma bay, field research with displaced patients, and two health-technology products I built myself. I am looking for health information, MEAL and data roles with humanitarian organisations in Gaza.',
+  openTo: 'Health information, MEAL, information management and data roles',
+};
+
+export type Entry = {
+  role: string;
+  org: string;
+  place?: string;
+  period: string;
+  points: string[];
+  link?: { href: string; label: string };
+};
+
+export type Group = { title: string; entries: Entry[] };
+
+export const experience: Group[] = [
+  {
+    title: 'Clinical and humanitarian',
+    entries: [
+      {
+        role: 'Volunteer, emergency medical support (trauma bay)',
+        org: 'Nasser Medical Complex',
+        place: 'Khan Younis',
+        period: 'May 2024 – Oct 2025',
+        points: [
+          'Supported triage and patient prioritisation during mass-casualty incidents.',
+          'Monitored vital signs, spotted deterioration and escalated to the clinical team.',
+          'Gave public-health guidance to displaced families, following infection-prevention and confidentiality protocols.',
+        ],
+      },
+      {
+        role: 'Medical student trainee, OB/GYN outpatient clinic',
+        org: 'Private clinic',
+        place: 'Khan Younis',
+        period: 'Jul 2021 – May 2025',
+        points: [
+          'Patient intake, vital signs and initial assessments under physician supervision.',
+          'Clinical documentation, appointment coordination and prenatal and postnatal education.',
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Research',
+    entries: [
+      {
+        role: 'Lead investigator, graduation research',
+        org: 'Guillain-Barré syndrome among war-displaced populations in Gaza',
+        place: 'Al-Azhar University',
+        period: '2025 – present',
+        points: [
+          'A multicentre retrospective case series across several Gaza hospitals, covering 2023–2025.',
+          'Coordinated data collection with internal medicine and neurology departments and with medical registries.',
+          'Applied structured data-collection and data-quality protocols; analysing presentations, treatment and outcomes.',
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Health technology',
+    entries: [
+      {
+        role: 'Founder',
+        org: 'StudyBuddy AI',
+        place: 'Gaza / remote',
+        period: 'Apr 2026 – present',
+        points: [
+          'Built and run a study platform for medical students in Gaza and across the MENA region: study sheets, flashcards and a question bank.',
+          'Ran and monitored an early-access programme for 156 medical students in Gaza.',
+          'Selected for the Nawah pre-accelerator (Flat6Labs, supported by Google for Startups) and Corti’s startup programme.',
+        ],
+        link: { href: 'work/studybuddy/', label: 'Read the case study' },
+      },
+      {
+        role: 'Founder',
+        org: 'Luminary',
+        place: 'Gaza / remote',
+        period: '2026 – present',
+        points: ['A clinical-evidence assistant that answers clinical questions in plain language, with cited studies and the limits of the evidence.'],
+      },
+      {
+        role: 'Software development intern, CodeMap programme',
+        org: 'Taqat Academy',
+        place: 'Gaza',
+        period: 'Jul – Oct 2026',
+        points: ['Led a small team through the capstone under senior mentorship, setting priorities and assigning work.'],
+      },
+    ],
+  },
+  {
+    title: 'Writing and translation',
+    entries: [
+      {
+        role: 'Freelance medical writer and translator',
+        org: 'Upwork',
+        period: 'Jul 2022 – present',
+        points: ['Medical writing and Arabic–English translation for international healthcare clients.'],
+      },
+      {
+        role: 'Chief medical writer and editor',
+        org: 'PMSA public relations team',
+        place: 'Gaza',
+        period: 'Nov 2022 – Oct 2023',
+        points: ['Led evidence-based health-education content for public campaigns, checked for clinical accuracy and cultural fit.'],
+      },
+    ],
+  },
+];
+
+/** Where a skill can be checked: a page on this site (site-relative) and a short name for it. */
+export type Proof = { href: string; label: string };
+export type Skill = { name: string; proof?: Proof };
+
+const sample = (id: string, label: string): Proof => ({ href: `work/samples/#${id}`, label });
+const study = (id: string, label: string): Proof => ({ href: `work/studybuddy/#${id}`, label });
+
+// Every proof link points at real work on this site. A skill with no public evidence has no link.
+export const skills: { area: string; items: Skill[] }[] = [
+  {
+    area: 'Data and information management',
+    items: [
+      { name: 'Excel: Power Query, pivot tables, XLOOKUP, SUMIFS', proof: sample('weekly', 'Weekly reports, cleaned and merged') },
+      { name: 'Data cleaning and quality checks', proof: sample('weekly', 'Weekly reports, cleaned and merged') },
+      { name: 'Cross-checking totals and reconciling counts', proof: sample('monthly', 'Monthly visits, counted two ways') },
+      { name: 'Data entry rules and validation', proof: sample('register', 'Patient register with entry rules') },
+      { name: 'Survey and enrolment form design', proof: study('design', 'StudyBuddy enrolment') },
+      { name: 'SQL (PostgreSQL)', proof: study('indicators', 'StudyBuddy usage indicators') },
+      { name: 'Python' },
+    ],
+  },
+  {
+    area: 'Monitoring and reporting (MEAL)',
+    items: [
+      { name: 'Indicator design: definition, source and frequency', proof: study('indicators', 'StudyBuddy indicators') },
+      { name: 'Programme monitoring and plain reporting of results', proof: study('results', 'StudyBuddy results') },
+      { name: 'Acting on participant feedback', proof: study('learning', 'What changed because of the data') },
+      { name: 'Data protection and informed consent', proof: study('protection', 'StudyBuddy consent') },
+    ],
+  },
+  {
+    area: 'Office and operations',
+    items: [
+      { name: 'Procurement: quotes, bid analysis, purchase order, goods received', proof: sample('procurement', 'Purchase file') },
+      { name: 'Budget against spending', proof: sample('budget', 'Budget for one month') },
+      { name: 'Records and file management', proof: sample('filing', 'Shared folder, renamed and filed') },
+      { name: 'Reviewing documents with track changes', proof: sample('email', 'Donor email review') },
+    ],
+  },
+  {
+    area: 'Research',
+    items: [{ name: 'Case-series design' }, { name: 'Multicentre data collection' }, { name: 'Epidemiological analysis' }],
+  },
+  {
+    area: 'Clinical and public health',
+    items: [
+      { name: 'Trauma triage' },
+      { name: 'OB/GYN outpatient care' },
+      { name: 'Infection prevention and control' },
+      { name: 'Risk communication and community engagement' },
+    ],
+  },
+  {
+    area: 'Writing and languages',
+    items: [
+      { name: 'Formal letters in Arabic and English', proof: sample('letter', 'Letter in English and Arabic') },
+      { name: 'Arabic–English medical translation' },
+      { name: 'Health-education writing and editing' },
+    ],
+  },
+];
+
+export const education = [
+  {
+    degree: 'Bachelor of Medicine and Surgery (MBBS)',
+    org: 'Al-Azhar University – Gaza, Faculty of Medicine',
+    period: '2020 – 2026',
+    note: 'Weighted average 80%+ (Very Good)',
+  },
+  {
+    degree: 'Access Microscholarship Programme, English language',
+    org: 'AMIDEAST Gaza, funded by the U.S. Department of State',
+    period: '2016 – 2018',
+  },
+];
+
+export const languages = [
+  { name: 'Arabic', level: 'Native' },
+  {
+    name: 'English',
+    level: 'Advanced (C1): TOEFL iBT 97, Duolingo English Test 135',
+    verify: { href: 'https://certs.duolingo.com/kxz0liui411qwi4f', label: 'Verify Duolingo score' },
+  },
+];
+
+export type Credential = { name: string; issuer: string; date?: string; url?: string; todo?: string };
+
+export const credentials: Credential[] = [
+  { name: 'Prevention of Sexual Exploitation and Abuse (PSEA)', issuer: 'DisasterReady', date: 'December 2026', todo: 'Add certificate link.' },
+  { name: 'Microsoft Excel', issuer: '', todo: 'Which Excel course or test? Add issuer, date and link.' },
+  { name: 'Infection Prevention and Control, Risk Communication and Emergency Preparedness', issuer: '', todo: 'Add issuer and date.' },
+  { name: 'AI Fluency for Students', issuer: 'Anthropic', date: '2025' },
+];

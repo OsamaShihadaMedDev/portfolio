@@ -1,0 +1,400 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib';
+
+const funnel = [
+  { label: 'Enrolled', n: 156, note: 'signed up through the form' },
+  { label: 'Activated', n: 31, note: 'redeemed their access code' },
+  { label: 'Active', n: 25, note: 'used at least one feature' },
+  { label: 'Regular', n: 5, approx: true, note: 'used it on most days' },
+];
+const max = funnel[0].n;
+const pct = (n: number) => Math.round((n / max) * 100);
+
+const toc = [
+  ['context', 'Context'],
+  ['design', 'What I designed'],
+  ['indicators', 'Indicators'],
+  ['results', 'Results'],
+  ['learning', 'What changed'],
+  ['protection', 'Data protection'],
+  ['limits', 'Limits'],
+];
+---
+
+<Base
+  title="Case study: StudyBuddy early-access programme"
+  description="How I designed, ran and monitored an early-access programme for 156 medical students in Gaza: enrolment, consent, indicators, results and what changed."
+>
+  <section class="head">
+    <div class="wrap">
+      <h1>Running and monitoring an early-access programme for 156 medical students</h1>
+      <p class="sub">StudyBuddy AI · Gaza · October – November 2026</p>
+
+      <dl class="glance sheet">
+        <div><dt>My role</dt><dd>Founder. I designed and ran the programme on my own.</dd></div>
+        <div><dt>Participants</dt><dd>About 156 medical students in Gaza, from at least two universities</dd></div>
+        <div><dt>Data sources</dt><dd>Enrolment form, usage logs (PostgreSQL), surveys</dd></div>
+        <div><dt>Recognition</dt><dd>Flat6Labs Nawah programme; Corti for Startups</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap body-grid">
+    <nav class="toc no-print" aria-label="On this page">
+      <ol>
+        {toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <h2 id="context">Context</h2>
+      <p>
+        Students in Gaza lost their universities and libraries in the war. StudyBuddy AI is the study platform I built during my
+        final year of medicine: a student types a topic and gets a structured study sheet with PubMed citations, spaced-repetition
+        flashcards and a USMLE-style question bank. It had paying users across the MENA region before moving to free access in
+        November 2026.
+      </p>
+      <p>
+        On 29 October 2026 I opened a month-long early-access programme for medical students in Gaza. I treated it as a small
+        programme with a monitoring plan, not a marketing launch.
+      </p>
+
+      <h2 id="design">What I designed</h2>
+      <ul>
+        <li>
+          <strong>Enrolment.</strong> A form shared on WhatsApp groups and LinkedIn collected email, name, university, year of study,
+          prior use of AI tools, a stated commitment to use the app three times a week, and agreement to usage-data collection.
+        </li>
+        <li>
+          <strong>Coded access.</strong> Each student received a personal access code for one month of full access. The code, not the
+          name, links a person's usage to their survey answers.
+        </li>
+        <li>
+          <strong>Participant commitments.</strong> Use the app at least three times a week, answer a week-1 survey and an end-of-month
+          survey, and report bugs.
+        </li>
+        <li><strong>Feedback.</strong> A week-1 product-feedback survey, kept separate from any research data.</li>
+      </ul>
+
+      <h2 id="indicators">Indicators</h2>
+      <p>Five indicators, each with one source and a fixed time to read it.</p>
+      <div class="table-scroll">
+        <table class="data">
+          <thead>
+            <tr><th>Indicator</th><th>Definition</th><th>Source</th><th>When</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Activation</td><td>Share of enrolled students who redeem their code</td><td>Usage logs</td><td>Daily</td></tr>
+            <tr><td>Daily active users</td><td>Accounts that use any feature that day</td><td>Usage logs</td><td>Daily</td></tr>
+            <tr><td>Feature use</td><td>Study sheets generated, flashcard reviews, question-bank answers</td><td>Usage logs</td><td>Weekly</td></tr>
+            <tr><td>Retention</td><td>Active again on day 7 and day 28</td><td>Usage logs</td><td>Day 7, day 28</td></tr>
+            <tr><td>Usability</td><td>System Usability Scale score and open questions</td><td>End-of-month survey</td><td>Once</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="results">Results</h2>
+      <figure class="funnel sheet">
+        <figcaption>
+          <span class="fc-title">Participation in the first eight days</span>
+          <span class="frame">Snapshot 6 Nov 2026 · day 8 · n = 156 enrolled</span>
+        </figcaption>
+        <ol>
+          {
+            funnel.map((f, i) => (
+              <li style={`--w:${Math.max(pct(f.n), 2)}%;--i:${i}`}>
+                <span class="f-label">{f.label}</span>
+                <span class="f-bar" aria-hidden="true"><span /></span>
+                <span class="f-n">
+                  {f.approx ? '~' : ''}
+                  {f.n}
+                </span>
+                <span class="f-pct">{pct(f.n)}%</span>
+                <span class="f-note">{f.note}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </figure>
+      <p>
+        Activity rose sharply against the eight days before the programme. Cardiology was the most practised subject (about 39% of
+        question-bank answers), then obstetrics and gynaecology, then haematology.
+      </p>
+      <div class="table-scroll">
+        <table class="data compare">
+          <thead>
+            <tr><th>Measure, per 8 days</th><th class="num">Before</th><th class="num">Programme</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Question-bank answers</td><td class="num">56</td><td class="num">535</td></tr>
+            <tr><td>Study sheets generated</td><td class="num">39</td><td class="num">113</td></tr>
+            <tr><td>Daily active users</td><td class="num">about 5</td><td class="num">11–20</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="learning">What changed because of the data</h2>
+      <ul>
+        <li>
+          <strong>Student feedback, acted on.</strong> An early student sent detailed feedback in Arabic. Within days I added clearer
+          export file names, a simpler navigation bar and a dedicated flashcards page.
+        </li>
+        <li>
+          <strong>Open access.</strong> On 13 November 2026 the platform moved to free access with one daily usage limit. In the first
+          six days: 37 new accounts, 23 of them tried a feature, and 3 came back on a second day.
+        </li>
+        <li>
+          <strong>The honest reading.</strong> People try it; few return. In that open-access week volume rose, but two accounts
+          produced most of it. Without them, question-bank answers were flat against the week before (163 against 159). Retention, not sign-ups, is the problem to solve next.
+        </li>
+      </ul>
+
+      <h2 id="protection">Data protection and consent</h2>
+      <ul>
+        <li>
+          The sign-up consent covered usage data "to improve the app", not research. I identified that gap before analysing anything
+          for publication.
+        </li>
+        <li>
+          The fix: a separate, optional research-consent question at the start of the end-of-month survey, covering survey answers
+          and the usage logs already collected. Saying no changes nothing about a student's access.
+        </li>
+        <li>Access codes link logs to surveys without names, and any export for analysis is de-identified.</li>
+        <li>
+          Approval from a research ethics committee comes before any research use. My conflict of interest, owning the platform while
+          participants received free access, will be declared.
+        </li>
+      </ul>
+
+      <aside id="limits" class="limits sheet">
+        <h2>What this data cannot tell you</h2>
+        <ul>
+          <li>Participants chose to sign up, so they are not representative of all medical students in Gaza.</li>
+          <li>There is no comparison group, so these figures say nothing about whether the app improves learning.</li>
+          <li>Daily active users count every account, not only programme participants.</li>
+          <li>Eight days is early: day-28 retention and the usability survey are not in this snapshot.</li>
+        </ul>
+      </aside>
+
+      <p class="back"><a href={url('')}>Back to profile</a></p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .head {
+    padding-block: clamp(2rem, 5vw, 3.5rem) 2rem;
+  }
+  h1 {
+    font-size: clamp(2.3rem, 5.2vw, 4.2rem);
+    font-stretch: 70%;
+    font-weight: 800;
+    line-height: 0.95;
+    max-width: 22ch;
+  }
+  .sub {
+    font-stretch: 88%;
+    font-size: 1.2rem;
+    color: var(--blue);
+    font-weight: 550;
+    margin: 0.9rem 0 0;
+  }
+  .glance {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 2rem 0 0;
+    border-top: 6px solid var(--navy);
+  }
+  .glance div {
+    padding: 0.85rem 1.1rem 1rem;
+    border-left: 1px solid var(--rule);
+  }
+  .glance div:first-child {
+    border-left: 0;
+  }
+  dt {
+    font-stretch: 85%;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  dd {
+    margin: 0.15rem 0 0;
+    font-weight: 550;
+    line-height: 1.4;
+  }
+
+  .body-grid {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 3rem;
+    padding-bottom: 5rem;
+  }
+  .toc {
+    position: sticky;
+    top: 5rem;
+    align-self: start;
+    padding-top: 2.6rem;
+  }
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--rule);
+  }
+  .toc a {
+    display: block;
+    padding: 0.3rem 0 0.3rem 0.9rem;
+    color: var(--ink-2);
+    text-decoration: none;
+    font-stretch: 88%;
+    font-weight: 550;
+    font-size: 0.95rem;
+  }
+  .toc a:hover {
+    color: var(--blue);
+    text-decoration: underline;
+  }
+
+  .prose h2 {
+    scroll-margin-top: 5rem;
+  }
+  .prose :global(table.data) {
+    margin-bottom: 1.5rem;
+  }
+  .compare {
+    max-width: 32rem;
+  }
+
+  .funnel {
+    margin: 0.5rem 0 1.5rem;
+    padding: 1.1rem 1.3rem 1.2rem;
+  }
+  .funnel figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 2px solid var(--rule-strong);
+    margin-bottom: 0.4rem;
+  }
+  .fc-title {
+    font-stretch: 78%;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--navy);
+  }
+  .funnel ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .funnel li {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr) 3rem 3rem;
+    grid-template-rows: auto auto;
+    column-gap: 0.75rem;
+    align-items: center;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .f-label {
+    font-weight: 650;
+    font-stretch: 88%;
+  }
+  .f-bar {
+    height: 1.1rem;
+    background: #eef1f4;
+  }
+  .f-bar span {
+    display: block;
+    height: 100%;
+    width: var(--w);
+    background: var(--navy);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .f-bar span {
+      animation: grow 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation-delay: calc(150ms + var(--i) * 120ms);
+      transform-origin: left;
+    }
+    @keyframes grow {
+      from {
+        transform: scaleX(0);
+      }
+    }
+  }
+  .f-n {
+    font-stretch: 75%;
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--navy);
+    text-align: right;
+  }
+  .f-pct {
+    font-stretch: 85%;
+    color: var(--ink-3);
+    text-align: right;
+    font-size: 0.92rem;
+  }
+  .f-note {
+    grid-column: 2 / -1;
+    font-size: 0.85rem;
+    color: var(--ink-3);
+  }
+
+  .limits {
+    margin-top: 2.5rem;
+    padding: 1.3rem 1.5rem 0.6rem;
+    border-top: 6px solid var(--navy);
+  }
+  .limits h2 {
+    margin-top: 0;
+    font-size: 1.4rem;
+  }
+  .back {
+    margin-top: 2.5rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 960px) {
+    .glance {
+      grid-template-columns: 1fr 1fr;
+    }
+    .glance div:nth-child(3) {
+      border-left: 0;
+    }
+    .glance div:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+    .body-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .toc {
+      display: none;
+    }
+  }
+  @media (max-width: 560px) {
+    .glance {
+      grid-template-columns: 1fr;
+    }
+    .glance div {
+      border-left: 0 !important;
+      border-top: 1px solid var(--rule);
+    }
+    .glance div:first-child {
+      border-top: 0;
+    }
+    .funnel li {
+      grid-template-columns: 5.5rem minmax(0, 1fr) 2.6rem;
+    }
+    .f-pct {
+      display: none;
+    }
+  }
+</style>

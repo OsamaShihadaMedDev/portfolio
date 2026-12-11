@@ -1,0 +1,6 @@
+﻿Record-ID,Visit date,Patient ID,Full Name,Sex,Age,Site,Service type
+DAB-46-01,09/11/2026,812345678,Amal Hassan,Female,5,Site A – Deir al-Balah,Child health (<5)
+DAB-46-02,10/11/2026,458027391,salma JABER,F,4,Site A – Deir al-Balah,Child health (<5)
+DAB-46-03,12/11/2026,820461739,Fatma  Lubbad,Female,57,Site B – Deir al-Balah,Referral only
+DAB-46-04,13/11/2026,803719254,tariq wafi,M,38,Site B – Deir al-Balah,General consultation
+DAB-46-05,15/11/2026,466102835,Aya Qudaih,female,29,Site A – Deir al-Balah,Antenatal care

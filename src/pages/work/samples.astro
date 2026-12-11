@@ -1,0 +1,984 @@
+---
+import Base from '../../layouts/Base.astro';
+import SampleHead from '../../components/SampleHead.astro';
+import Shot from '../../components/Shot.astro';
+import Files from '../../components/Files.astro';
+import { data, samples, money } from '../../data/samples.ts';
+import { url } from '../../lib';
+
+const { weekly: w, monthly: m, procurement: p, filing: f, email: e, budget: b, register: r, letter: l } = data;
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+const price = (x: number) => x.toFixed(2);
+---
+
+<Base
+  title="Work samples"
+  description="Data and office tasks done on a fictional mobile-clinic project: cleaning clinic data in Excel, monthly counts, a purchase file, a budget check, a donor email and a letter in English and Arabic."
+>
+  <section class="head">
+    <div class="wrap">
+      <h1>Work samples</h1>
+      <p class="sub">Data and office tasks on a fictional mobile-clinic project</p>
+
+      <dl class="glance sheet">
+        <div><dt>The project</dt><dd>Nabd Mobile Health, a fictional organisation running mobile clinics in Deir al-Balah and Khan Younis.</dd></div>
+        <div><dt>The data</dt><dd>Invented for practice. No real patients, staff or suppliers appear anywhere.</dd></div>
+        <div><dt>Tools</dt><dd>Excel (Power Query, pivot tables, formulas, entry rules) and Word (track changes).</dd></div>
+        <div><dt>Each sample shows</dt><dd>What I was given, what I produced, and the file to open and check.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="index no-print" aria-label="Samples on this page">
+      <ol>
+        {
+          samples.map((s) => (
+            <li>
+              <span class="when">{s.tool}</span>
+              <a href={`#${s.id}`}>{s.title}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    {
+      w && (
+        <article class="sample" aria-labelledby="weekly">
+          <SampleHead id="weekly" />
+          <figure class="exhibit sheet">
+            <figcaption>
+              <span class="fc-title">The same records, before and after</span>
+              <span class="frame">
+                {w.files} files · {w.recordsIn} records and {w.blank} blank row in · {w.rowsOut} clean rows out · fictional data
+              </span>
+            </figcaption>
+            <div class="pair">
+              <div class="side">
+                <h3 class="side-label">Before: as the clinics sent them</h3>
+                <div class="table-scroll">
+                  <table class="data mini">
+                    <thead>
+                      <tr>{w.heads.map((h) => <th scope="col">{h}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {w.before.map((row) => (
+                        <tr>{row.map((c) => <td>{c.mark ? <span class="was">{c.text}</span> : c.text || ' '}</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="side">
+                <h3 class="side-label">After: one clean table</h3>
+                <div class="table-scroll">
+                  <table class="data mini">
+                    <thead>
+                      <tr>{w.heads.map((h) => <th scope="col">{h}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {w.after.map((row) =>
+                        'removed' in row ? (
+                          <tr class="removed">
+                            <td colspan={w.heads.length}>{row.removed}</td>
+                          </tr>
+                        ) : (
+                          <tr>{row.cells.map((c) => <td>{c.mark ? <span class="now">{c.text || 'left empty'}</span> : c.text}</td>)}</tr>
+                        ),
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <p class="legend">
+              <span class="was">Typed wrongly or inconsistently</span>
+              <span class="now">Corrected</span>
+              <span>{w.fixed} cells corrected. The patient ID, site and service columns are in the files but not shown here.</span>
+            </p>
+          </figure>
+
+          <div class="did">
+            <h3>What I did</h3>
+            <ul>
+              <li>Loaded every file in one folder through Power Query, so next week’s file is picked up with one refresh.</li>
+              <li>Removed stray spaces and fixed capitals in names, and turned “F”, “M” and “female” into Female and Male.</li>
+              <li>Made Excel read the dates as day then month. This computer’s default would have turned 02/11 into 11 February.</li>
+              <li>Left an age typed as “unknown” empty instead of guessing a number.</li>
+              <li>
+                Removed {w.blank} blank row and {w.duplicates} duplicate: the same patient entered twice on the same day. A patient who came back a
+                week later stayed in, because that is a return visit.
+              </li>
+            </ul>
+          </div>
+
+          <Shot
+            name="weekly"
+            alt="Excel’s Power Query editor showing the merged table of 16 rows and the list of applied cleaning steps."
+            caption="Power Query in Excel. The list on the right is every cleaning step, saved in order, so the same cleaning runs again on new files."
+          />
+          <Files items={w.downloads} />
+        </article>
+      )
+    }
+
+    {
+      m && (
+        <article class="sample" aria-labelledby="monthly">
+          <SampleHead id="monthly" />
+          <figure class="exhibit sheet">
+            <figcaption>
+              <span class="fc-title">Consultations in {m.month}</span>
+              <span class="frame">n = {m.summaryTotal} · counted two ways from one register · fictional data</span>
+            </figcaption>
+            <div class="pair">
+              <div class="side">
+                <h3 class="side-label">Counted with formulas</h3>
+                <div class="table-scroll">
+                  <table class="data mini">
+                    <thead>
+                      <tr><th scope="col">Site</th><th scope="col" class="num">Female</th><th scope="col" class="num">Male</th><th scope="col" class="num">Total</th></tr>
+                    </thead>
+                    <tbody>
+                      {m.summary.map((row) => (
+                        <tr class={row.isTotal ? 'total' : undefined}>
+                          <th scope="row">{row.site}</th>
+                          <td class="num">{row.female}</td>
+                          <td class="num">{row.male}</td>
+                          <td class="num">{row.total}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <dl class="check">
+                  <div><dt>Formulas</dt><dd>{m.summaryTotal}</dd></div>
+                  <div><dt>Pivot table, first count</dt><dd><span class="was">{m.firstPivotCount}</span></dd></div>
+                  <div><dt>Pivot table, corrected</dt><dd><span class="now">{m.pivotTotal}</span></dd></div>
+                </dl>
+              </div>
+              <div class="side">
+                <h3 class="side-label">Counted with a pivot table, by age group</h3>
+                <div class="table-scroll">
+                  <table class="data mini">
+                    <thead>
+                      <tr><th scope="col">Site and age group</th><th scope="col" class="num">Female</th><th scope="col" class="num">Male</th><th scope="col" class="num">Total</th></tr>
+                    </thead>
+                    <tbody>
+                      {m.pivot.map((row) => (
+                        <tr class={row.kind === 'total' ? 'total' : row.kind}>
+                          <th scope="row">{row.kind === 'total' ? 'Total' : row.label}</th>
+                          <td class="num">{row.female || (row.kind === 'group' ? '' : 0)}</td>
+                          <td class="num">{row.male || (row.kind === 'group' ? '' : 0)}</td>
+                          <td class="num">{row.total}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </figure>
+
+          <div class="did">
+            <h3>What I did</h3>
+            <ul>
+              <li>Added an age group and a month to every register row with formulas, so neither is typed by hand.</li>
+              <li>Built the site-by-sex table with counting formulas tied to one month cell: change the month and the table follows.</li>
+              <li>Built the same count as a pivot table, split further by age group.</li>
+              <li>
+                Compared the two totals. They did not agree at first: the pivot table gave {m.firstPivotCount} and the formulas gave {m.summaryTotal}.
+                One record had no patient ID, and the pivot table was counting IDs, so it skipped that visit. I changed it to count record numbers.
+                Both now give {m.pivotTotal}, and the record stays flagged for the clinic to complete.
+              </li>
+            </ul>
+          </div>
+
+          <Shot
+            name="monthly"
+            alt="The monthly summary sheet in Excel with a counting formula in the formula bar and a total of 12."
+            caption="The formula summary in Excel. The selected cell counts one site, one sex and one month straight from the register."
+          />
+          <Files items={m.downloads} />
+        </article>
+      )
+    }
+
+    {
+      p && (
+        <article class="sample" aria-labelledby="procurement">
+          <SampleHead id="procurement" />
+          <figure class="exhibit sheet">
+            <figcaption>
+              <span class="fc-title">Three quotes for 200 boxes of paracetamol</span>
+              <span class="frame">Purchase order {p.poNumber} · amounts in USD · fictional suppliers</span>
+            </figcaption>
+            <div class="table-scroll">
+              <table class="data mini quotes">
+                <thead>
+                  <tr>
+                    <th scope="col">What I checked</th>
+                    {p.quotes.map((q) => <th scope="col">{q.supplier}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Price per box</th>{p.quotes.map((q) => <td>{price(q.price)}</td>)}</tr>
+                  <tr>
+                    <th scope="row">Total the supplier wrote</th>
+                    {p.quotes.map((q) => <td>{q.total !== q.recalculated ? <span class="was">{money(q.total)}</span> : money(q.total)}</td>)}
+                  </tr>
+                  <tr><th scope="row">Total when recalculated</th>{p.quotes.map((q) => <td>{money(q.recalculated)}</td>)}</tr>
+                  <tr>
+                    <th scope="row">Stock expires</th>
+                    {p.quotes.map((q) => <td>{q.shelfLife === 'No' ? <span class="was">{q.expiry}</span> : q.expiry}</td>)}
+                  </tr>
+                  <tr><th scope="row">At least 12 months of shelf life</th>{p.quotes.map((q) => <td>{q.shelfLife}</td>)}</tr>
+                  <tr>
+                    <th scope="row">Delivery offered</th>
+                    {p.quotes.map((q) => <td class="wrap-cell">{q.onTime === 'No' ? <span class="was">{q.delivery}</span> : q.delivery}</td>)}
+                  </tr>
+                  <tr><th scope="row">Arrives by the date needed</th>{p.quotes.map((q) => <td>{q.onTime}</td>)}</tr>
+                  <tr><th scope="row">Registered with the Ministry of Health</th>{p.quotes.map((q) => <td>{q.registered}</td>)}</tr>
+                  <tr class="total">
+                    <th scope="row">Decision</th>
+                    {p.quotes.map((q) => <td>{q.selected ? <span class="now">Selected</span> : 'Not eligible'}</td>)}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="legend">
+              <span class="was">Problem found</span>
+              <span>The cheapest quote is not always the one that can be accepted.</span>
+            </p>
+          </figure>
+
+          <figure class="exhibit sheet">
+            <figcaption>
+              <span class="fc-title">At delivery</span>
+              <span class="frame">Boxes · counted against the order and the supplier’s delivery note</span>
+            </figcaption>
+            <dl class="counts">
+              <div><dt>Ordered</dt><dd>{p.received.ordered}</dd></div>
+              <div><dt>Delivered</dt><dd>{p.received.delivered}</dd></div>
+              <div><dt>Accepted</dt><dd>{p.received.accepted}</dd></div>
+              <div><dt>Rejected</dt><dd>{p.received.rejected}</dd></div>
+              <div><dt>Still owed</dt><dd>{p.received.outstanding}</dd></div>
+            </dl>
+          </figure>
+
+          <div class="did">
+            <h3>What I did</h3>
+            <ul>
+              {p.selected && p.selected.total !== p.selected.recalculated && (
+                <li>
+                  Recalculated every supplier’s total. {p.selected.supplier} had written USD {money(p.selected.total)}; 200 boxes at USD{' '}
+                  {price(p.selected.price)} is USD {money(p.selected.recalculated)}.
+                </li>
+              )}
+              <li>
+                Ruled out the cheapest quote (USD {money(p.cheapest.recalculated)}) because its stock expires in under 12 months, and another because
+                it could not arrive in time.
+              </li>
+              <li>Wrote the purchase order from the selected quote: supplier, price, quantity, delivery date and payment terms.</li>
+              <li>
+                Checked the delivery against the order. {p.received.delivered} of {p.received.ordered} boxes arrived, and {p.received.rejected} of
+                them came from a batch that expires too soon, so I rejected those.
+              </li>
+              <li>
+                Entered {p.received.accepted} boxes on the stock card, and put the supplier’s invoice for {p.received.ordered} boxes on hold for
+                Finance until it is corrected.
+              </li>
+            </ul>
+          </div>
+
+          <Shot
+            name="procurement"
+            alt="The bid analysis sheet in Excel comparing three quotes row by row."
+            caption="The bid analysis sheet as I filled it in."
+          />
+          <Files items={p.downloads} />
+        </article>
+      )
+    }
+
+    {
+      f && (
+        <article class="sample" aria-labelledby="filing">
+          <SampleHead id="filing" />
+          <figure class="exhibit sheet">
+            <figcaption>
+              <span class="fc-title">The shared folder, before and after</span>
+              <span class="frame">{f.count} files · fictional documents</span>
+            </figcaption>
+            <div class="pair">
+              <div class="side">
+                <h3 class="side-label">Before: one folder</h3>
+                <ul class="names">
+                  {f.before.map((n) => <li>{n.mark ? <span class="was">{n.text}</span> : n.text}</li>)}
+                </ul>
+              </div>
+              <div class="side">
+                <h3 class="side-label">After: dated names in folders</h3>
+                <ul class="tree">
+                  {f.folders.map((d) => (
+                    <li>
+                      <span class="folder">{d.folder}</span>
+                      <ul class="names">
+                        {d.files.map((n) => <li>{n.mark ? <span class="now">{n.text}</span> : n.text}</li>)}
+                      </ul>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p class="legend">
+              <span class="was">A patient’s name and ID number in a file name</span>
+              <span class="now">Taken out of the name</span>
+            </p>
+          </figure>
+
+          <div class="did">
+            <h3>What I did</h3>
+            <ul>
+              <li>Renamed every file to one pattern: date, type of document, reference number, short description.</li>
+              <li>Kept the whole purchase together under its request number: quotes, bid analysis, order, delivery note, goods received note.</li>
+              <li>
+                Took a patient’s name and ID number out of a register’s file name. That one was a data protection problem, not only a naming
+                problem.
+              </li>
+            </ul>
+          </div>
+        </article>
+      )
+    }
+
+    {
+      e && (
+        <article class="sample" aria-labelledby="email">
+          <SampleHead id="email" />
+          <figure class="exhibit sheet">
+            <figcaption>
+              <span class="fc-title">A donor update, before and after review</span>
+              <span class="frame">
+                {e.deletions} deletions, {e.insertions} insertions and {e.comments.length} comments in Word · fictional donor and patient
+              </span>
+            </figcaption>
+            <div class="pair">
+              <div class="side">
+                <h3 class="side-label">Before: the draft I was given</h3>
+                <div class="paper">
+                  {e.draft.map((runs) => <p>{runs.map((run) => (run.mark ? <span class="was">{run.text}</span> : run.text))}</p>)}
+                </div>
+              </div>
+              <div class="side">
+                <h3 class="side-label">After: the email as sent</h3>
+                <div class="paper">{e.sent.map((line) => <p>{line}</p>)}</div>
+              </div>
+            </div>
+            <p class="legend">
+              <span class="was">Removed or replaced in my review</span>
+            </p>
+          </figure>
+
+          <div class="did">
+            <h3>What I flagged</h3>
+            <ul>
+              <li>A patient’s name, ID number and referral in an email to a donor. Removed: the donor has no need for it.</li>
+              <li>A consultation figure that was still being checked, given as final. Replaced with the date the final figure will be sent.</li>
+              <li>A request for the remaining funds. Removed: an update is not a payment request.</li>
+              <li>A promise that a missed visit “will never happen again”. Removed: the team cannot guarantee fuel.</li>
+              <li>A line praising our doctors against “other organisations”. Removed: it is not neutral.</li>
+              <li>No subject line, “Dear Sir” to a named contact, and a casual opening and sign-off. All corrected.</li>
+            </ul>
+            <p class="made-note">
+              The review is my own work, made in Word with track changes and comments. An AI assistant then polished the wording of the final email
+              and corrected a date format and a few typing mistakes I had introduced.
+            </p>
+          </div>
+        </article>
+      )
+    }
+
+    {
+      b && (
+        <article class="sample" aria-labelledby="budget">
+          <SampleHead id="budget" />
+          <figure class="exhibit sheet">
+            <figcaption>
+              <span class="fc-title">Budget against spending, {b.month}</span>
+              <span class="frame">
+                {b.vouchers} payment vouchers checked · {b.otherMonths} from other months left out · USD at {b.rate.toFixed(2)} shekels · fictional data
+              </span>
+            </figcaption>
+            <div class="table-scroll">
+              <table class="data mini">
+                <thead>
+                  <tr>
+                    <th scope="col">Budget line</th>
+                    <th scope="col" class="num">Budget</th>
+                    <th scope="col" class="num">Spent</th>
+                    <th scope="col" class="num">Left</th>
+                    <th scope="col" class="num">Spent %</th>
+                    <th scope="col">Flag</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {b.lines.map((line) => (
+                    <tr>
+                      <th scope="row">{line.name}</th>
+                      <td class="num">{money(line.budget)}</td>
+                      <td class="num">{money(line.actual)}</td>
+                      <td class="num">{line.variance < 0 ? `−${money(-line.variance)}` : money(line.variance)}</td>
+                      <td class="num">{pct(line.burn)}</td>
+                      <td>{line.flag && <span class="was">{line.flag}</span>}</td>
+                    </tr>
+                  ))}
+                  <tr class="total">
+                    <th scope="row">Total</th>
+                    <td class="num">{money(b.total.budget)}</td>
+                    <td class="num">{money(b.total.actual)}</td>
+                    <td class="num">{money(b.total.variance)}</td>
+                    <td class="num">{pct(b.total.burn)}</td>
+                    <td />
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </figure>
+
+          <div class="did">
+            <h3>What I did</h3>
+            <ul>
+              <li>Converted shekel payments to dollars with one fixed rate kept in a settings cell, not typed into each formula.</li>
+              <li>
+                Found {b.checks.length} errors in the finance export before adding anything up: a voucher entered twice, an amount stored as text that
+                the totals were skipping, and diesel coded as medicines.
+              </li>
+              <li>Added up the month’s spending for each budget line and flagged the lines that were over budget.</li>
+            </ul>
+            <p class="made-note">
+              Finished with an AI assistant: the percentage in the total row (I had copied the wrong formula), the flag for lines under half spent,
+              and the written notes on three lines. This is recorded inside the workbook too.
+            </p>
+          </div>
+          <Files items={b.downloads} />
+        </article>
+      )
+    }
+
+    {
+      r && (
+        <article class="sample" aria-labelledby="register">
+          <SampleHead id="register" />
+          <figure class="exhibit sheet">
+            <figcaption>
+              <span class="fc-title">What the register tells the person typing</span>
+              <span class="frame">Messages shown by Excel when an entry breaks a rule · {r.rows} practice rows · fictional data</span>
+            </figcaption>
+            <div class="table-scroll">
+              <table class="data mini rules">
+                <thead>
+                  <tr><th scope="col">Column</th><th scope="col">Message when an entry is refused</th></tr>
+                </thead>
+                <tbody>
+                  {r.rules.map((rule) => (
+                    <tr>
+                      <th scope="row">{rule.columns.join(', ')}</th>
+                      <td class="wrap-cell">{rule.message}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </figure>
+
+          <div class="did">
+            <h3>What I did</h3>
+            <ul>
+              <li>Dropdown lists for sex, governorate, service and yes-or-no answers, so the same thing is never spelled two ways.</li>
+              <li>Rules for the patient ID, the visit date and the age, each with a plain message for the person typing.</li>
+              <li>A flag for the same patient entered twice on one date, a team-leader lookup by site, and an automatic age group and month.</li>
+              <li>Colours for entries that still need attention: a rule broken, a field left empty, a child under five.</li>
+            </ul>
+            <p class="made-note">
+              Written with an AI assistant: the site list that changes with the governorate, and the checks that tell “male” from “Male”. I tested
+              both against a sheet of entries with known right and wrong answers.
+            </p>
+          </div>
+
+          <Shot
+            name="register"
+            alt="The register in Excel with wrong test entries highlighted and two rows flagged DUP."
+            caption="Wrong entries typed in on purpose to test the rules: a bad ID, a date outside the period, a site in the wrong governorate, and one patient entered twice (DUP). The ID rule was tightened to 9 digits after this test."
+          />
+          <Files items={r.downloads} />
+        </article>
+      )
+    }
+
+    {
+      l && (
+        <article class="sample" aria-labelledby="letter">
+          <SampleHead id="letter" />
+          <figure class="exhibit sheet">
+            <figcaption>
+              <span class="fc-title">The same letter in English and Arabic</span>
+              <span class="frame">Fictional organisation, people and place</span>
+            </figcaption>
+            <div class="pair">
+              <div class="side">
+                <h3 class="side-label">English</h3>
+                <div class="paper letter">
+                  {l.en.map((para) => (
+                    <p>{para.map((line) => <span class="line">{line.map((part) => <span>{part}</span>)}</span>)}</p>
+                  ))}
+                </div>
+              </div>
+              <div class="side">
+                <h3 class="side-label">Arabic</h3>
+                <div class="paper letter" dir="rtl" lang="ar">
+                  {l.ar.map((para) => (
+                    <p>{para.map((line) => <span class="line">{line.map((part) => <span>{part}</span>)}</span>)}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </figure>
+          <div class="did">
+            <h3>What I did</h3>
+            <ul>
+              <li>Wrote both versions myself. The Arabic follows the form of an Arabic official letter; it is not a line-by-line translation.</li>
+              <li>Put the purpose first, the date in words, one clear request, and a way for families to give feedback.</li>
+            </ul>
+            <p class="made-note">An AI assistant proofread the final text in both languages.</p>
+          </div>
+          <Files items={l.downloads} />
+        </article>
+      )
+    }
+
+    <p class="back"><a href={url('')}>Back to profile</a></p>
+  </div>
+</Base>
+
+<style>
+  .head {
+    padding-block: clamp(2rem, 5vw, 3.5rem) 2rem;
+  }
+  h1 {
+    font-size: clamp(2.3rem, 5.2vw, 4.2rem);
+    font-stretch: 70%;
+    font-weight: 800;
+    line-height: 0.95;
+    max-width: 22ch;
+  }
+  .sub {
+    font-stretch: 88%;
+    font-size: 1.2rem;
+    color: var(--blue);
+    font-weight: 550;
+    margin: 0.9rem 0 0;
+  }
+  .glance {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 2rem 0 0;
+    border-top: 6px solid var(--navy);
+  }
+  .glance div {
+    padding: 0.85rem 1.1rem 1rem;
+    border-left: 1px solid var(--rule);
+  }
+  .glance div:first-child {
+    border-left: 0;
+  }
+  .glance dt {
+    font-stretch: 85%;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .glance dd {
+    margin: 0.15rem 0 0;
+    font-weight: 550;
+    line-height: 1.4;
+  }
+
+  /* contents: ruled rows, tool in the date column */
+  .index ol {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    border-top: 2px solid var(--rule-strong);
+  }
+  .index li {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 0.1rem 2rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .index .when {
+    font-stretch: 85%;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .index a {
+    font-weight: 600;
+  }
+
+  .sample {
+    margin-top: clamp(3rem, 7vw, 4.5rem);
+  }
+
+  /* exhibit: a white sheet with a captioned frame, like the case-study figure */
+  .exhibit {
+    margin: 1.5rem 0 0;
+    padding: 1.1rem 1.3rem 1.2rem;
+  }
+  .exhibit figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 2px solid var(--rule-strong);
+    margin-bottom: 0.9rem;
+  }
+  .fc-title {
+    font-stretch: 78%;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--navy);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .side-label {
+    font-size: 0.95rem;
+    font-stretch: 85%;
+    font-weight: 650;
+    color: var(--blue);
+    margin-bottom: 0.35rem;
+  }
+
+  table.mini {
+    font-size: 0.9rem;
+  }
+  table.mini th,
+  table.mini td {
+    white-space: nowrap;
+    padding: 0.42rem 1rem 0.42rem 0;
+    /* A fixed row height keeps the before and after tables level with each other, row for row. */
+    height: 2.3rem;
+    line-height: 1.3;
+    vertical-align: middle;
+  }
+  table.mini thead th {
+    border-bottom-width: 1px;
+    border-bottom-color: var(--ink-3);
+  }
+  table.mini tbody th {
+    text-align: left;
+    font-weight: 500;
+    font-size: inherit;
+    color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+  table.mini .wrap-cell {
+    white-space: normal;
+    min-width: 11rem;
+  }
+  table.mini tr.total th,
+  table.mini tr.total td {
+    font-weight: 700;
+    color: var(--navy);
+    border-top: 1px solid var(--ink-3);
+    border-bottom: 0;
+  }
+  table.mini tr.site th,
+  table.mini tr.site td {
+    font-weight: 650;
+    color: var(--navy);
+  }
+  table.mini tr.group th {
+    padding-left: 1.1rem;
+    color: var(--ink-2);
+  }
+  table.mini tr.group td {
+    color: var(--ink-2);
+  }
+  table.mini tr.removed td {
+    font-stretch: 88%;
+    font-size: 0.82rem;
+    color: var(--ink-3);
+  }
+  table.mini tr.removed td::before {
+    content: '';
+    display: inline-block;
+    width: 1.5rem;
+    height: 1px;
+    margin-right: 0.6rem;
+    vertical-align: middle;
+    background: var(--ink-3);
+  }
+  table.quotes tbody th,
+  table.rules tbody th {
+    font-weight: 600;
+  }
+
+  /* The two marks. Each also differs in weight or underline, so they survive greyscale printing. */
+  .was,
+  .now {
+    padding: 0.1rem 0.3rem;
+    margin-inline: -0.3rem;
+    white-space: pre-wrap;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  td .was,
+  td .now {
+    white-space: pre;
+  }
+  .was {
+    background: #f1ede0;
+    text-decoration: underline dotted var(--ink-3);
+    text-underline-offset: 0.22em;
+  }
+  /* Drawn as an image so the correction can be marked in as its row scrolls into view (see global.css). */
+  .now {
+    background: linear-gradient(var(--blue-wash), var(--blue-wash)) no-repeat 0 0 / 100% 100%;
+    color: var(--navy);
+    font-weight: 650;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.6rem;
+    margin: 1rem 0 0;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.86rem;
+    color: var(--ink-2);
+  }
+  .legend .was,
+  .legend .now {
+    margin-inline: 0;
+    font-size: 0.84rem;
+  }
+
+  /* the cross-check under the formula table */
+  .check {
+    margin: 1.4rem 0 0;
+    border-top: 2px solid var(--rule-strong);
+    font-size: 0.9rem;
+  }
+  .check div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 1rem 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .check dt {
+    color: var(--ink-2);
+  }
+  .check dd {
+    margin: 0;
+    font-weight: 650;
+  }
+  .check .was,
+  .check .now {
+    margin-inline: 0;
+  }
+
+  /* delivery counts: a ruled row of five figures */
+  .counts {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0;
+  }
+  .counts div {
+    padding: 0.1rem 1rem 0.1rem 0;
+  }
+  .counts div + div {
+    padding-left: 1rem;
+    border-left: 1px solid var(--rule);
+  }
+  .counts dt {
+    font-stretch: 85%;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .counts dd {
+    margin: 0;
+    font-stretch: 75%;
+    font-weight: 700;
+    font-size: 1.7rem;
+    line-height: 1.15;
+    color: var(--navy);
+  }
+
+  /* file names */
+  .names,
+  .tree {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+  .names li {
+    padding: 0.42rem 0;
+    border-bottom: 1px solid var(--rule);
+    overflow-wrap: anywhere;
+  }
+  .tree > li + li {
+    margin-top: 0.9rem;
+  }
+  .folder {
+    display: block;
+    font-stretch: 85%;
+    font-weight: 650;
+    color: var(--navy);
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--ink-3);
+    overflow-wrap: anywhere;
+  }
+  .tree .names li {
+    padding-left: 1.1rem;
+  }
+
+  /* an email or letter set on its own paper */
+  .paper {
+    padding: 1rem 1.15rem 0.4rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .paper p {
+    margin: 0 0 0.75em;
+    white-space: pre-line;
+  }
+  /* Inside running text a mark must not pull in over its neighbours. */
+  .paper .was {
+    margin-inline: 0;
+    padding-inline: 0.12rem;
+    white-space: pre-line;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .letter .line {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .letter[lang='ar'] {
+    font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 1.02rem;
+    line-height: 1.8;
+  }
+
+  .did {
+    margin-top: 1.5rem;
+    max-width: 72ch;
+  }
+  .did h3 {
+    font-size: 1.15rem;
+    font-stretch: 85%;
+    margin-bottom: 0.5rem;
+  }
+  .did ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--ink-2);
+  }
+  .did li {
+    margin-bottom: 0.4rem;
+  }
+  .made-note {
+    margin: 0.9rem 0 0;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-2);
+    font-size: 0.96rem;
+  }
+
+  .back {
+    margin: 3.5rem 0 5rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 960px) {
+    .glance {
+      grid-template-columns: 1fr 1fr;
+    }
+    .glance div:nth-child(3) {
+      border-left: 0;
+    }
+    .glance div:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+    .pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .glance {
+      grid-template-columns: 1fr;
+    }
+    .glance div {
+      border-left: 0 !important;
+      border-top: 1px solid var(--rule);
+    }
+    .glance div:first-child {
+      border-top: 0;
+    }
+    .index li {
+      grid-template-columns: 1fr;
+    }
+    .exhibit {
+      padding: 0.9rem 0.85rem 1rem;
+    }
+    /* Tighter cells so the five-column before and after tables fit a phone without sideways scrolling. */
+    table.mini {
+      font-size: 0.82rem;
+    }
+    table.mini th,
+    table.mini td {
+      padding-right: 0.55rem;
+    }
+    table.mini .wrap-cell {
+      min-width: 9rem;
+    }
+    table.rules th,
+    table.quotes tbody th {
+      white-space: normal;
+    }
+    .counts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 0.9rem;
+    }
+    .counts div:nth-child(4) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .counts dd {
+      font-size: 1.45rem;
+    }
+  }
+  @media print {
+    .sample {
+      margin-top: 1.5rem;
+    }
+    .exhibit {
+      break-inside: avoid;
+      padding-inline: 0;
+    }
+  }
+</style>

@@ -1,0 +1,281 @@
+---
+import Base from '../layouts/Base.astro';
+import Todo from '../components/Todo.astro';
+import { profile, experience, skills, education, languages, credentials } from '../data/profile';
+import { url } from '../lib';
+
+const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
+---
+
+<Base title="CV" description={`CV of ${profile.name}, ${profile.title}.`}>
+  <div class="wrap tools no-print">
+    <p>The same record as this site, in one column with standard headings, so application systems read it correctly.</p>
+    <div class="tool-buttons">
+      <button class="btn primary" type="button" onclick="window.print()">
+        <svg viewBox="0 0 16 16" aria-hidden="true"
+          ><path d="M4 6V2h8v4M4 12H2V6h12v6h-2M4 10h8v4H4z" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg
+        >
+        Print or save as PDF
+      </button>
+      <a class="btn ghost" href={url('Osama-Shihada-CV.docx')} download>
+        Word file
+        <svg class="to-down" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v9M4 7.5l4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+      </a>
+      <a class="btn ghost" href={url('Osama-Shihada-CV.txt')}>Plain text to paste</a>
+    </div>
+  </div>
+
+  <article class="cv sheet">
+    <header class="cv-head">
+      <div>
+        <h1>{profile.name}</h1>
+        <p class="cv-role">{profile.title} · {profile.focus}</p>
+      </div>
+      <ul class="cv-contact">
+        <li>{profile.location}</li>
+        <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+        <li><a href={profile.linkedin}>{profile.linkedinLabel}</a></li>
+        <li><a href={site}>{site.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></li>
+        <li>{profile.availability}</li>
+      </ul>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>{profile.pitch}</p>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      {
+        skills.map((s) => (
+          <p class="line">
+            <strong>{s.area}:</strong> {s.items.map((i) => i.name).join('; ')}
+          </p>
+        ))
+      }
+    </section>
+
+    {
+      experience.map((g) => (
+        <section>
+          <h2>{/experience$/i.test(g.title) ? g.title : `${g.title} experience`}</h2>
+          {g.entries.map((e) => (
+            <div class="item">
+              <div class="item-head">
+                <h3>
+                  {e.role}, <span class="place">{e.org}{e.place && ` · ${e.place}`}</span>
+                </h3>
+                <span class="period">{e.period}</span>
+              </div>
+              <ul>
+                {e.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      ))
+    }
+
+    <section>
+      <h2>Education</h2>
+      {
+        education.map((e) => (
+          <div class="item">
+            <div class="item-head">
+              <h3>
+                {e.degree}, <span class="place">{e.org}</span>
+              </h3>
+              <span class="period">{e.period}</span>
+            </div>
+            {e.note && <p class="note">{e.note}</p>}
+          </div>
+        ))
+      }
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul class="plain">
+        {
+          credentials.map((c) => (
+            <li>
+              {c.name}
+              {c.issuer && `, ${c.issuer}`}
+              {c.date && ` (${c.date})`}
+              {c.todo && <Todo>{c.todo}</Todo>}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      {
+        languages.map((l) => (
+          <p class="line">
+            <strong>{l.name}:</strong> {l.level}
+          </p>
+        ))
+      }
+    </section>
+  </article>
+</Base>
+
+<style>
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 2rem 1.25rem;
+    max-width: calc(210mm + 2 * var(--gutter));
+  }
+  .tools p {
+    margin: 0;
+    color: var(--ink-2);
+    max-width: 52ch;
+  }
+  .tool-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .cv {
+    max-width: 210mm;
+    margin: 0 auto 4rem;
+    padding: 14mm 15mm;
+    font-size: 0.93rem;
+    line-height: 1.42;
+  }
+  .cv-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 4px solid var(--navy);
+    align-items: flex-end;
+  }
+  h1 {
+    font-size: 2.6rem;
+    font-stretch: 68%;
+    font-weight: 800;
+    line-height: 0.9;
+  }
+  .cv-role {
+    margin: 0.4rem 0 0;
+    color: var(--blue);
+    font-weight: 600;
+    font-stretch: 88%;
+  }
+  .cv-contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: right;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+  }
+  .cv-contact a {
+    color: inherit;
+  }
+  section {
+    margin-top: 0.9rem;
+    break-inside: auto;
+  }
+  h2 {
+    font-size: 1rem;
+    font-stretch: 85%;
+    font-weight: 750;
+    color: var(--navy);
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 0.4rem;
+    break-after: avoid;
+  }
+  p {
+    margin: 0 0 0.35rem;
+  }
+  .item {
+    margin-bottom: 0.5rem;
+    break-inside: avoid;
+  }
+  .item-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  h3 {
+    font-size: 0.96rem;
+    font-stretch: 92%;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .place {
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .period {
+    font-stretch: 85%;
+    font-size: 0.85rem;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .note {
+    color: var(--ink-2);
+    margin: 0.1rem 0 0;
+  }
+  .item ul,
+  .plain {
+    margin: 0.15rem 0 0;
+    padding-left: 1rem;
+  }
+  .line strong {
+    font-stretch: 92%;
+  }
+
+  @media (max-width: 720px) {
+    .cv {
+      padding: 1.25rem 1.1rem;
+      margin-inline: var(--gutter);
+    }
+    .cv-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .cv-contact {
+      text-align: left;
+    }
+    .item-head {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 12mm 0;
+    }
+    @page :first {
+      margin-top: 0;
+    }
+    .cv {
+      max-width: none;
+      margin: 0;
+      padding: 10mm 14mm 0;
+      font-size: 9.4pt;
+    }
+    .cv-head {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+</style>

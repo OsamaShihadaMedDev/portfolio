@@ -1,0 +1,66 @@
+---
+// The heading block of one work sample: title, the task in a sentence, the tool and how it was made.
+import { sample, type SampleId } from '../data/samples.ts';
+
+interface Props {
+  id: SampleId;
+}
+const s = sample(Astro.props.id);
+---
+
+<header class="s-head">
+  <div>
+    <h2 id={s.id}>{s.title}</h2>
+    <p class="task">{s.task}</p>
+  </div>
+  <dl>
+    <div><dt>Tool</dt><dd>{s.tool}</dd></div>
+    <div><dt>How it was made</dt><dd>{s.made}</dd></div>
+  </dl>
+</header>
+
+<style>
+  .s-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(15rem, 1fr);
+    gap: 1.25rem clamp(2rem, 5vw, 4rem);
+    align-items: start;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--rule-strong);
+  }
+  h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    max-width: 26ch;
+    scroll-margin-top: 5rem;
+  }
+  .task {
+    margin: 0.7rem 0 0;
+    font-size: 1.08rem;
+    color: var(--ink-2);
+    max-width: 58ch;
+  }
+  dl {
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+  dl div {
+    padding: 0.55rem 0 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  dt {
+    font-stretch: 85%;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  dd {
+    margin: 0.1rem 0 0;
+    font-weight: 550;
+    line-height: 1.4;
+  }
+  @media (max-width: 820px) {
+    .s-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

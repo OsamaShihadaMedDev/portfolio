@@ -1,0 +1,8 @@
+﻿Record-ID,Visit date,Patient ID,Full Name,Sex,Age,Site,Service type
+DAB-45-01,02/11/2026,812345678,  amal   HASSAN,F,5,Site A – Deir al-Balah,Child health (<5)
+DAB-45-02,03/11/2026,463920175,OMAR k.,Male,41,Site B – Deir al-Balah,General consultation
+DAB-45-03,04/11/2026,827150394,huda saleh,female,27,Site A – Deir al-Balah ,Antenatal care
+
+DAB-45-04,05/11/2026,449201836,Khaled  Mansour,M,unknown,Site B – Deir al-Balah,NCD follow-up
+DAB-45-05,07/11/2026,805316247,lina abed,Female,2,Site A – Deir al-Balah,Child health (<5)
+DAB-45-06,08/11/2026,471093628,SAMI KHALIL ,male ,63,Site B – Deir al-Balah,NCD follow-up
