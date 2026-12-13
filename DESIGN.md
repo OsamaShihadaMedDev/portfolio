@@ -1,315 +1,267 @@
 ---
 name: Osama Shihada · Portfolio
-description: A candidate's profile, case study and CV set as a sober humanitarian report document.
+description: A warm, alive portfolio for a medical graduate moving into humanitarian data work: care teal, human coral, a heartbeat line, light and dark.
 colors:
-  paper: "#fbfbf9"
-  sheet: "#ffffff"
-  rule: "#cfd7df"
-  rule-strong: "#14263a"
-  ink: "#13202d"
-  ink-2: "#3b4957"
-  ink-3: "#56636f"
-  navy: "#14263a"
-  navy-2: "#1e3550"
-  on-navy: "#ffffff"
-  on-navy-2: "#b9c8d8"
-  blue: "#1d5c9e"
-  blue-wash: "#e8f0f8"
-  mark: "#f1ede0"
+  bg: "oklch(98.3% 0.009 195)"
+  bg-deep: "oklch(95.6% 0.016 190)"
+  surface: "oklch(100% 0 0)"
+  surface-2: "oklch(96.4% 0.017 188)"
+  line: "oklch(90% 0.018 205)"
+  line-strong: "oklch(80% 0.025 210)"
+  ink: "oklch(25% 0.035 235)"
+  ink-2: "oklch(39% 0.03 232)"
+  ink-3: "oklch(48% 0.025 230)"
+  heading: "oklch(23% 0.045 238)"
+  teal: "oklch(50% 0.1 192)"
+  teal-edge: "oklch(36% 0.08 200)"
+  on-teal: "oklch(100% 0 0)"
+  teal-ink: "oklch(44% 0.09 196)"
+  teal-soft: "oklch(93.5% 0.038 185)"
+  coral: "oklch(66% 0.165 31)"
+  coral-ink: "oklch(51% 0.16 32)"
+  coral-soft: "oklch(94.5% 0.035 35)"
+  now-bg: "oklch(90.5% 0.13 95)"
+  was-bg: "oklch(94% 0.03 35)"
+  before: "oklch(72% 0.02 230)"
+  night-bg: "oklch(18.5% 0.03 232)"
+  night-surface: "oklch(22.5% 0.032 230)"
+  night-ink: "oklch(94.5% 0.012 200)"
+  night-teal: "oklch(79% 0.12 180)"
+  night-coral: "oklch(74% 0.15 32)"
 typography:
   display:
-    fontFamily: "'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif"
-    fontSize: "clamp(3rem, 7vw, 5.6rem)"
-    fontWeight: 800
-    lineHeight: 0.9
-    letterSpacing: "-0.015em"
-    fontVariation: "'wdth' 66"
-    fontFeature: "'tnum'"
-  display-page:
-    fontFamily: "'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif"
-    fontSize: "clamp(2.3rem, 5.2vw, 4.2rem)"
-    fontWeight: 800
+    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "clamp(3rem, 8vw, 5.5rem)"
+    fontWeight: 700
     lineHeight: 0.95
-    letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 70"
-    fontFeature: "'tnum'"
+    letterSpacing: "-0.035em"
   headline:
-    fontFamily: "'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif"
-    fontSize: "clamp(1.75rem, 3.4vw, 2.5rem)"
+    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "clamp(2.2rem, 5vw, 4.2rem)"
     fontWeight: 700
-    lineHeight: 1.05
-    letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 78"
-    fontFeature: "'tnum'"
-  headline-prose:
-    fontFamily: "'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif"
-    fontSize: "clamp(1.5rem, 2.8vw, 2rem)"
-    fontWeight: 700
-    lineHeight: 1.05
-    letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 78"
-    fontFeature: "'tnum'"
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
   title:
-    fontFamily: "'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif"
-    fontSize: "clamp(1.35rem, 2.4vw, 1.7rem)"
-    fontWeight: 700
-    lineHeight: 1.05
-    letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 78"
-    fontFeature: "'tnum'"
-  title-group:
-    fontFamily: "'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif"
-    fontSize: "1.2rem"
-    fontWeight: 700
-    lineHeight: 1.05
-    fontVariation: "'wdth' 85"
-    fontFeature: "'tnum'"
-  role:
-    fontFamily: "'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif"
-    fontSize: "clamp(1.1rem, 2vw, 1.3rem)"
-    fontWeight: 600
-    lineHeight: 1.3
-    fontVariation: "'wdth' 85"
-    fontFeature: "'tnum'"
-  figure:
-    fontFamily: "'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif"
-    fontSize: "1.7rem"
+    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "clamp(1.5rem, 2.6vw, 1.95rem)"
     fontWeight: 700
     lineHeight: 1.1
-    fontVariation: "'wdth' 75"
-    fontFeature: "'tnum'"
-  lead:
-    fontFamily: "'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif"
+    letterSpacing: "-0.015em"
+  title-small:
+    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
     fontSize: "1.12rem"
-    fontWeight: 400
-    lineHeight: 1.6
-    fontVariation: "'wdth' 100"
-    fontFeature: "'tnum'"
-  body:
-    fontFamily: "'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.6
-    fontVariation: "'wdth' 100"
-    fontFeature: "'tnum'"
-  label:
-    fontFamily: "'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif"
-    fontSize: "0.88rem"
+    fontWeight: 700
+    lineHeight: 1.1
+  role:
+    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "clamp(1.15rem, 2.2vw, 1.4rem)"
     fontWeight: 600
     lineHeight: 1.3
-    fontVariation: "'wdth' 85"
+  figure:
+    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "1.6rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.02em"
     fontFeature: "'tnum'"
-  frame:
-    fontFamily: "'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif"
-    fontSize: "0.82rem"
+  body:
+    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.6
-    letterSpacing: "0.01em"
-    fontVariation: "'wdth' 85"
+    lineHeight: 1.65
+  label:
+    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "0.82rem"
+    fontWeight: 600
+    lineHeight: 1.5
+  frame:
+    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "0.84rem"
+    fontWeight: 400
+    lineHeight: 1.5
     fontFeature: "'tnum'"
 rounded:
-  none: "0px"
+  sm: "0.75rem"
+  md: "1.25rem"
+  lg: "1.75rem"
+  pill: "999px"
 spacing:
-  wrap: "76rem"
-  gutter: "clamp(1rem, 4vw, 2.5rem)"
-  section: "clamp(3rem, 7vw, 5rem)"
-  date-column: "11rem"
+  wrap: "72rem"
+  gutter: "clamp(1rem, 4.5vw, 2.5rem)"
+  section: "clamp(2.25rem, 5vw, 3.5rem)"
+  heading-column: "13rem"
 components:
   button-primary:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.on-navy}"
-    rounded: "{rounded.none}"
-    padding: "0.55rem 1.15rem"
-    height: "2.75rem"
-  button-primary-hover:
-    backgroundColor: "{colors.blue}"
-    textColor: "{colors.on-navy}"
+    backgroundColor: "{colors.teal}"
+    textColor: "{colors.on-teal}"
+    rounded: "{rounded.pill}"
+    padding: "0.65rem 1.35rem"
+    height: "2.9rem"
+  button-primary-edge:
+    backgroundColor: "{colors.teal-edge}"
+    rounded: "{rounded.pill}"
   button-ghost:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.none}"
-    padding: "0.55rem 1.15rem"
-    height: "2.75rem"
-  button-ghost-hover:
-    backgroundColor: "{colors.blue-wash}"
-    textColor: "{colors.navy}"
-  button-on-dark:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.none}"
-    padding: "0.55rem 1.15rem"
-    height: "2.75rem"
-  button-on-dark-hover:
-    backgroundColor: "{colors.blue-wash}"
-    textColor: "{colors.navy}"
-  header-sheet:
-    backgroundColor: "{colors.sheet}"
-    rounded: "{rounded.none}"
-    padding: "clamp(1.4rem, 3vw, 2.4rem)"
-  feature-row:
-    backgroundColor: "{colors.sheet}"
-    rounded: "{rounded.none}"
-    padding: "1.5rem 1.75rem"
-  topbar:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.on-navy-2}"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.heading}"
+    rounded: "{rounded.pill}"
+    padding: "0.65rem 1.35rem"
+    height: "2.9rem"
+  capsule:
+    backgroundColor: "{colors.teal-soft}"
+    textColor: "{colors.teal-ink}"
     typography: "{typography.label}"
-  closing-band:
-    backgroundColor: "{colors.navy-2}"
-    textColor: "{colors.on-navy}"
-    typography: "{typography.headline}"
-  footer:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.on-navy-2}"
+    rounded: "{rounded.pill}"
+    padding: "0.2rem 0.7rem"
+  capsule-coral:
+    backgroundColor: "{colors.coral-soft}"
+    textColor: "{colors.coral-ink}"
+    rounded: "{rounded.pill}"
+  panel:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.md}"
+    padding: "1.2rem 1.35rem"
+  nav-link-active:
+    backgroundColor: "{colors.teal-soft}"
+    textColor: "{colors.teal-ink}"
+    rounded: "{rounded.pill}"
+    padding: "0.45rem 0.85rem"
+  contact-panel:
+    backgroundColor: "{colors.teal}"
+    textColor: "{colors.on-teal}"
+    rounded: "{rounded.lg}"
 ---
 
 # Design System: Osama Shihada · Portfolio
 
 ## Overview
 
-**Creative North Star: "The Report Profile"**
+**Creative North Star: "Morning Clinic, Night Shift"**
 
-The site reads like the front pages of a humanitarian agency report written about one person: a navy masthead, a white header sheet with the name set large and condensed, a ruled fact list, then a linear document of ruled rows. It is meant to be read in a minute and printed without loss. The materials are a report's: warm-neutral paper, report-navy ink and bands, 1px hairline rules, one working blue. Nothing is decorative; the one figure on the home page is a real number with its date.
+A friendly, hand-made personal site with the warmth of a good teacher's blog, built from a health worker's world. Rounded type, rounded panels and things that press and spring make it feel alive; the materials keep it professional: care teal for action, coral for people and the heartbeat, a yellow highlighter for corrected data, and soft hued shadows instead of rules. Light mode is a cool, bright clinic morning; dark mode is the night shift, deep teal-ink with glowing mint and coral. The site follows the visitor's system setting until they choose.
 
-Density is that of a working document, not a brochure. Type is one variable grotesque whose width axis does the work a second family would do elsewhere: condensed for the name, headings, dates and labels, full width for prose. White sheets with 1px rules appear only where content needs a frame (header sheet, featured case study, case-study glance and figure, CV); everything else sits directly on the paper as ruled rows. Depth is drawn with rules, never cast. The system refuses dashboards, progress charts, skill chips, project-card grids and the photo-hero portfolio.
+The signature is a coral ECG trace drawn under the name. It appears once, animated, in the hero, and again still and faint in the contact panel. Every figure on the site is real or labelled fictional, and every animation shows something true: a trace, a press, a wipe from raw to clean data, bars growing to real values.
+
+The system replaced a sober UN-report look on 2026-12-13 at the owner's request. It rejects the stock clinic site (blue and white, stethoscope stock photos) and any red cross or red crescent imagery, which is a protected emblem.
 
 **Key Characteristics:**
-- Plain paper ground; white sheets with 1px rules only where content needs a frame, the primary ones topped by a 6px navy band.
-- One family (Archivo, width axis 66–100%), tabular numerals everywhere, no monospace.
-- One working blue: links, focus, role line, group titles, primary-button hover.
-- Linear document flow: header sheet, featured case study, grouped experience with a date column, ruled skills, two-column education, navy closing band.
-- Square corners, no shadows, no side stripes; every real figure carries its date or frame.
+- Cool aqua-white ground with white rounded panels (light); deep teal-ink ground with panels one step lighter (dark).
+- One family, Figtree variable: bold and tight for display, regular for prose.
+- Teal acts, coral is human, yellow marks corrections, grey-blue means "before".
+- Pill buttons; the primary is a pressable keycap on a darker edge.
+- Exactly four motions, all off under reduced motion.
 
 ## Colors
 
-A cool, near-monochrome report palette: navy ink on warm-neutral paper with one working blue.
+A full palette with three named roles on a cool neutral ground, each defined twice: morning (light) and night (dark).
 
 ### Primary
-- **Report Navy** (navy): top bar, footer, the 6px band on primary sheets, headings, primary buttons, the 2px strong rule under fact lists, group titles and table heads, and the case-study funnel bars. **Navy Deep Band** (navy-2) is the closing contact band and the nav hover underline.
-- **Working Blue** (blue): links, focus outlines, hover fill of the primary button, the role line under the name, the case-study subtitle, Experience and Education group titles, and the hovered featured-row title. Its pale **Blue Wash** (blue-wash) is the ghost and on-dark button hover fill.
+- **Care Teal** (teal): primary buttons, the brand mark, the contact panel, focus rings, bar fills, list markers, the slider divider. Its deep **Keycap Edge** (teal-edge) is the layer under the primary button. **Teal Ink** (teal-ink) is the text tone: links, the role line, page subtitles, skill-group titles. **Teal Wash** (teal-soft) fills capsules, the active nav pill and rank badges.
+
+### Secondary
+- **Human Coral** (coral): the ECG trace, the availability dot, the open-access bars, diamond markers on alternate experience groups. **Coral Ink** (coral-ink) is proof links and coral capsule text. **Coral Wash** (coral-soft) is the availability capsule, the "made with AI" notes, the limits box and dashboard callouts.
+
+### Tertiary
+- **Highlighter Yellow** (now-bg): behind corrected values only ("now" marks). **Correction Rose** (was-bg) with a dotted underline marks values as received. **Before Grey** (before) is the "before" series in charts.
 
 ### Neutral
-- **Paper** (paper): page ground. Plain; no ruled grid.
-- **Sheet White** (sheet): panels laid on the paper.
-- **Mark** (mark): a warm neutral wash used only behind "was" cells and passages in work-sample exhibits. It is a tint of the paper, not a new hue.
-- **Hairline Rule** (rule): 1px borders of sheets, row dividers, table rows, the featured row's reading divider.
-- **Strong Rule** (rule-strong): the 2px navy rule that opens a list or table.
-- **Ink** (ink), **Ink 2** (ink-2), **Ink 3** (ink-3): body text; secondary text (intro, organisations, bullet points, skill items); dates, frames and field names.
-- **On-Navy** (on-navy) and **On-Navy Muted** (on-navy-2): text on the top bar, closing band and footer.
+- **Morning Ground** (bg), **Deep Ground** (bg-deep: footer, dashboard tray), **Panel White** (surface), **Panel Tint** (surface-2: chart tracks, side facts, counts).
+- **Hairline** (line) and **Firm Line** (line-strong: table heads, outline buttons).
+- **Heading Ink** (heading), **Ink** (ink), **Ink 2** (ink-2: pitch, bullets), **Ink 3** (ink-3: dates, labels, frames).
+- Night versions (night-*) replace every token under `[data-theme='dark']`; print always uses the light values.
 
 ### Named Rules
-**The One Blue Rule.** Blue is the only accent. It marks interaction and a small set of fixed wayfinding lines (role line, subtitle, group titles); it never fills a surface larger than a button.
+**The Three Roles Rule.** Teal acts, coral is human, yellow corrects. A new element takes the role its meaning asks for, never a fourth hue.
 
-**The Navy Ink Rule.** Headings, bands and figures are navy, not black; body is ink. No other hue enters the palette.
+**The Highlighter Rule.** Yellow appears only behind data that was corrected. It is never decoration.
 
 ## Typography
 
-**Display Font:** Archivo Variable (with Archivo, Arial Narrow, sans-serif)
-**Body Font:** the same family at 100% width
-**Label/Mono Font:** none; labels are Archivo condensed, numerals are tabular
+**Display Font:** Figtree Variable (with Segoe UI, system-ui)
+**Body Font:** Figtree Variable
+**Label/Mono Font:** none
 
-**Character:** One sturdy grotesque played across its width axis, condensed and heavy for the name and headings, open and plain for prose. It reads like a printed report, not a terminal.
+**Character:** One clean geometric sans, friendly but quiet. At 700 with tight tracking it carries the name and page titles; at 400 it reads plainly for long prose. Chosen on 2026-12-13 to replace Rubik, which the owner found too heavy; an Arabic version will need a companion Arabic face.
 
 ### Hierarchy
-The ramp below is the set of sizes actually used across the three pages.
-- **Display** (800, clamp(3rem, 7vw, 5.6rem), 0.9, width 66%): the name in the home header sheet only. The CV sets the name at a fixed 2.6rem, width 68%.
-- **Display Page** (800, clamp(2.3rem, 5.2vw, 4.2rem), 0.95, width 70%, max 22ch): inner page titles (case study).
-- **Headline** (700, clamp(1.75rem, 3.4vw, 2.5rem), 1.05, width 78%, max 30ch): home section titles. The closing band question uses the same register at clamp(1.6rem, 3.4vw, 2.4rem), max 24ch.
-- **Headline Prose** (700, clamp(1.5rem, 2.8vw, 2rem), width 78%): case-study section heads; prose h3 at 1.25rem.
-- **Title** (700, clamp(1.35rem, 2.4vw, 1.7rem), width 78%, max 34ch): the featured case-study title; the limits box head at 1.4rem.
-- **Title Group** (700, 1.2rem, width 85%): blue group titles (Clinical and humanitarian, Research…) and the figure caption title (navy, width 78%); entry roles at 1.18rem, width 85%.
-- **Role** (600, clamp(1.1rem, 2vw, 1.3rem), width 85%, blue): the role line under the name; the case-study subtitle at 1.2rem, 550, width 88%.
-- **Figure** (700, 1.7rem, 1.1, width 75%, navy): the featured reading ("31 of 156"); funnel counts at 1.35rem.
-- **Lead** (400, 1.12rem, ink-2, max 56ch): the home intro.
-- **Body** (400, 1.0625rem, 1.6, width 100%): prose at 62–70ch; tables at 0.98rem; footer at 0.95rem. The CV sheet sets body at 0.93rem / 1.42 (9.4pt in print), entry heads 0.96rem, section heads 1rem at 750.
-- **Label** (600, 0.88rem, width 85%): nav (0.98rem), buttons (1rem, 650), brand role, table heads and dates (0.85rem), small links (0.92rem). Sentence case, tracking no more than 0.01em.
-- **Frame** (400, 0.82rem, width 85%, ink-3): the date line under a figure; fact-list field names share the size at 600 (0.8rem in the case-study glance).
+- **Display** (700, clamp(3rem, 8vw, 5.5rem), 0.95, -0.035em): the name in the home hero only.
+- **Headline** (700, clamp(2.2rem, 5vw, 4.2rem), 1.02, -0.03em): inner page titles.
+- **Title** (700, clamp(1.5rem, 2.6vw, 1.95rem), 1.1): section headings in the left column; prose h2 at clamp(1.5rem, 2.8vw, 2rem).
+- **Title small** (700, 1.05–1.3rem): panel titles, group titles, sample sub-heads.
+- **Role** (600, clamp(1.15rem, 2.2vw, 1.4rem), teal ink): the role line and page subtitles.
+- **Figure** (700, 1.6rem, tabular): dashboard counts; the share figure goes to clamp(2.6rem, 5vw, 3.4rem).
+- **Body** (400, 1.0625rem, 1.65): prose, max 68ch; the hero pitch 1.13rem at 58ch.
+- **Label** (600, 0.78–0.84rem): field names, capsules, frames.
 
 ### Named Rules
-**The One Family Rule.** Archivo only, with tabular numerals site-wide. Hierarchy comes from width, weight and size. No monospace, no second family, no system display face. One exception: Archivo has no Arabic glyphs, so Arabic text (the bilingual letter sample) falls back to a system Arabic face (Noto Naskh Arabic, Segoe UI, Tahoma).
-
-**The Standard Headings Rule (from 2026-12-11).** Every section heading uses the plain word a recruiter or CV parser expects: Summary, Skills, Selected work, Experience, Education, Certifications, Languages, Contact. Experience groups on the CV end in "experience". No creative section names.
-
-**The Frame Rule.** Every real figure carries its frame (snapshot date, window, n) in the frame style beside or under it. A number without a date does not ship.
+**The Tabular-Where-It-Counts Rule.** Tabular numerals only in tables, frames and figures; running text keeps proportional figures.
 
 ## Layout
 
-Content sits in a 76rem wrap with a fluid gutter. The home page (redesigned 2026-12-11 for recruiter and ATS scanning) is the header sheet followed by standard sections. The header sheet is a 1.55fr : 1fr split: name, blue role line, a plain-text contact line (location · email · LinkedIn) and three buttons (Open CV, CV as Word file, Email me) on the left; optional photo and a ruled fact list (Degree, Based in, Languages, Availability) on the right. Every section after it uses the **margin-head layout**: a 2px navy rule across the wrap, the section heading in a 13rem left column (sticky under the top bar on desktop), the content beside it. In order: Summary (intro plus a "Looking for" line); Skills (area in a 12rem column beside a list, each skill with a proof link to the sample or case-study section that shows it, right-aligned); Selected work (the featured case-study row, then the work-samples list beside the before/after peek); Experience (blue group titles, a 9.5rem date column beside role, organisation and bullets); Education; Certifications; Languages; then the navy Contact band and footer. Under 860px the margin heads stack above their content.
-
-The case study is a 70%-width title, a blue subtitle, a four-cell glance sheet, then a 12rem sticky contents rail beside a 68ch prose column. The CV is a single 210mm white sheet.
-
-Responsive: the header sheet and featured row stack under 900px (the reading's divider turns horizontal and the arrow box drops) and the education columns stack; date columns stack above their entries under 640px. The top bar stops being sticky and wraps its nav under 760px; the footer stacks under 820px. On the case study the glance goes 2-up and the contents rail hides under 960px, 1-up under 560px; the CV head and columns stack under 720px.
-
-Print: global print is 10pt on white with 14mm margins; nav, footer, buttons and contents rail drop (no-print), sheet borders drop, links print as ink. The CV prints on A4 at 9.4pt (currently two pages), its navy head rule printed with exact colour. Print forces letter-spacing 0, word-spacing 0.06em and no kerning so PDF text keeps real word spaces.
+A 72rem column with a fluid gutter. Profile sections put the heading in a 13rem sticky left column and the content beside it; below 860px the heading stacks on top. The hero is two columns (text 1.35fr, portrait 1fr) and stacks below 900px. The case study opens with a full-width dashboard tray (2×2 panels, one column below 960px), then a 12rem sticky contents list beside the prose. Work samples open with a responsive grid of sample cards (min 21rem). Section rhythm is clamp(2.25rem, 5vw, 3.5rem); groups inside a section use 1–2.25rem. The header is sticky on wide screens and static on phones, where the nav wraps under the brand.
 
 ## Elevation & Depth
 
-Flat. There are no shadows anywhere. Depth is layers of paper: plain ground, white sheet on it, a 6px navy band on top of primary sheets, and 1px / 2px rules inside. The only inset box-shadow is the nav's 3px underline, a drawn line, not elevation.
+Depth is soft, hued shadow, never hard offsets or rules. Panels rest on a small shadow; feature panels carry a medium one; link cards lift to the large one on hover. In dark mode the shadows deepen to near-black. The only stacked material is the primary button's keycap edge and the tilted teal card behind the portrait.
+
+### Shadow Vocabulary
+- **Rest** (`--shadow-sm`): panels, tiles.
+- **Raised** (`--shadow`): dashboard panels, exhibits, the facts card, the photo.
+- **Lifted** (`--shadow-lift`): a link card under the pointer.
 
 ### Named Rules
-**The Drawn-Not-Cast Rule.** If it needs separation, rule it. A blur radius never appears.
+**The Lift-On-Intent Rule.** Shadows grow only in answer to a pointer; nothing pulses or floats on its own.
 
 ## Shapes
 
-Square corners throughout (0px): buttons, sheets, the arrow box, the photo frame, table cells. Borders are 1px hairlines; lists and tables open with a 2px navy rule; primary sheets carry a 6px navy top band (home header sheet, case-study glance, limits box); the CV head closes with a 4px navy rule. Buttons and the arrow box use a 1.5px navy border.
+Generous, friendly curves: 0.75rem for small panels, list cards and table papers; 1.25rem for panels; 1.75rem for the dashboard tray, contact panel and portrait; full pills for buttons, nav links, capsules and the theme switch. Diamonds (a rotated rounded square) mark experience groups. The portrait sits on a teal card rotated 4°.
 
 ## Components
 
 ### Buttons
-Square, ruled, navy: a form's submit button.
-- **Shape:** square (0px), 1.5px navy border, min height 2.75rem, padding 0.55rem 1.15rem, Label style at 1rem, 650, width 85%. An inline 16px arrow or print glyph may lead or trail, drawn as SVG.
-- **Primary:** navy fill, white label. Hover fills blue, border follows.
-- **Ghost:** white fill, navy label and border. Hover fills blue-wash.
-- **On dark (closing band):** white fill with navy label, hover blue-wash; the ghost variant is a pale-blue outline (#8fa9c4) with white label, hover navy fill and white border.
-- **Focus:** global 2px blue outline at 3px offset. Colour transitions 0.18s cubic-bezier(0.2, 0.7, 0.2, 1).
+- **Shape:** full pill (999px), min height 2.9rem.
+- **Primary:** a keycap. Teal face lifted 4px over a Keycap Edge; on hover it rises to about 6px with a spring; on press it sinks to 1px in 80ms.
+- **Ghost:** white pill with a 1.5px firm-line ring; on hover it rises 2px, the ring turns teal and a soft shadow appears.
+- **On teal:** inside the contact panel the primary becomes a white keycap and the ghost a translucent white ring.
+- **Focus:** 2.5px teal outline, 3px offset, on the face.
 
-### Header sheet
-White sheet, 1px rule, 6px navy top band, padding clamp(1.4rem, 3vw, 2.4rem). Holds the name, blue role line, intro, three buttons, and on the right the photo (when present) above a ruled fact list: 2px navy rule on top, 1px rules between, field name in frame size at 600 ink-3, value at 600 ink.
+### Chips (capsules)
+- **Style:** pill, Teal Wash with Teal Ink text (tools, "Case study"); coral variant for status and fictional-data notices; plain variant (Panel Tint, Ink 2) for tool names on sample cards.
 
-### Featured case-study row (signature)
-One white sheet with a 1px rule that is itself the link: title, one-line summary, and a reading column holding one framed figure (count in Figure style, words in ink-2, snapshot date in Frame style), closed by a 3rem square navy-ruled arrow box. Hover: border turns navy, title turns blue, arrow box fills navy. Never a card grid; there is one featured row.
-
-### Ruled rows (experience, skills, education)
-Entries sit on the paper, not in cards: a 2px navy rule under the group title, a 1px rule under each row, the date in the 11rem column in condensed 600 ink-3. Bullets in ink-2, max 70ch.
-
-### Data table and funnel figure
-Tables: Label-style heads over a 2px navy rule, 1px rule between rows, numbers right-aligned in tabular figures; wide tables scroll inside their container. The funnel figure is a white sheet whose caption pairs a navy title with its frame line over a 2px navy rule; each row has a label, a navy bar on a pale track, the count, the percentage and a note. The bars grow once on load (scaleX, 0.9s cubic-bezier(0.16, 1, 0.3, 1), staggered 120ms per row).
-
-### Motion (2026-12-11)
-CSS only, no script, all of it decorative to reading: with motion reduced or unsupported, everything is simply there. **Drawn, not cast:** the home header's 6px navy band draws across the sheet once on load (scaleX from the left, 0.75s, ease-out-expo), then the fact-list rules draw one after another (90ms apart). Each section's opening 2px rule draws as the section scrolls into view, and in work-sample exhibits each "now" correction washes in as its row arrives (both scroll-driven via `animation-timeline: view()`, behind `@supports`). Arrows lean 3px the way they point on hover and focus; download icons dip 2px. Moving between pages, the navy top bar holds still and the page underneath cross-fades in 220ms (cross-document view transitions). `prefers-reduced-motion: reduce` turns all of it off, including the page cross-fade.
-
-### Favicon and preview card
-The favicon is a report masthead in miniature: a navy square, a white band, two white rules and a short blue rule (`public/favicon.svg`, with ICO, Apple touch and manifest sizes rendered from it). The link-preview card (`public/og.png`, 1200×630) is a white sheet with the 12px navy band, the name in condensed Archivo, the blue role line and a ruled footer with location, languages, availability and address. Both are made by `scripts/make-icons.mjs`.
-
-### Work-sample exhibit (work samples page, home snippet)
-Each sample opens with a 2px navy rule, then a title and one-sentence task beside a ruled two-row fact list (Tool, How it was made). The exhibit is a white sheet with the funnel figure's caption (navy title, frame line, 2px navy rule) holding a before and after pair: two columns, each under a blue side label, as compact tables (0.9rem, fixed 2.3rem rows so the two sides stay level), file-name lists, or an email or letter set on paper-coloured blocks. Under 960px the pair stacks. Two marks carry the comparison and nothing else on the site uses them: **was** (mark, a warm neutral wash, with a dotted ink-3 underline) for what was wrong in the input, and **now** (blue-wash, navy, weight 650) for what was corrected. Both differ in more than colour, and a legend line under the exhibit names them. Rows taken out are stated in words in the after table. Below the exhibit: a "What I did" list at 72ch, an optional note on AI assistance behind a 1px rule, an optional real screenshot in a 1px frame (it keeps a readable width and scrolls sideways on phones), and the download list as ruled rows. Samples sit in ruled sequence down the page; there is no card grid. The home page shows a ruled list of the first four samples beside one small exhibit of three real corrected cells.
+### Cards / Containers
+- **Corner Style:** 1.25rem (panels), 0.75rem (list cards).
+- **Background:** Panel White on the ground; Panel Tint for side facts and counts.
+- **Shadow Strategy:** see Elevation.
+- **Border:** 1px Hairline.
+- **Internal Padding:** 1–1.35rem.
 
 ### Navigation
-Navy top bar, sticky on desktop: the name in condensed bold 1.15rem plus the role in on-navy-muted, and four links (Profile · Case study · Work samples · CV) in Label style on-navy-muted. The CV page offers three outputs of the same record: print or save as PDF, a Word file (`/Osama-Shihada-CV.docx`) and plain text to paste (`/Osama-Shihada-CV.txt`), both generated at build time from `profile.ts` by `src/lib/cv.ts`. Hover turns white with a 3px navy-2 underline; the current page is white with a 3px light-blue underline. No icons. The case study adds a contents rail: ink-2 links on a 1px left rule, blue on hover.
+- Brand mark (the "heart-cardiogram" icon from Health Icons, healthicons.org, public domain, in coral on a night-blue rounded square; the same mark is the favicon) and name on the left; four pill links on the right, Ink 2 at rest, Panel Tint on hover, Teal Wash with Teal Ink and 600 weight when current; a round theme switch showing the mode you would switch to.
 
-### Closing band and footer
-The home page ends with a navy-2 band: the hiring question in Headline style, white, beside on-dark buttons. Below it on every page, a navy footer in three columns (identity, links, updated date and data note).
+### Programme dashboard (signature)
+A Deep Ground tray holding four white panels: a funnel (label and count over a rounded track, note below), paired before/during bars with a "times as many" capsule, a coral funnel with a coral-wash callout, and a large share figure with ranked badges. A one-line note says the view was built for the site from the programme's figures.
 
-### Photo
-Rendered only when a photo file exists in the project assets: 8rem × 10rem, cover-cropped, framed by a 1px rule. With no file there is no slot and no placeholder.
+### Before/after wipe (signature)
+Two row-aligned tables stacked in one cell; the cleaned table is clipped from a teal divider with a round grip. A labelled range input (Before … After) is the accessible control; mouse drags anywhere, touch drags from the grip. In print the tables stack.
 
-### Dev-only TODO note
-Notes about missing content render only in the dev server and are stripped from the build. They are not part of the visual system and never ship.
+### Motion (exactly four)
+1. **ECG trace** draws once under the name on load (1.9s).
+2. **Spring** lift and press on buttons and link cards (`--spring`, a linear() spring).
+3. **Wipe** between raw and clean data, driven by the reader.
+4. **Dashboard** bars grow and figures count up once as each panel enters view (1.1s ease-out, staggered).
+Everything is at its final state without JavaScript and under reduced motion. No page transitions.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the ground plain paper and put framed content on white sheets with 1px rules; give primary sheets a 6px navy band.
-- **Do** lay lists out as ruled rows on the paper, opened by a 2px navy rule, with dates in a condensed ink-3 column.
-- **Do** give every real figure its frame (snapshot date, window, n) in the frame style.
-- **Do** set the name and headings in condensed Archivo (66–85% width) and body at 100%, with tabular numerals.
-- **Do** keep blue to links, focus, hover and the fixed wayfinding lines (role line, subtitle, group titles).
-- **Do** keep print legible: letter-spacing 0 and word spacing kept so PDF text stays searchable.
+- **Do** follow the Three Roles Rule: teal acts, coral is human, yellow corrects.
+- **Do** keep every figure real or labelled fictional, with its date or frame beside it.
+- **Do** define every colour for both themes, and check contrast in both.
+- **Do** keep motion to the four named effects, each with a reduced-motion state that is already final.
+- **Do** let the CV stay a white sheet in both themes, as it prints.
 
 ### Don't:
-- **Don't** add a page-wide grid, progress charts, dashboards, status marks or skill chips.
-- **Don't** round corners, cast shadows, or add side-stripe accent borders to cards or callouts.
-- **Don't** put kickers or eyebrow labels above headings.
-- **Don't** use monospace, a second family, or system display faces.
-- **Don't** ship placeholder photos or empty slots; the photo appears only when the file exists.
-- **Don't** ship dev-only TODO notes to production.
+- **Don't** use a red cross, red crescent or any medical emblem; the O-and-heartbeat mark is the brand.
+- **Don't** add hard offset shadows, gradient text, glass, side stripes or kickers above headings.
+- **Don't** use yellow for anything but corrected data.
+- **Don't** add page transitions, scroll-drawn rules or ambient looping animation.
+- **Don't** apply tabular numerals to running text.

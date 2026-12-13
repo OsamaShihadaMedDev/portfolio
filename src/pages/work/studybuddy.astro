@@ -1,17 +1,25 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib';
+import mark from '../../assets/studybuddy-mark.png';
+import flat6labs from '../../assets/logos/flat6labs.png';
+import corti from '../../assets/logos/corti.png';
+import taqat from '../../assets/logos/taqat-academy.png';
+import { funnel, activity, dailyUsers, openAccess, withoutTopTwo, subjects, cardiologyShare } from '../../data/studybuddy';
 
-const funnel = [
-  { label: 'Enrolled', n: 156, note: 'signed up through the form' },
-  { label: 'Activated', n: 31, note: 'redeemed their access code' },
-  { label: 'Active', n: 25, note: 'used at least one feature' },
-  { label: 'Regular', n: 5, approx: true, note: 'used it on most days' },
+const pct = (n: number, of: number) => Math.round((n / of) * 100);
+const times = (a: number, b: number) => (b / a).toFixed(1);
+
+// The programmes behind StudyBuddy AI, as listed on its own pitch deck.
+const backers = [
+  { logo: flat6labs, name: 'Flat6Labs', what: 'Nawah pre-accelerator' },
+  { logo: corti, name: 'Corti', what: 'Corti for Startups' },
+  { logo: taqat, name: 'TAQAT Academy', what: 'CodeMap programme' },
 ];
-const max = funnel[0].n;
-const pct = (n: number) => Math.round((n / max) * 100);
 
 const toc = [
+  ['dashboard', 'Dashboard'],
   ['context', 'Context'],
   ['design', 'What I designed'],
   ['indicators', 'Indicators'],
@@ -28,20 +36,163 @@ const toc = [
 >
   <section class="head">
     <div class="wrap">
+      <span class="capsule">Case study · real programme</span>
       <h1>Running and monitoring an early-access programme for 156 medical students</h1>
-      <p class="sub">StudyBuddy AI · Gaza · October – November 2026</p>
+      <p class="sub">
+        <Image src={mark} alt="" width={96} class="mark" />
+        StudyBuddy AI · Gaza · October – November 2026
+      </p>
 
-      <dl class="glance sheet">
-        <div><dt>My role</dt><dd>Founder. I designed and ran the programme on my own.</dd></div>
-        <div><dt>Participants</dt><dd>About 156 medical students in Gaza, from at least two universities</dd></div>
-        <div><dt>Data sources</dt><dd>Enrolment form, usage logs (PostgreSQL), surveys</dd></div>
-        <div><dt>Recognition</dt><dd>Flat6Labs Nawah programme; Corti for Startups</dd></div>
+      <dl class="glance">
+        <div class="sheet"><dt>My role</dt><dd>Founder. I designed and ran the programme on my own.</dd></div>
+        <div class="sheet"><dt>Participants</dt><dd>About 156 medical students in Gaza, from at least two universities</dd></div>
+        <div class="sheet"><dt>Data sources</dt><dd>Enrolment form, usage logs (PostgreSQL), surveys</dd></div>
       </dl>
+
+      <div class="backers">
+        <p class="backers-label">StudyBuddy AI is backed by</p>
+        <ul>
+          {
+            backers.map((b) => (
+              <li>
+                <Image src={b.logo} alt={b.name} height={72} class="logo" />
+                <span>{b.what}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* Bars grow and figures count up as each panel scrolls into view (script at the end). */}
+  <section class="dash" id="dashboard" aria-labelledby="dash-title" data-dash>
+    <div class="wrap">
+      <div class="dash-head">
+        <h2 id="dash-title">Programme dashboard</h2>
+        <p class="frame">Aggregate figures from the programme’s usage logs. No individual can be identified.</p>
+      </div>
+
+      <div class="panels">
+        <figure class="panel sheet">
+          <figcaption>
+            <span class="p-title">From sign-up to regular use</span>
+            <span class="frame">First 8 days · snapshot 6 Nov 2026 · n = {funnel[0].n} enrolled</span>
+          </figcaption>
+          <ol class="bars">
+            {
+              funnel.map((f, i) => (
+                <li style={`--p:${Math.max(f.n / funnel[0].n, 0.02)};--i:${i}`}>
+                  <span class="b-label">{f.label}</span>
+                  <span class="b-n" data-count={f.n} data-prefix={f.approx ? '~' : ''}>
+                    {f.approx ? '~' : ''}
+                    {f.n}
+                  </span>
+                  <span class="b-track" aria-hidden="true"><span class="b-fill" /></span>
+                  <span class="b-note">
+                    {f.note}
+                    {i > 0 && <span class="b-pct"> · {pct(f.n, funnel[0].n)}% of enrolled</span>}
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+        </figure>
+
+        <figure class="panel sheet">
+          <figcaption>
+            <span class="p-title">Activity in 8 days, before and during</span>
+            <span class="frame">Same-length windows, all accounts</span>
+          </figcaption>
+          <div class="pairs">
+            {
+              activity.map((a, ai) => {
+                const top = Math.max(a.before, a.during);
+                return (
+                  <div class="pair-row">
+                    <p class="pr-head">
+                      <span>{a.measure}</span>
+                      <span class="capsule">{times(a.before, a.during)} times as many</span>
+                    </p>
+                    <ul class="pr-bars">
+                      <li class="before" style={`--p:${a.before / top};--i:${ai * 2}`}>
+                        <span class="pb-label">Before</span>
+                        <span class="b-track" aria-hidden="true"><span class="b-fill" /></span>
+                        <span class="b-n" data-count={a.before}>{a.before}</span>
+                      </li>
+                      <li class="during" style={`--p:${a.during / top};--i:${ai * 2 + 1}`}>
+                        <span class="pb-label">During</span>
+                        <span class="b-track" aria-hidden="true"><span class="b-fill" /></span>
+                        <span class="b-n" data-count={a.during}>{a.during}</span>
+                      </li>
+                    </ul>
+                  </div>
+                );
+              })
+            }
+            <p class="dau">
+              <span>Daily active users</span>
+              <span><span class="muted">{dailyUsers.before}</span> → <strong>{dailyUsers.during}</strong></span>
+            </p>
+          </div>
+        </figure>
+
+        <figure class="panel sheet coral">
+          <figcaption>
+            <span class="p-title">After free access opened</span>
+            <span class="frame">First 6 days from 13 Nov 2026 · n = {openAccess[0].n} new accounts</span>
+          </figcaption>
+          <ol class="bars">
+            {
+              openAccess.map((f, i) => (
+                <li style={`--p:${Math.max(f.n / openAccess[0].n, 0.03)};--i:${i}`}>
+                  <span class="b-label">{f.label}</span>
+                  <span class="b-n" data-count={f.n}>{f.n}</span>
+                  <span class="b-track" aria-hidden="true"><span class="b-fill" /></span>
+                  <span class="b-note">
+                    {f.note}
+                    {i > 0 && <span class="b-pct"> · {pct(f.n, openAccess[0].n)}%</span>}
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="p-note">
+            Without the two heaviest accounts, question-bank answers were flat: <strong>{withoutTopTwo.during}</strong> against {withoutTopTwo.before} the week
+            before. People try it; few return.
+          </p>
+        </figure>
+
+        <figure class="panel sheet">
+          <figcaption>
+            <span class="p-title">Most practised subjects</span>
+            <span class="frame">Share of question-bank answers, first 8 days</span>
+          </figcaption>
+          <p class="share">
+            <span class="share-n"><span class="muted-sm">about</span> <span data-count={cardiologyShare}>{cardiologyShare}</span>%</span>
+            <span class="share-label">of all answers were in cardiology</span>
+          </p>
+          <ol class="ranks">
+            {subjects.map((s, i) => <li><span class="rank" aria-hidden="true">{i + 1}</span>{s}</li>)}
+          </ol>
+        </figure>
+      </div>
+      <p class="dash-foot">
+        I chose these indicators and read them myself during the programme. This dashboard view was built for this site from those figures.
+      </p>
+      <p class="dash-dl no-print">
+        <a class="btn ghost" href={url('work/studybuddy/figures.csv')} download="StudyBuddy-early-access-figures.csv">
+          <span>
+            Download these figures (CSV)
+            <svg class="to-down" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v9M4 7.5l4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+        </a>
+      </p>
     </div>
   </section>
 
   <div class="wrap body-grid">
-    <nav class="toc no-print" aria-label="On this page">
+    <nav class="toc no-print" aria-label="On this page" data-toc>
       <ol>
         {toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
       </ol>
@@ -54,6 +205,11 @@ const toc = [
         final year of medicine: a student types a topic and gets a structured study sheet with PubMed citations, spaced-repetition
         flashcards and a USMLE-style question bank. It had paying users across the MENA region before moving to free access in
         November 2026.
+      </p>
+      <p>
+        Quality is checked before anything reaches a student. Every AI-written question goes through automatic checks against 14
+        item-writing rules and a blind answer check, in which the answer is worked out without seeing the key. Of the first 1,302
+        questions generated, 906 passed and were shown to students; the rest were held back for review.
       </p>
       <p>
         On 29 October 2026 I opened a month-long early-access programme for medical students in Gaza. I treated it as a small
@@ -95,44 +251,13 @@ const toc = [
       </div>
 
       <h2 id="results">Results</h2>
-      <figure class="funnel sheet">
-        <figcaption>
-          <span class="fc-title">Participation in the first eight days</span>
-          <span class="frame">Snapshot 6 Nov 2026 · day 8 · n = 156 enrolled</span>
-        </figcaption>
-        <ol>
-          {
-            funnel.map((f, i) => (
-              <li style={`--w:${Math.max(pct(f.n), 2)}%;--i:${i}`}>
-                <span class="f-label">{f.label}</span>
-                <span class="f-bar" aria-hidden="true"><span /></span>
-                <span class="f-n">
-                  {f.approx ? '~' : ''}
-                  {f.n}
-                </span>
-                <span class="f-pct">{pct(f.n)}%</span>
-                <span class="f-note">{f.note}</span>
-              </li>
-            ))
-          }
-        </ol>
-      </figure>
       <p>
-        Activity rose sharply against the eight days before the programme. Cardiology was the most practised subject (about 39% of
-        question-bank answers), then obstetrics and gynaecology, then haematology.
+        In the first eight days, {funnel[1].n} of {funnel[0].n} enrolled students redeemed their code and {funnel[2].n} used at least one
+        feature; about {funnel[3].n} used it on most days. Activity rose sharply against the eight days before the programme:
+        {activity[0].during} question-bank answers against {activity[0].before}, and {activity[1].during} study sheets against {activity[1].before}.
+        Cardiology was the most practised subject (about {cardiologyShare}% of question-bank answers), then obstetrics and gynaecology, then
+        haematology. <a href="#dashboard">See the dashboard</a>.
       </p>
-      <div class="table-scroll">
-        <table class="data compare">
-          <thead>
-            <tr><th>Measure, per 8 days</th><th class="num">Before</th><th class="num">Programme</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Question-bank answers</td><td class="num">56</td><td class="num">535</td></tr>
-            <tr><td>Study sheets generated</td><td class="num">39</td><td class="num">113</td></tr>
-            <tr><td>Daily active users</td><td class="num">about 5</td><td class="num">11–20</td></tr>
-          </tbody>
-        </table>
-      </div>
 
       <h2 id="learning">What changed because of the data</h2>
       <ul>
@@ -142,11 +267,12 @@ const toc = [
         </li>
         <li>
           <strong>Open access.</strong> On 13 November 2026 the platform moved to free access with one daily usage limit. In the first
-          six days: 37 new accounts, 23 of them tried a feature, and 3 came back on a second day.
+          six days: {openAccess[0].n} new accounts, {openAccess[1].n} of them tried a feature, and {openAccess[2].n} came back on a second day.
         </li>
         <li>
           <strong>The honest reading.</strong> People try it; few return. In that open-access week volume rose, but two accounts
-          produced most of it. Without them, question-bank answers were flat against the week before (163 against 159). Retention, not sign-ups, is the problem to solve next.
+          produced most of it. Without them, question-bank answers were flat against the week before ({withoutTopTwo.during} against
+          {withoutTopTwo.before}). Retention, not sign-ups, is the problem to solve next.
         </li>
       </ul>
 
@@ -167,7 +293,7 @@ const toc = [
         </li>
       </ul>
 
-      <aside id="limits" class="limits sheet">
+      <aside id="limits" class="limits">
         <h2>What this data cannot tell you</h2>
         <ul>
           <li>Participants chose to sign up, so they are not representative of all medical students in Gaza.</li>
@@ -182,179 +308,462 @@ const toc = [
   </div>
 </Base>
 
+<script>
+  // Contents list: mark the section being read. A colour change only, not an animation.
+  const toc = document.querySelector<HTMLElement>('[data-toc]');
+  if (toc) {
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const targets = links.map((a) => document.getElementById(a.hash.slice(1))).filter((el): el is HTMLElement => !!el);
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const line = innerHeight * 0.3;
+      let current = targets[0];
+      for (const t of targets) if (t.getBoundingClientRect().top <= line) current = t;
+      // At the very bottom of the page the last section wins, even if its heading never reaches the line.
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = targets[targets.length - 1];
+      for (const a of links) {
+        if (a.hash === '#' + current.id) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    update();
+  }
+
+  // Motion 4. Without this script (or with reduced motion) every bar and figure is already at its final value.
+  const dash = document.querySelector<HTMLElement>('[data-dash]');
+  if (dash && 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const counters = (root: Element) => root.querySelectorAll<HTMLElement>('[data-count]');
+    const count = (el: HTMLElement) => {
+      const end = Number(el.dataset.count);
+      const prefix = el.dataset.prefix ?? '';
+      const start = performance.now();
+      const ms = 1100;
+      const tick = (now: number) => {
+        const t = Math.min((now - start) / ms, 1);
+        const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+        el.textContent = prefix + Math.round(end * eased);
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const panels = dash.querySelectorAll<HTMLElement>('.panel');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('in');
+          counters(e.target).forEach(count);
+          io.unobserve(e.target);
+        }
+      },
+      { threshold: 0.2 },
+    );
+    panels.forEach((p) => {
+      // Only panels still below the fold wait for the reader; anything already on screen plays at once.
+      p.classList.add('armed');
+      counters(p).forEach((el) => (el.textContent = (el.dataset.prefix ?? '') + '0'));
+      io.observe(p);
+    });
+  }
+</script>
+
 <style>
   .head {
-    padding-block: clamp(2rem, 5vw, 3.5rem) 2rem;
+    padding-block: clamp(2.25rem, 5vw, 3.75rem) 1.5rem;
   }
   h1 {
-    font-size: clamp(2.3rem, 5.2vw, 4.2rem);
-    font-stretch: 70%;
-    font-weight: 800;
-    line-height: 0.95;
+    font-size: clamp(2.2rem, 5vw, 3.9rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
     max-width: 22ch;
+    margin-top: 1rem;
   }
   .sub {
-    font-stretch: 88%;
     font-size: 1.2rem;
-    color: var(--blue);
-    font-weight: 550;
+    color: var(--teal-ink);
+    font-weight: 600;
     margin: 0.9rem 0 0;
+  }
+  .sub:has(.mark) {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .mark {
+    width: 2.4rem;
+    height: auto;
+    flex: none;
   }
   .glance {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
     margin: 2rem 0 0;
-    border-top: 6px solid var(--navy);
   }
   .glance div {
-    padding: 0.85rem 1.1rem 1rem;
-    border-left: 1px solid var(--rule);
-  }
-  .glance div:first-child {
-    border-left: 0;
+    padding: 0.9rem 1.1rem 1rem;
   }
   dt {
-    font-stretch: 85%;
     font-size: 0.8rem;
     font-weight: 600;
     color: var(--ink-3);
   }
   dd {
     margin: 0.15rem 0 0;
-    font-weight: 550;
+    font-weight: 500;
+    color: var(--heading);
     line-height: 1.4;
   }
 
+  /* the programmes behind StudyBuddy: real logos, kept quiet and monochrome */
+  .backers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 2rem;
+    margin-top: 1.5rem;
+    padding: 1rem 1.4rem;
+    border-radius: var(--radius);
+    border: 1px dashed var(--line-strong);
+  }
+  .backers-label {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--ink-3);
+  }
+  .backers ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2.5rem;
+  }
+  .backers li {
+    display: grid;
+    justify-items: start;
+    gap: 0.35rem;
+  }
+  .logo {
+    height: 1.9rem;
+    width: auto;
+    opacity: 0.85;
+  }
+  :global([data-theme='dark']) .logo {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  .backers li span {
+    font-size: 0.84rem;
+    color: var(--ink-3);
+  }
+
+  /* ---------- dashboard ---------- */
+  .dash {
+    padding-block: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .dash > .wrap {
+    padding-block: clamp(1.4rem, 3vw, 2rem);
+    border-radius: calc(var(--radius) + 0.5rem);
+    background: var(--bg-deep);
+    border: 1px solid var(--line);
+    max-width: calc(var(--wrap) + 1rem);
+  }
+  .dash-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3rem 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .dash-head h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    scroll-margin-top: 6rem;
+  }
+  .dash-head p {
+    margin: 0;
+  }
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .panel {
+    --tone: var(--teal);
+    margin: 0;
+    padding: 1.2rem 1.35rem 1.3rem;
+    box-shadow: var(--shadow);
+  }
+  .panel.coral {
+    --tone: var(--coral);
+  }
+  .panel figcaption {
+    display: grid;
+    gap: 0.1rem;
+    margin-bottom: 1rem;
+  }
+  .p-title {
+    font-weight: 700;
+    font-size: 1.12rem;
+    color: var(--heading);
+  }
+
+  .bars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .bars li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'label n' 'track track' 'note note';
+    column-gap: 1rem;
+    row-gap: 0.25rem;
+  }
+  .b-label {
+    grid-area: label;
+    font-weight: 600;
+    color: var(--heading);
+    align-self: end;
+  }
+  .bars .b-n {
+    grid-area: n;
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+  .b-n {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.02em;
+    text-align: right;
+  }
+  .bars .b-track {
+    grid-area: track;
+  }
+  .b-track {
+    display: block;
+    height: 0.8rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .b-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--tone);
+    transform-origin: left;
+    transform: scaleX(var(--p));
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .b-note {
+    grid-area: note;
+    font-size: 0.86rem;
+    color: var(--ink-3);
+  }
+
+  /* Motion 4: armed by the script, released when the panel is in view. */
+  .panel.armed .b-fill {
+    transform: scaleX(0);
+  }
+  .panel.in .b-fill {
+    transform: scaleX(var(--p));
+    transition: transform 1.1s var(--ease-out);
+    transition-delay: calc(0.08s + var(--i) * 0.11s);
+  }
+
+  .pairs {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .pr-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem 0.8rem;
+    margin: 0 0 0.45rem;
+    font-weight: 600;
+    color: var(--heading);
+  }
+  .pr-bars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .pr-bars li {
+    display: grid;
+    grid-template-columns: 3.6rem minmax(0, 1fr) 2.8rem;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .pb-label {
+    font-size: 0.85rem;
+    color: var(--ink-3);
+  }
+  .pr-bars .b-n {
+    font-size: 1.05rem;
+  }
+  .pr-bars .before .b-fill {
+    background: var(--before);
+  }
+  .dau {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    margin: 0.1rem 0 0;
+    padding-top: 0.8rem;
+    border-top: 1px dashed var(--line);
+    font-weight: 600;
+    color: var(--heading);
+  }
+  .muted {
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+  .p-note {
+    margin: 1rem 0 0;
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: var(--coral-soft);
+    color: var(--ink);
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+
+  .share {
+    display: grid;
+    gap: 0.1rem;
+    margin: 0 0 1rem;
+  }
+  .share-n {
+    font-size: clamp(2.6rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--teal-ink);
+  }
+  .muted-sm {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--ink-3);
+  }
+  .share-label {
+    color: var(--ink-2);
+  }
+  .ranks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .ranks li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 500;
+    color: var(--heading);
+  }
+  .rank {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 0.5rem;
+    background: var(--teal-soft);
+    color: var(--teal-ink);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .dash-dl {
+    margin: 1rem 0 0;
+  }
+  .dash-foot {
+    margin: 1.1rem 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-3);
+    max-width: 75ch;
+  }
+
+  /* ---------- reading column ---------- */
   .body-grid {
     display: grid;
     grid-template-columns: 12rem minmax(0, 1fr);
     gap: 3rem;
-    padding-bottom: 5rem;
+    padding-bottom: 3rem;
   }
   .toc {
     position: sticky;
-    top: 5rem;
+    top: 5.5rem;
     align-self: start;
-    padding-top: 2.6rem;
+    padding-top: 3rem;
   }
   .toc ol {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-left: 1px solid var(--rule);
+    display: grid;
+    gap: 0.1rem;
   }
   .toc a {
     display: block;
-    padding: 0.3rem 0 0.3rem 0.9rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
     color: var(--ink-2);
     text-decoration: none;
-    font-stretch: 88%;
-    font-weight: 550;
+    font-weight: 500;
     font-size: 0.95rem;
   }
   .toc a:hover {
-    color: var(--blue);
-    text-decoration: underline;
+    color: var(--teal-ink);
+    background: var(--teal-soft);
+  }
+  .toc a[aria-current] {
+    color: var(--on-teal);
+    background: var(--teal);
+    font-weight: 600;
   }
 
   .prose h2 {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 6rem;
   }
   .prose :global(table.data) {
     margin-bottom: 1.5rem;
   }
-  .compare {
-    max-width: 32rem;
-  }
-
-  .funnel {
-    margin: 0.5rem 0 1.5rem;
-    padding: 1.1rem 1.3rem 1.2rem;
-  }
-  .funnel figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.25rem 1rem;
-    padding-bottom: 0.7rem;
-    border-bottom: 2px solid var(--rule-strong);
-    margin-bottom: 0.4rem;
-  }
-  .fc-title {
-    font-stretch: 78%;
-    font-weight: 700;
-    font-size: 1.2rem;
-    color: var(--navy);
-  }
-  .funnel ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .funnel li {
-    display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr) 3rem 3rem;
-    grid-template-rows: auto auto;
-    column-gap: 0.75rem;
-    align-items: center;
-    padding: 0.55rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .f-label {
-    font-weight: 650;
-    font-stretch: 88%;
-  }
-  .f-bar {
-    height: 1.1rem;
-    background: #eef1f4;
-  }
-  .f-bar span {
-    display: block;
-    height: 100%;
-    width: var(--w);
-    background: var(--navy);
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .f-bar span {
-      animation: grow 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-      animation-delay: calc(150ms + var(--i) * 120ms);
-      transform-origin: left;
-    }
-    @keyframes grow {
-      from {
-        transform: scaleX(0);
-      }
-    }
-  }
-  .f-n {
-    font-stretch: 75%;
-    font-weight: 700;
-    font-size: 1.35rem;
-    color: var(--navy);
-    text-align: right;
-  }
-  .f-pct {
-    font-stretch: 85%;
-    color: var(--ink-3);
-    text-align: right;
-    font-size: 0.92rem;
-  }
-  .f-note {
-    grid-column: 2 / -1;
-    font-size: 0.85rem;
-    color: var(--ink-3);
-  }
 
   .limits {
-    margin-top: 2.5rem;
-    padding: 1.3rem 1.5rem 0.6rem;
-    border-top: 6px solid var(--navy);
+    margin-top: 2.75rem;
+    padding: 1.4rem 1.6rem 0.8rem;
+    border-radius: var(--radius);
+    background: var(--coral-soft);
   }
   .limits h2 {
     margin-top: 0;
-    font-size: 1.4rem;
+    font-size: 1.35rem;
+  }
+  .limits li::marker {
+    color: var(--coral);
   }
   .back {
     margin-top: 2.5rem;
@@ -362,14 +771,8 @@ const toc = [
   }
 
   @media (max-width: 960px) {
-    .glance {
-      grid-template-columns: 1fr 1fr;
-    }
-    .glance div:nth-child(3) {
-      border-left: 0;
-    }
-    .glance div:nth-child(n + 3) {
-      border-top: 1px solid var(--rule);
+    .panels {
+      grid-template-columns: minmax(0, 1fr);
     }
     .body-grid {
       grid-template-columns: 1fr;
@@ -383,18 +786,16 @@ const toc = [
     .glance {
       grid-template-columns: 1fr;
     }
-    .glance div {
-      border-left: 0 !important;
-      border-top: 1px solid var(--rule);
+    .dash > .wrap {
+      border-radius: 0;
+      border-inline: 0;
     }
-    .glance div:first-child {
-      border-top: 0;
-    }
-    .funnel li {
-      grid-template-columns: 5.5rem minmax(0, 1fr) 2.6rem;
-    }
-    .f-pct {
-      display: none;
+  }
+  @media print {
+    .panel {
+      break-inside: avoid;
+      box-shadow: none;
+      border: 1px solid #d5dde2;
     }
   }
 </style>

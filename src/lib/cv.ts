@@ -1,7 +1,7 @@
 // One CV, three outputs: the /cv/ page reads profile.ts directly; the Word and plain-text files are
 // built here from the same data, in the order applicant-tracking systems expect:
-// contact, summary, skills, experience, education, certifications, languages.
-import { profile, experience, skills, education, languages, credentials } from '../data/profile.ts';
+// contact, summary, skills, experience, education, awards, certifications, languages, references.
+import { profile, experience, skills, education, languages, credentials, awards, references } from '../data/profile.ts';
 import { zip } from './office.ts';
 
 type Block =
@@ -36,10 +36,16 @@ export function cvBlocks(siteUrl: string): Block[] {
     b.push({ kind: 'entry', title: e.degree, place: e.org, period: e.period });
     if (e.note) b.push({ kind: 'bullet', text: e.note });
   }
+  b.push({ kind: 'heading', text: 'Awards' });
+  for (const a of awards) b.push({ kind: 'bullet', text: `${[a.name, a.issuer, a.date].filter(Boolean).join(', ')}. ${a.detail}` });
   b.push({ kind: 'heading', text: 'Certifications' });
-  for (const c of credentials) b.push({ kind: 'bullet', text: [c.name, c.issuer, c.date].filter(Boolean).join(', ') });
+  for (const c of credentials)
+    b.push({ kind: 'bullet', text: [c.name, c.issuer, c.date].filter(Boolean).join(', ') + (c.url ? ` (verify: ${c.url})` : '') });
   b.push({ kind: 'heading', text: 'Languages' });
   for (const l of languages) b.push({ kind: 'labelled', label: l.name, text: l.level });
+  b.push({ kind: 'heading', text: 'References' });
+  for (const r of references) b.push({ kind: 'labelled', label: r.name, text: r.role });
+  b.push({ kind: 'para', text: 'Contact details on request.' });
   b.push({ kind: 'heading', text: 'Portfolio' });
   b.push({ kind: 'para', text: `Case study and work samples with downloadable files: ${siteUrl}` });
   return b;

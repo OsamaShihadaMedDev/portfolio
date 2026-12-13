@@ -418,12 +418,13 @@ export const data = {
 export type SampleId = keyof typeof data;
 
 /** Order: work done entirely by Osama first, then pieces finished with an AI assistant. */
-const catalogue: { id: SampleId; title: string; tool: string; task: string; made: string }[] = [
+const catalogue: { id: SampleId; title: string; tool: string; task: string; why: string; made: string }[] = [
   {
     id: 'weekly',
     title: 'Three weekly clinic reports, cleaned and merged',
     tool: 'Excel · Power Query',
     task: 'Two clinic teams send a patient list each week, each typed differently. I merged them into one clean table that refreshes when next week’s files arrive.',
+    why: 'Clinic data arrives messy every week. Cleaned the same way each time, the monthly report and the numbers sent to donors can be trusted.',
     made: 'Done by me.',
   },
   {
@@ -431,6 +432,7 @@ const catalogue: { id: SampleId; title: string; tool: string; task: string; made
     title: 'Monthly visits by site, sex and age group',
     tool: 'Excel · pivot table, formulas',
     task: 'A count of the month’s consultations, built two ways from the same register so that each checks the other.',
+    why: 'Donors ask for visits by sex and age. Counting two ways catches a mistake before it reaches a report.',
     made: 'Done by me.',
   },
   {
@@ -438,6 +440,7 @@ const catalogue: { id: SampleId; title: string; tool: string; task: string; made
     title: 'A purchase file, from three quotes to goods received',
     tool: 'Excel',
     task: 'A request for 200 boxes of paracetamol: compare the quotes, write the order, check the delivery and decide what to do with the invoice.',
+    why: 'Medicines bought with donor money need a clear trail: who quoted, who was chosen and why, and what actually arrived.',
     made: 'Done by me.',
   },
   {
@@ -445,6 +448,7 @@ const catalogue: { id: SampleId; title: string; tool: string; task: string; made
     title: 'Ten badly named files, renamed and filed',
     tool: 'File management',
     task: 'A shared folder of scans, photos and “final FINAL v3” documents, put into dated names and a folder structure someone else can search.',
+    why: 'When staff change or an auditor asks, the right document has to be found in minutes, not days.',
     made: 'Done by me.',
   },
   {
@@ -452,6 +456,7 @@ const catalogue: { id: SampleId; title: string; tool: string; task: string; made
     title: 'A donor email, reviewed before sending',
     tool: 'Word · track changes',
     task: 'A colleague’s draft update to a donor. I reviewed it for data protection, accuracy and tone before it went out.',
+    why: 'One wrong figure, or a patient’s name in a donor email, can damage trust and break data-protection rules.',
     made: 'The review is mine. The final wording was polished with an AI assistant.',
   },
   {
@@ -459,6 +464,7 @@ const catalogue: { id: SampleId; title: string; tool: string; task: string; made
     title: 'Budget against spending for one month',
     tool: 'Excel · formulas',
     task: 'One month of payment vouchers in two currencies, checked and added up against six budget lines.',
+    why: 'Checking spending against the budget every month catches an overspend while there is still time to fix it.',
     made: 'Built by me. Final fixes with an AI assistant, listed below.',
   },
   {
@@ -466,6 +472,7 @@ const catalogue: { id: SampleId; title: string; tool: string; task: string; made
     title: 'A patient register that checks entries as they are typed',
     tool: 'Excel · data validation',
     task: 'A clinic register that refuses impossible entries and colours the ones that need a second look.',
+    why: 'A mistake stopped at the moment of typing never reaches the report, which saves hours of cleaning later.',
     made: 'Built by me. Two of the rules were written with an AI assistant, noted below.',
   },
   {
@@ -473,6 +480,7 @@ const catalogue: { id: SampleId; title: string; tool: string; task: string; made
     title: 'A formal letter in English and Arabic',
     tool: 'Word',
     task: 'A letter to a camp committee about a change of clinic day, written in both languages on the organisation’s letterhead.',
+    why: 'People need clear notice, in their own language, when a service they rely on changes.',
     made: 'Written by me in both languages. Proofread with an AI assistant.',
   },
 ];

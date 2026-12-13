@@ -9,6 +9,17 @@ import { url } from '../../lib';
 const { weekly: w, monthly: m, procurement: p, filing: f, email: e, budget: b, register: r, letter: l } = data;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const price = (x: number) => x.toFixed(2);
+
+// Filter tags: which tool, and whether the piece was done with no AI help at all.
+const tagsOf = (s: (typeof samples)[number]) =>
+  [s.tool.includes('Excel') && 'excel', s.tool.includes('Word') && 'word', s.made === 'Done by me.' && 'unaided'].filter(Boolean).join(' ');
+const tagMap = Object.fromEntries(samples.map((s) => [s.id, tagsOf(s)]));
+const filters = [
+  { tag: 'all', label: 'All' },
+  { tag: 'excel', label: 'Excel' },
+  { tag: 'word', label: 'Word' },
+  { tag: 'unaided', label: 'Done with no AI help' },
+].map((x) => ({ ...x, n: x.tag === 'all' ? samples.length : samples.filter((s) => tagMap[s.id].split(' ').includes(x.tag)).length }));
 ---
 
 <Base
@@ -17,26 +28,44 @@ const price = (x: number) => x.toFixed(2);
 >
   <section class="head">
     <div class="wrap">
+      <span class="capsule coral">Fictional clinic project · invented data</span>
       <h1>Work samples</h1>
       <p class="sub">Data and office tasks on a fictional mobile-clinic project</p>
 
-      <dl class="glance sheet">
-        <div><dt>The project</dt><dd>Nabd Mobile Health, a fictional organisation running mobile clinics in Deir al-Balah and Khan Younis.</dd></div>
-        <div><dt>The data</dt><dd>Invented for practice. No real patients, staff or suppliers appear anywhere.</dd></div>
-        <div><dt>Tools</dt><dd>Excel (Power Query, pivot tables, formulas, entry rules) and Word (track changes).</dd></div>
-        <div><dt>Each sample shows</dt><dd>What I was given, what I produced, and the file to open and check.</dd></div>
+      <dl class="glance">
+        <div class="sheet"><dt>The project</dt><dd>Nabd Mobile Health, a fictional organisation running mobile clinics in Deir al-Balah and Khan Younis.</dd></div>
+        <div class="sheet"><dt>The data</dt><dd>Invented for practice. No real patients, staff or suppliers appear anywhere.</dd></div>
+        <div class="sheet"><dt>Tools</dt><dd>Excel (Power Query, pivot tables, formulas, entry rules) and Word (track changes).</dd></div>
+        <div class="sheet"><dt>Each sample shows</dt><dd>What I was given, what I produced, and the file to open and check.</dd></div>
       </dl>
     </div>
   </section>
 
   <div class="wrap">
+    {/* Hidden until the script runs: without JavaScript every sample simply shows. */}
+    <div class="filter no-print" data-filter data-map={JSON.stringify(tagMap)} hidden>
+      <span class="filter-label" id="filter-label">Show</span>
+      <div class="chips" role="group" aria-labelledby="filter-label">
+        {
+          filters.map((x) => (
+            <button type="button" class="chip" data-tag={x.tag} aria-pressed={x.tag === 'all' ? 'true' : 'false'}>
+              {x.label} <span class="chip-n">{x.n}</span>
+            </button>
+          ))
+        }
+      </div>
+      <p class="filter-status" aria-live="polite" data-status></p>
+    </div>
+
     <nav class="index no-print" aria-label="Samples on this page">
       <ol>
         {
           samples.map((s) => (
-            <li>
-              <span class="when">{s.tool}</span>
-              <a href={`#${s.id}`}>{s.title}</a>
+            <li data-tags={tagMap[s.id]}>
+              <a class="lift" href={`#${s.id}`}>
+                <span class="capsule plain">{s.tool}</span>
+                <span class="ix-title">{s.title}</span>
+              </a>
             </li>
           ))
         }
@@ -54,44 +83,57 @@ const price = (x: number) => x.toFixed(2);
                 {w.files} files · {w.recordsIn} records and {w.blank} blank row in · {w.rowsOut} clean rows out · fictional data
               </span>
             </figcaption>
-            <div class="pair">
-              <div class="side">
-                <h3 class="side-label">Before: as the clinics sent them</h3>
-                <div class="table-scroll">
-                  <table class="data mini">
-                    <thead>
-                      <tr>{w.heads.map((h) => <th scope="col">{h}</th>)}</tr>
-                    </thead>
-                    <tbody>
-                      {w.before.map((row) => (
-                        <tr>{row.map((c) => <td>{c.mark ? <span class="was">{c.text}</span> : c.text || ' '}</td>)}</tr>
-                      ))}
-                    </tbody>
-                  </table>
+
+            {/* Motion 3: drag the divider (or use the slider under it) to wipe between the raw rows and the cleaned rows. */}
+            <div class="compare" data-compare style="--pos: 37%">
+              <div class="compare-scroll">
+                <div class="stage">
+                  <div class="layer layer-before">
+                    <h3 class="layer-tag">Before: as the clinics sent them</h3>
+                    <table class="data mini fixed">
+                      <thead>
+                        <tr>{w.heads.map((h) => <th scope="col">{h}</th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {w.before.map((row) => (
+                          <tr>{row.map((c) => <td>{c.mark ? <span class="was">{c.text}</span> : c.text || ' '}</td>)}</tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="layer layer-after">
+                    <h3 class="layer-tag">After: one clean table</h3>
+                    <table class="data mini fixed">
+                      <thead>
+                        <tr>{w.heads.map((h) => <th scope="col">{h}</th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {w.after.map((row) =>
+                          'removed' in row ? (
+                            <tr class="removed">
+                              <td colspan={w.heads.length}>{row.removed}</td>
+                            </tr>
+                          ) : (
+                            <tr>{row.cells.map((c) => <td>{c.mark ? <span class="now">{c.text || 'left empty'}</span> : c.text}</td>)}</tr>
+                          ),
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                  <span class="divider" aria-hidden="true">
+                    <span class="grip">
+                      <svg viewBox="0 0 24 24"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5" /></svg>
+                    </span>
+                  </span>
                 </div>
               </div>
-              <div class="side">
-                <h3 class="side-label">After: one clean table</h3>
-                <div class="table-scroll">
-                  <table class="data mini">
-                    <thead>
-                      <tr>{w.heads.map((h) => <th scope="col">{h}</th>)}</tr>
-                    </thead>
-                    <tbody>
-                      {w.after.map((row) =>
-                        'removed' in row ? (
-                          <tr class="removed">
-                            <td colspan={w.heads.length}>{row.removed}</td>
-                          </tr>
-                        ) : (
-                          <tr>{row.cells.map((c) => <td>{c.mark ? <span class="now">{c.text || 'left empty'}</span> : c.text}</td>)}</tr>
-                        ),
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+              <label class="compare-control no-print">
+                <span>Before</span>
+                <input type="range" min="0" max="100" value="37" aria-label="Wipe between the raw rows (before) and the cleaned rows (after)" />
+                <span>After</span>
+              </label>
             </div>
+
             <p class="legend">
               <span class="was">Typed wrongly or inconsistently</span>
               <span class="now">Corrected</span>
@@ -562,80 +604,200 @@ const price = (x: number) => x.toFixed(2);
   </div>
 </Base>
 
+<script>
+  // Sample filter. A colour change on the chips only; no new animation.
+  const bar = document.querySelector<HTMLElement>('[data-filter]');
+  if (bar) {
+    const map: Record<string, string> = JSON.parse(bar.dataset.map ?? '{}');
+    const chips = [...bar.querySelectorAll<HTMLButtonElement>('.chip')];
+    const status = bar.querySelector<HTMLElement>('[data-status]')!;
+    const cards = [...document.querySelectorAll<HTMLElement>('.index li[data-tags]')];
+    const articles = [...document.querySelectorAll<HTMLElement>('article.sample')];
+    const apply = (tag: string) => {
+      const keep = (id: string) => tag === 'all' || (map[id] ?? '').split(' ').includes(tag);
+      let shown = 0;
+      for (const a of articles) {
+        const on = keep(a.getAttribute('aria-labelledby') ?? '');
+        a.hidden = !on;
+        if (on) shown++;
+      }
+      for (const c of cards) c.hidden = !(tag === 'all' || c.dataset.tags!.split(' ').includes(tag));
+      for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.tag === tag));
+      status.textContent = tag === 'all' ? '' : `Showing ${shown} of ${articles.length} samples`;
+    };
+    chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.tag!)));
+    bar.hidden = false;
+  }
+
+  // Motion 3: the before/after wipe. The range input is the accessible control; dragging the divider moves it too.
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach((box) => {
+    const input = box.querySelector<HTMLInputElement>('input[type="range"]')!;
+    const stage = box.querySelector<HTMLElement>('.stage')!;
+    const grip = box.querySelector<HTMLElement>('.grip')!;
+    const set = (v: number) => {
+      const pos = Math.min(100, Math.max(0, v));
+      input.value = String(Math.round(pos));
+      box.style.setProperty('--pos', `${pos}%`);
+    };
+    input.addEventListener('input', () => set(Number(input.value)));
+    const fromPointer = (e: PointerEvent) => {
+      const r = stage.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width) * 100);
+    };
+    let dragging = false;
+    const start = (e: PointerEvent) => {
+      dragging = true;
+      box.classList.add('dragging');
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      fromPointer(e);
+    };
+    const move = (e: PointerEvent) => dragging && fromPointer(e);
+    const end = () => {
+      dragging = false;
+      box.classList.remove('dragging');
+    };
+    // Touch drags only from the round grip, so the table can still be scrolled with a finger.
+    grip.addEventListener('pointerdown', start);
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.target !== grip && !grip.contains(e.target as Node)) start(e);
+    });
+    for (const el of [grip, stage]) {
+      el.addEventListener('pointermove', move);
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointercancel', end);
+    }
+  });
+</script>
+
 <style>
   .head {
-    padding-block: clamp(2rem, 5vw, 3.5rem) 2rem;
+    padding-block: clamp(2.25rem, 5vw, 3.75rem) 1.5rem;
   }
   h1 {
-    font-size: clamp(2.3rem, 5.2vw, 4.2rem);
-    font-stretch: 70%;
-    font-weight: 800;
-    line-height: 0.95;
-    max-width: 22ch;
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-top: 1rem;
   }
   .sub {
-    font-stretch: 88%;
     font-size: 1.2rem;
-    color: var(--blue);
-    font-weight: 550;
-    margin: 0.9rem 0 0;
+    color: var(--teal-ink);
+    font-weight: 600;
+    margin: 0.8rem 0 0;
   }
   .glance {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8rem;
     margin: 2rem 0 0;
-    border-top: 6px solid var(--navy);
   }
   .glance div {
-    padding: 0.85rem 1.1rem 1rem;
-    border-left: 1px solid var(--rule);
-  }
-  .glance div:first-child {
-    border-left: 0;
+    padding: 0.9rem 1.1rem 1rem;
   }
   .glance dt {
-    font-stretch: 85%;
     font-size: 0.8rem;
     font-weight: 600;
     color: var(--ink-3);
   }
   .glance dd {
     margin: 0.15rem 0 0;
-    font-weight: 550;
+    font-weight: 500;
+    color: var(--heading);
     line-height: 1.4;
   }
 
-  /* contents: ruled rows, tool in the date column */
-  .index ol {
-    list-style: none;
-    margin: 0.5rem 0 0;
-    padding: 0;
-    border-top: 2px solid var(--rule-strong);
+  /* filter chips */
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.9rem;
+    margin-top: 1.75rem;
   }
-  .index li {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
-    gap: 0.1rem 2rem;
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--rule);
+  .filter[hidden] {
+    display: none;
   }
-  .index .when {
-    font-stretch: 85%;
+  .filter-label {
     font-weight: 600;
     color: var(--ink-3);
+    font-size: 0.95rem;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .chip {
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    border: 0;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--ink-2);
+    box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  }
+  .chip:hover {
+    color: var(--teal-ink);
+    box-shadow: inset 0 0 0 1.5px var(--teal);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--teal);
+    color: var(--on-teal);
+    box-shadow: none;
+  }
+  .chip-n {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+    margin-left: 0.15rem;
+  }
+  .filter-status {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-3);
+  }
+  .index li[hidden],
+  .sample[hidden] {
+    display: none;
+  }
+
+  /* contents: one card per sample, tool in a capsule */
+  .index ol {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: 0.6rem;
   }
   .index a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    height: 100%;
+    padding: 0.85rem 1rem 0.95rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--heading);
     font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
   }
 
   .sample {
-    margin-top: clamp(3rem, 7vw, 4.5rem);
+    margin-top: clamp(3.5rem, 8vw, 5rem);
   }
 
-  /* exhibit: a white sheet with a captioned frame, like the case-study figure */
+  /* exhibit: a rounded panel with a captioned frame */
   .exhibit {
     margin: 1.5rem 0 0;
-    padding: 1.1rem 1.3rem 1.2rem;
+    padding: 1.2rem 1.35rem 1.25rem;
+    box-shadow: var(--shadow);
   }
   .exhibit figcaption {
     display: flex;
@@ -643,15 +805,14 @@ const price = (x: number) => x.toFixed(2);
     justify-content: space-between;
     align-items: baseline;
     gap: 0.25rem 1.5rem;
-    padding-bottom: 0.7rem;
-    border-bottom: 2px solid var(--rule-strong);
+    padding-bottom: 0.8rem;
     margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line);
   }
   .fc-title {
-    font-stretch: 78%;
     font-weight: 700;
-    font-size: 1.2rem;
-    color: var(--navy);
+    font-size: 1.15rem;
+    color: var(--heading);
   }
   .pair {
     display: grid;
@@ -659,11 +820,121 @@ const price = (x: number) => x.toFixed(2);
     gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
   }
   .side-label {
-    font-size: 0.95rem;
-    font-stretch: 85%;
-    font-weight: 650;
-    color: var(--blue);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--teal-ink);
     margin-bottom: 0.35rem;
+  }
+
+  /* ---------- the before/after wipe ---------- */
+  .compare-scroll {
+    overflow-x: auto;
+    margin-inline: -0.25rem;
+    padding: 0.25rem;
+  }
+  .stage {
+    position: relative;
+    display: grid;
+    min-width: 34rem;
+    user-select: none;
+    cursor: ew-resize;
+  }
+  .layer {
+    grid-area: 1 / 1;
+    background: var(--surface);
+  }
+  .layer-after {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .layer-tag {
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .layer-after .layer-tag {
+    text-align: right;
+    color: var(--teal-ink);
+  }
+  .divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--teal);
+    pointer-events: none;
+  }
+  .grip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    margin: -1.3rem 0 0 -1.3rem;
+    border-radius: 50%;
+    background: var(--teal);
+    color: var(--on-teal);
+    box-shadow: var(--shadow);
+    pointer-events: auto;
+    touch-action: none;
+    cursor: grab;
+    transition: transform 0.5s var(--spring);
+  }
+  .grip:hover,
+  .dragging .grip {
+    transform: scale(1.12);
+  }
+  .dragging .grip {
+    cursor: grabbing;
+  }
+  .grip svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .compare-control {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    max-width: 26rem;
+    margin: 0.9rem auto 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .compare-control input {
+    flex: 1;
+    accent-color: var(--teal);
+  }
+  table.fixed {
+    table-layout: fixed;
+  }
+  table.fixed th:nth-child(1) {
+    width: 17%;
+  }
+  table.fixed th:nth-child(2) {
+    width: 19%;
+  }
+  table.fixed th:nth-child(3) {
+    width: 30%;
+  }
+  table.fixed th:nth-child(4) {
+    width: 16%;
+  }
+  table.fixed td {
+    overflow: hidden;
+  }
+  table.fixed tr.removed td {
+    overflow: visible;
+    text-align: right;
   }
 
   table.mini {
@@ -678,16 +949,12 @@ const price = (x: number) => x.toFixed(2);
     line-height: 1.3;
     vertical-align: middle;
   }
-  table.mini thead th {
-    border-bottom-width: 1px;
-    border-bottom-color: var(--ink-3);
-  }
   table.mini tbody th {
     text-align: left;
     font-weight: 500;
     font-size: inherit;
     color: var(--ink);
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid var(--line);
   }
   table.mini .wrap-cell {
     white-space: normal;
@@ -696,14 +963,14 @@ const price = (x: number) => x.toFixed(2);
   table.mini tr.total th,
   table.mini tr.total td {
     font-weight: 700;
-    color: var(--navy);
-    border-top: 1px solid var(--ink-3);
+    color: var(--heading);
+    border-top: 1.5px solid var(--line-strong);
     border-bottom: 0;
   }
   table.mini tr.site th,
   table.mini tr.site td {
-    font-weight: 650;
-    color: var(--navy);
+    font-weight: 600;
+    color: var(--heading);
   }
   table.mini tr.group th {
     padding-left: 1.1rem;
@@ -713,9 +980,9 @@ const price = (x: number) => x.toFixed(2);
     color: var(--ink-2);
   }
   table.mini tr.removed td {
-    font-stretch: 88%;
     font-size: 0.82rem;
     color: var(--ink-3);
+    font-style: italic;
   }
   table.mini tr.removed td::before {
     content: '';
@@ -731,37 +998,14 @@ const price = (x: number) => x.toFixed(2);
     font-weight: 600;
   }
 
-  /* The two marks. Each also differs in weight or underline, so they survive greyscale printing. */
-  .was,
-  .now {
-    padding: 0.1rem 0.3rem;
-    margin-inline: -0.3rem;
-    white-space: pre-wrap;
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-  td .was,
-  td .now {
-    white-space: pre;
-  }
-  .was {
-    background: #f1ede0;
-    text-decoration: underline dotted var(--ink-3);
-    text-underline-offset: 0.22em;
-  }
-  /* Drawn as an image so the correction can be marked in as its row scrolls into view (see global.css). */
-  .now {
-    background: linear-gradient(var(--blue-wash), var(--blue-wash)) no-repeat 0 0 / 100% 100%;
-    color: var(--navy);
-    font-weight: 650;
-  }
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem 1.6rem;
+    align-items: baseline;
+    gap: 0.5rem 1.6rem;
     margin: 1rem 0 0;
-    padding-top: 0.7rem;
-    border-top: 1px solid var(--rule);
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
     font-size: 0.86rem;
     color: var(--ink-2);
   }
@@ -774,54 +1018,56 @@ const price = (x: number) => x.toFixed(2);
   /* the cross-check under the formula table */
   .check {
     margin: 1.4rem 0 0;
-    border-top: 2px solid var(--rule-strong);
+    padding: 0.3rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
     font-size: 0.9rem;
   }
   .check div {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.5rem 1rem 0.5rem 0;
-    border-bottom: 1px solid var(--rule);
+    padding: 0.5rem 0;
+  }
+  .check div + div {
+    border-top: 1px solid var(--line);
   }
   .check dt {
     color: var(--ink-2);
   }
   .check dd {
     margin: 0;
-    font-weight: 650;
+    font-weight: 600;
   }
   .check .was,
   .check .now {
     margin-inline: 0;
   }
 
-  /* delivery counts: a ruled row of five figures */
+  /* delivery counts: five figures in a row */
   .counts {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.6rem;
     margin: 0;
   }
   .counts div {
-    padding: 0.1rem 1rem 0.1rem 0;
-  }
-  .counts div + div {
-    padding-left: 1rem;
-    border-left: 1px solid var(--rule);
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
   }
   .counts dt {
-    font-stretch: 85%;
     font-size: 0.82rem;
     font-weight: 600;
     color: var(--ink-3);
   }
   .counts dd {
     margin: 0;
-    font-stretch: 75%;
     font-weight: 700;
     font-size: 1.7rem;
     line-height: 1.15;
-    color: var(--navy);
+    letter-spacing: -0.02em;
+    color: var(--heading);
   }
 
   /* file names */
@@ -834,7 +1080,7 @@ const price = (x: number) => x.toFixed(2);
   }
   .names li {
     padding: 0.42rem 0;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid var(--line);
     overflow-wrap: anywhere;
   }
   .tree > li + li {
@@ -842,11 +1088,10 @@ const price = (x: number) => x.toFixed(2);
   }
   .folder {
     display: block;
-    font-stretch: 85%;
-    font-weight: 650;
-    color: var(--navy);
+    font-weight: 600;
+    color: var(--heading);
     padding-bottom: 0.3rem;
-    border-bottom: 1px solid var(--ink-3);
+    border-bottom: 1.5px solid var(--line-strong);
     overflow-wrap: anywhere;
   }
   .tree .names li {
@@ -856,8 +1101,9 @@ const price = (x: number) => x.toFixed(2);
   /* an email or letter set on its own paper */
   .paper {
     padding: 1rem 1.15rem 0.4rem;
-    background: var(--paper);
-    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    border: 1px solid var(--line);
     font-size: 0.95rem;
     line-height: 1.55;
   }
@@ -889,8 +1135,7 @@ const price = (x: number) => x.toFixed(2);
     max-width: 72ch;
   }
   .did h3 {
-    font-size: 1.15rem;
-    font-stretch: 85%;
+    font-size: 1.12rem;
     margin-bottom: 0.5rem;
   }
   .did ul {
@@ -901,28 +1146,26 @@ const price = (x: number) => x.toFixed(2);
   .did li {
     margin-bottom: 0.4rem;
   }
+  .did li::marker {
+    color: var(--teal);
+  }
   .made-note {
-    margin: 0.9rem 0 0;
-    padding-top: 0.7rem;
-    border-top: 1px solid var(--rule);
-    color: var(--ink-2);
-    font-size: 0.96rem;
+    margin: 1rem 0 0;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--coral-soft);
+    color: var(--ink);
+    font-size: 0.95rem;
   }
 
   .back {
-    margin: 3.5rem 0 5rem;
+    margin: 3.5rem 0 3rem;
     font-weight: 600;
   }
 
   @media (max-width: 960px) {
     .glance {
       grid-template-columns: 1fr 1fr;
-    }
-    .glance div:nth-child(3) {
-      border-left: 0;
-    }
-    .glance div:nth-child(n + 3) {
-      border-top: 1px solid var(--rule);
     }
     .pair {
       grid-template-columns: minmax(0, 1fr);
@@ -932,20 +1175,10 @@ const price = (x: number) => x.toFixed(2);
     .glance {
       grid-template-columns: 1fr;
     }
-    .glance div {
-      border-left: 0 !important;
-      border-top: 1px solid var(--rule);
-    }
-    .glance div:first-child {
-      border-top: 0;
-    }
-    .index li {
-      grid-template-columns: 1fr;
-    }
     .exhibit {
-      padding: 0.9rem 0.85rem 1rem;
+      padding: 0.95rem 0.85rem 1rem;
     }
-    /* Tighter cells so the five-column before and after tables fit a phone without sideways scrolling. */
+    /* Tighter cells so the five-column tables fit a phone with little or no sideways scrolling. */
     table.mini {
       font-size: 0.82rem;
     }
@@ -960,13 +1193,11 @@ const price = (x: number) => x.toFixed(2);
     table.quotes tbody th {
       white-space: normal;
     }
+    .stage {
+      min-width: 30rem;
+    }
     .counts {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      row-gap: 0.9rem;
-    }
-    .counts div:nth-child(4) {
-      padding-left: 0;
-      border-left: 0;
     }
     .counts dd {
       font-size: 1.45rem;
@@ -979,6 +1210,22 @@ const price = (x: number) => x.toFixed(2);
     .exhibit {
       break-inside: avoid;
       padding-inline: 0;
+      box-shadow: none;
+    }
+    /* On paper the wipe becomes the two tables one under the other. */
+    .stage {
+      display: block;
+      min-width: 0;
+    }
+    .layer-after {
+      clip-path: none;
+      margin-top: 1rem;
+    }
+    .layer-after .layer-tag {
+      text-align: left;
+    }
+    .divider {
+      display: none;
     }
   }
 </style>

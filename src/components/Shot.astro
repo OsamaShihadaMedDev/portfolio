@@ -33,8 +33,9 @@ const src = Object.entries(all).find(([file]) => file.split('/').pop()!.replace(
   /* On a phone the screenshot keeps a readable size and scrolls sideways instead of shrinking to nothing. */
   .shot-frame {
     overflow-x: auto;
-    border: 1px solid var(--rule);
-    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
   }
   .shot-frame :global(img) {
     display: block;

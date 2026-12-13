@@ -36,22 +36,25 @@ const { items } = Astro.props;
   }
   h3 {
     font-size: 1rem;
-    font-stretch: 85%;
-    padding-bottom: 0.4rem;
-    border-bottom: 2px solid var(--rule-strong);
+    margin-bottom: 0.5rem;
   }
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
   li {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.15rem 0.9rem;
-    padding: 0.55rem 0;
-    border-bottom: 1px solid var(--rule);
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
   }
   a {
     display: inline-flex;

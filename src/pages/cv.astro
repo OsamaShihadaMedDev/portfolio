@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Todo from '../components/Todo.astro';
-import { profile, experience, skills, education, languages, credentials } from '../data/profile';
+import { profile, experience, skills, education, languages, credentials, awards, references } from '../data/profile';
 import { url } from '../lib';
 
 const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
@@ -12,16 +12,16 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
     <p>The same record as this site, in one column with standard headings, so application systems read it correctly.</p>
     <div class="tool-buttons">
       <button class="btn primary" type="button" onclick="window.print()">
-        <svg viewBox="0 0 16 16" aria-hidden="true"
+        <span><svg viewBox="0 0 16 16" aria-hidden="true"
           ><path d="M4 6V2h8v4M4 12H2V6h12v6h-2M4 10h8v4H4z" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg
         >
-        Print or save as PDF
+        Print or save as PDF</span>
       </button>
       <a class="btn ghost" href={url('Osama-Shihada-CV.docx')} download>
-        Word file
-        <svg class="to-down" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v9M4 7.5l4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        <span>Word file
+        <svg class="to-down" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v9M4 7.5l4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></span>
       </a>
-      <a class="btn ghost" href={url('Osama-Shihada-CV.txt')}>Plain text to paste</a>
+      <a class="btn ghost" href={url('Osama-Shihada-CV.txt')}><span>Plain text to paste</span></a>
     </div>
   </div>
 
@@ -97,6 +97,21 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
     </section>
 
     <section>
+      <h2>Awards</h2>
+      <ul class="plain">
+        {
+          awards.map((a) => (
+            <li>
+              {a.name}, {a.issuer}
+              {a.date && ` (${a.date})`}. {a.detail}
+              {a.todo && <Todo>{a.todo}</Todo>}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
       <h2>Certifications</h2>
       <ul class="plain">
         {
@@ -105,6 +120,12 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
               {c.name}
               {c.issuer && `, ${c.issuer}`}
               {c.date && ` (${c.date})`}
+              {c.url && (
+                <>
+                  {' · '}
+                  <a href={c.url}>verify</a>
+                </>
+              )}
               {c.todo && <Todo>{c.todo}</Todo>}
             </li>
           ))
@@ -121,6 +142,18 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
           </p>
         ))
       }
+    </section>
+
+    <section>
+      <h2>References</h2>
+      {
+        references.map((r) => (
+          <p class="line">
+            <strong>{r.name}</strong>, {r.role}
+          </p>
+        ))
+      }
+      <p class="note">Contact details on request.</p>
     </section>
   </article>
 </Base>
@@ -146,7 +179,19 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
     gap: 0.6rem;
   }
 
+  /* On screen the CV is a sheet of paper; it stays white in dark mode too, the way it will print. */
   .cv {
+    --surface: #fff;
+    --line: #d5dde2;
+    --ink: #17222c;
+    --ink-2: #33414d;
+    --ink-3: #4f5d68;
+    --heading: #111c26;
+    --teal: oklch(50% 0.1 192);
+    --teal-ink: oklch(44% 0.09 196);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
     max-width: 210mm;
     margin: 0 auto 4rem;
     padding: 14mm 15mm;
@@ -158,20 +203,19 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
     justify-content: space-between;
     gap: 1.5rem;
     padding-bottom: 0.9rem;
-    border-bottom: 4px solid var(--navy);
+    border-bottom: 3px solid var(--teal);
     align-items: flex-end;
   }
   h1 {
-    font-size: 2.6rem;
-    font-stretch: 68%;
-    font-weight: 800;
-    line-height: 0.9;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
   }
   .cv-role {
     margin: 0.4rem 0 0;
-    color: var(--blue);
+    color: var(--teal-ink);
     font-weight: 600;
-    font-stretch: 88%;
   }
   .cv-contact {
     list-style: none;
@@ -190,11 +234,10 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
   }
   h2 {
     font-size: 1rem;
-    font-stretch: 85%;
-    font-weight: 750;
-    color: var(--navy);
+    font-weight: 700;
+    color: var(--heading);
     padding-bottom: 0.2rem;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid var(--line);
     margin-bottom: 0.4rem;
     break-after: avoid;
   }
@@ -213,7 +256,6 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
   }
   h3 {
     font-size: 0.96rem;
-    font-stretch: 92%;
     font-weight: 700;
     color: var(--ink);
     line-height: 1.3;
@@ -223,7 +265,6 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
     color: var(--ink-2);
   }
   .period {
-    font-stretch: 85%;
     font-size: 0.85rem;
     color: var(--ink-3);
     white-space: nowrap;
@@ -238,7 +279,6 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
     padding-left: 1rem;
   }
   .line strong {
-    font-stretch: 92%;
   }
 
   @media (max-width: 720px) {

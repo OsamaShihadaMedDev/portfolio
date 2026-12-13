@@ -14,6 +14,13 @@ export const profile = {
   pitch:
     'I bring clinical experience from a war-time trauma bay, field research with displaced patients, and two health-technology products I built myself. I am looking for health information, MEAL and data roles with humanitarian organisations in Gaza.',
   openTo: 'Health information, MEAL, information management and data roles',
+  /** One line on the home page: what Osama is doing right now. Keep it current. */
+  now: 'Analysing the data for my Guillain-Barré research, and taking StudyBuddy AI through the Nawah pre-accelerator.',
+  /** Why he moved into data, in his own voice. */
+  whyData: [
+    'I trained as a doctor, and I moved into data because I saw the gap there. In the trauma bay, and later collecting records across Gaza’s hospitals for my research, I saw how much the health response depends on information that is hard to collect and harder to trust.',
+    'I have the clinical training and I have built the data skills. Bringing the two together is how I can make the most difference to Gaza’s situation.',
+  ],
 };
 
 export type Entry = {
@@ -212,5 +219,46 @@ export const credentials: Credential[] = [
   { name: 'Prevention of Sexual Exploitation and Abuse (PSEA)', issuer: 'DisasterReady', date: 'December 2026', todo: 'Add certificate link.' },
   { name: 'Microsoft Excel', issuer: '', todo: 'Which Excel course or test? Add issuer, date and link.' },
   { name: 'Infection Prevention and Control, Risk Communication and Emergency Preparedness', issuer: '', todo: 'Add issuer and date.' },
+  {
+    name: 'CodeMap software development programme, 144 hours',
+    issuer: 'TAQAT Academy',
+    date: 'November 2026',
+    url: 'https://taqat.academy/verify/TQ-2026-00415',
+  },
   { name: 'AI Fluency for Students', issuer: 'Anthropic', date: '2025' },
+];
+
+export type Award = { name: string; issuer: string; detail: string; date?: string; todo?: string };
+
+export const awards: Award[] = [
+  {
+    name: 'Winner, Palestine-wide medical knowledge competition',
+    issuer: 'PalMed with PMSA Palestine',
+    detail: 'One of a university team of three, against teams from universities across Palestine. USMLE-style Step 1 and Step 2 questions.',
+    todo: 'Add the year of the competition.',
+  },
+];
+
+/** Short extracts from signed reference letters. Contact details are given on request, never on the site. */
+export type Reference = { name: string; role: string; relation: string; quotes: string[] };
+
+export const references: Reference[] = [
+  {
+    name: 'Dr Ihab Saleh',
+    role: 'Junior Clinical Fellow, Emergency Medicine, Imperial College Healthcare NHS Trust',
+    relation: 'My informal mentor since late 2025',
+    quotes: [
+      'He came with specific problems, not general requests for help, and returned having tried something, often with a view on whether it had worked.',
+      'His emails and written work have been clear and well organised throughout.',
+    ],
+  },
+  {
+    name: 'Dr Mohamed Riyad Zughbur',
+    role: 'Dean, Faculty of Medicine, Al-Azhar University – Gaza',
+    relation: 'Taught my endocrinology course and oversaw our competition team',
+    quotes: [
+      'His team won the competition. The result reflects his readiness to work beyond the curriculum and to perform well under pressure against strong peers.',
+      'Pursuing this work [StudyBuddy AI and Luminary] alongside a full medical programme shows real initiative and a practical interest in how technology can widen access to medical knowledge.',
+    ],
+  },
 ];

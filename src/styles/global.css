@@ -1,29 +1,98 @@
-@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/figtree/wght.css';
 
-/* Report-navy ink on paper, one working blue, white sheets with 1px rules. */
+/* Morning clinic (light) and night shift (dark). Teal = care and action, coral = people and the heartbeat,
+   sun = the highlighter on corrected data, ink-grey = "before". */
 :root {
-  --paper: #fbfbf9;
-  --sheet: #ffffff;
-  --rule: #cfd7df;
-  --rule-strong: #14263a;
+  --bg: oklch(98.3% 0.009 195);
+  --bg-deep: oklch(95.6% 0.016 190);
+  --surface: oklch(100% 0 0);
+  --surface-2: oklch(96.4% 0.017 188);
+  --line: oklch(90% 0.018 205);
+  --line-strong: oklch(80% 0.025 210);
 
-  --ink: #13202d;
-  --ink-2: #3b4957;
-  --ink-3: #56636f;
+  --ink: oklch(25% 0.035 235);
+  --ink-2: oklch(39% 0.03 232);
+  --ink-3: oklch(48% 0.025 230);
+  --heading: oklch(23% 0.045 238);
 
-  --navy: #14263a;
-  --navy-2: #1e3550;
-  --on-navy: #ffffff;
-  --on-navy-2: #b9c8d8;
+  --teal: oklch(50% 0.1 192);
+  --teal-edge: oklch(36% 0.08 200);
+  --on-teal: oklch(100% 0 0);
+  --teal-ink: oklch(44% 0.09 196);
+  --teal-soft: oklch(93.5% 0.038 185);
+  --teal-glow: oklch(50% 0.1 192 / 0.18);
 
-  --blue: #1d5c9e;
-  --blue-wash: #e8f0f8;
+  --coral: oklch(66% 0.165 31);
+  --coral-ink: oklch(51% 0.16 32);
+  --coral-soft: oklch(94.5% 0.035 35);
 
+  --sun: oklch(89% 0.14 93);
+  --sun-soft: oklch(96% 0.06 95);
 
-  --font: 'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif;
+  --was-bg: oklch(94% 0.03 35);
+  --was-line: oklch(55% 0.13 32);
+  --now-bg: oklch(90.5% 0.13 95);
+  --now-ink: oklch(25% 0.04 235);
+  --before: oklch(72% 0.02 230);
 
-  --wrap: 76rem;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --shadow-hue: 220 40% 25%;
+  --shadow-sm: 0 1px 2px hsl(var(--shadow-hue) / 0.06), 0 2px 6px hsl(var(--shadow-hue) / 0.05);
+  --shadow: 0 1px 2px hsl(var(--shadow-hue) / 0.05), 0 6px 16px -4px hsl(var(--shadow-hue) / 0.1), 0 18px 40px -12px hsl(var(--shadow-hue) / 0.12);
+  --shadow-lift: 0 2px 4px hsl(var(--shadow-hue) / 0.06), 0 12px 24px -6px hsl(var(--shadow-hue) / 0.14), 0 28px 56px -16px hsl(var(--shadow-hue) / 0.18);
+
+  --font: 'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif;
+
+  --radius: 1.25rem;
+  --radius-sm: 0.75rem;
+  --wrap: 72rem;
+  --gutter: clamp(1rem, 4.5vw, 2.5rem);
+
+  /* A spring: overshoots a little and settles. Used for lift and press only. */
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: oklch(18.5% 0.03 232);
+  --bg-deep: oklch(16% 0.028 234);
+  --surface: oklch(22.5% 0.032 230);
+  --surface-2: oklch(26% 0.036 226);
+  --line: oklch(32% 0.035 226);
+  --line-strong: oklch(42% 0.035 222);
+
+  --ink: oklch(94.5% 0.012 200);
+  --ink-2: oklch(84% 0.02 208);
+  --ink-3: oklch(74% 0.025 214);
+  --heading: oklch(97.5% 0.01 195);
+
+  --teal: oklch(79% 0.12 180);
+  --teal-edge: oklch(55% 0.1 188);
+  --on-teal: oklch(19% 0.035 230);
+  --teal-ink: oklch(83% 0.11 180);
+  --teal-soft: oklch(29% 0.05 192);
+  --teal-glow: oklch(79% 0.12 180 / 0.16);
+
+  --coral: oklch(74% 0.15 32);
+  --coral-ink: oklch(80% 0.12 35);
+  --coral-soft: oklch(29% 0.05 30);
+
+  --sun: oklch(87% 0.14 93);
+  --sun-soft: oklch(30% 0.05 95);
+
+  --was-bg: oklch(31% 0.055 30);
+  --was-line: oklch(76% 0.12 35);
+  --now-bg: oklch(86% 0.14 93);
+  --now-ink: oklch(20% 0.04 235);
+  --before: oklch(48% 0.03 225);
+
+  --shadow-hue: 230 60% 4%;
+  --shadow-sm: 0 1px 2px hsl(var(--shadow-hue) / 0.3);
+  --shadow: 0 1px 2px hsl(var(--shadow-hue) / 0.3), 0 10px 28px -8px hsl(var(--shadow-hue) / 0.5);
+  --shadow-lift: 0 2px 4px hsl(var(--shadow-hue) / 0.35), 0 18px 40px -10px hsl(var(--shadow-hue) / 0.6);
+
+  color-scheme: dark;
 }
 
 *,
@@ -34,26 +103,25 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 4.5rem;
-  color-scheme: light;
-  scrollbar-color: #9aa8b6 var(--paper);
+  scroll-padding-top: 5.5rem;
+  scrollbar-color: var(--line-strong) var(--bg);
+  accent-color: var(--teal);
 }
 
 body {
   margin: 0;
-  background-color: var(--paper);
+  background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font);
-  font-stretch: 100%;
   font-size: 1.0625rem;
-  line-height: 1.6;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.65;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--blue);
-  color: #fff;
+  background: var(--teal);
+  color: var(--on-teal);
 }
 
 img {
@@ -62,35 +130,41 @@ img {
 }
 
 a {
-  color: var(--blue);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  color: var(--teal-ink);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklch, currentColor 45%, transparent);
 }
 a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
 }
 
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2.5px solid var(--teal);
   outline-offset: 3px;
+  border-radius: 0.35rem;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-stretch: 78%;
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   margin: 0;
   text-wrap: balance;
-  color: var(--navy);
+  color: var(--heading);
 }
 
 p {
   margin: 0 0 1em;
   text-wrap: pretty;
+}
+
+strong {
+  font-weight: 600;
+  color: var(--heading);
 }
 
 .wrap {
@@ -99,29 +173,31 @@ p {
   padding-inline: var(--gutter);
 }
 
-/* A measurement frame: date, window, n. Small, condensed, never a heading label. */
-.frame {
-  font-stretch: 85%;
-  font-size: 0.82rem;
-  color: var(--ink-3);
-  letter-spacing: 0.01em;
+/* Figures line up in columns; kept off running text, where tabular spacing looks uneven. */
+table,
+.frame,
+.tnum {
+  font-variant-numeric: tabular-nums;
 }
 
-/* A sheet: a white page laid on the chart paper. */
+/* A measurement frame: date, window, n. */
+.frame {
+  font-size: 0.84rem;
+  color: var(--ink-3);
+}
+
+/* A panel: a rounded white sheet with a soft shadow. */
 .sheet {
-  background: var(--sheet);
-  border: 1px solid var(--rule);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
 }
 
 /* Page sections */
-.section {
-  padding-block: clamp(3rem, 7vw, 5rem);
-}
-.section > .wrap > h2,
 .section-title {
-  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
   max-width: 30ch;
-  margin-bottom: 0.6rem;
 }
 
 /* Prose measure */
@@ -130,7 +206,7 @@ p {
 }
 .prose h2 {
   font-size: clamp(1.5rem, 2.8vw, 2rem);
-  margin: 2.6rem 0 0.7rem;
+  margin: 3rem 0 0.8rem;
 }
 .prose h3 {
   font-size: 1.25rem;
@@ -142,72 +218,163 @@ p {
   margin: 0 0 1em;
 }
 .prose li {
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+.prose li::marker {
+  color: var(--teal);
 }
 
-/* Buttons: square, ruled, navy. */
+/* ---------- Buttons ---------- */
+/* Primary: a keycap on a darker edge. It lifts on hover and presses down on click (motion 2). */
 .btn {
+  --lift: 4px;
+  position: relative;
+  display: inline-flex;
+  min-height: 2.9rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn > span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  min-height: 2.75rem;
-  font-family: var(--font);
-  font-stretch: 85%;
-  font-weight: 650;
-  font-size: 1rem;
-  letter-spacing: 0.01em;
-  padding: 0.55rem 1.15rem;
-  border: 1.5px solid var(--navy);
-  border-radius: 0;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
-    color 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+  width: 100%;
+  padding: 0.65rem 1.35rem;
+  border-radius: inherit;
+  transition: transform 0.6s var(--spring);
 }
 .btn svg {
   width: 1rem;
   height: 1rem;
+  flex: none;
 }
 .btn.primary {
-  background: var(--navy);
-  color: var(--on-navy);
+  background: var(--teal-edge);
+  margin-bottom: var(--lift);
 }
-.btn.primary:hover {
-  background: var(--blue);
-  border-color: var(--blue);
+.btn.primary > span {
+  background: var(--teal);
+  color: var(--on-teal);
+  transform: translateY(calc(var(--lift) * -1));
 }
-.btn.ghost {
-  background: var(--sheet);
-  color: var(--navy);
+.btn.primary:hover > span {
+  transform: translateY(calc(var(--lift) * -1.6));
 }
-.btn.ghost:hover {
-  background: var(--blue-wash);
+.btn.primary:active > span {
+  transform: translateY(-1px);
+  transition-duration: 0.08s;
+}
+/* Secondary: a pill outline that rises a little. */
+.btn.ghost > span {
+  color: var(--heading);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  transition:
+    transform 0.6s var(--spring),
+    box-shadow 0.2s;
+}
+.btn.ghost:hover > span {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1.5px var(--teal), var(--shadow);
+}
+.btn.ghost:active > span {
+  transform: translateY(0);
+  transition-duration: 0.08s;
+}
+.btn:focus-visible {
+  outline: none;
+}
+.btn:focus-visible > span {
+  outline: 2.5px solid var(--teal);
+  outline-offset: 3px;
 }
 
-/* Report data table */
+/* Arrows lean the way they point. */
+.btn svg,
+.nudge svg {
+  transition: transform 0.45s var(--spring);
+}
+.btn:hover svg.to-right,
+.nudge:hover svg.to-right,
+.nudge:focus-visible svg.to-right {
+  transform: translateX(3px);
+}
+.btn:hover svg.to-down,
+.nudge:hover svg.to-down,
+.nudge:focus-visible svg.to-down {
+  transform: translateY(2px);
+}
+
+/* A link card lifts on hover (motion 2). */
+.lift {
+  transition:
+    transform 0.6s var(--spring),
+    box-shadow 0.3s var(--ease-out),
+    border-color 0.2s;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+  border-color: color-mix(in oklch, var(--teal) 40%, var(--line));
+}
+.lift:active {
+  transform: translateY(-1px);
+  transition-duration: 0.1s;
+}
+
+/* A capsule: tool names and small status labels. */
+.capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.capsule.coral {
+  background: var(--coral-soft);
+  color: var(--coral-ink);
+}
+.capsule.plain {
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+/* ---------- Data tables ---------- */
 .table-scroll {
   overflow-x: auto;
 }
 table.data {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.98rem;
+  font-size: 0.97rem;
 }
 table.data th {
   text-align: left;
-  font-stretch: 85%;
-  font-weight: 650;
-  font-size: 0.85rem;
-  color: var(--ink-2);
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--ink-3);
   padding: 0.55rem 1rem 0.55rem 0;
-  border-bottom: 2px solid var(--rule-strong);
+  border-bottom: 1.5px solid var(--line-strong);
   vertical-align: bottom;
 }
 table.data td {
   padding: 0.75rem 1rem 0.75rem 0;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
 table.data td.num,
@@ -215,35 +382,47 @@ table.data th.num {
   text-align: right;
 }
 
-/* ---------- Standard sections: heading in the margin, content beside it ---------- */
-/* One heading per section, in the plain words recruiters and CV parsers look for
-   (Summary, Skills, Experience, Education, Certifications, Languages, Contact). */
+/* The two marks on corrected data. Each also differs in weight or underline, so they survive greyscale printing. */
+.was,
+.now {
+  padding: 0.08rem 0.32rem;
+  margin-inline: -0.32rem;
+  border-radius: 0.3rem;
+  white-space: pre-wrap;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+td .was,
+td .now {
+  white-space: pre;
+}
+.was {
+  background: var(--was-bg);
+  text-decoration: underline dotted var(--was-line);
+  text-underline-offset: 0.22em;
+}
+.now {
+  background: var(--now-bg);
+  color: var(--now-ink);
+  font-weight: 600;
+}
+
+/* ---------- Standard sections: heading beside content on wide screens ---------- */
+/* One heading per section, in the plain words recruiters and CV parsers look for. */
 .sec {
-  padding-block: clamp(1.75rem, 4vw, 2.6rem);
+  padding-block: clamp(2.25rem, 5vw, 3.5rem);
 }
 .sec-grid {
-  position: relative;
   display: grid;
   grid-template-columns: 13rem minmax(0, 1fr);
   gap: 1rem clamp(2rem, 5vw, 4rem);
-  padding-top: 1.1rem;
-}
-/* The 2px navy rule that opens every section; it draws itself in as the section arrives. */
-.sec-grid::before {
-  content: '';
-  position: absolute;
-  inset: 0 var(--gutter) auto;
-  height: 2px;
-  background: var(--rule-strong);
-  transform-origin: left;
 }
 .sec-head {
-  font-size: clamp(1.45rem, 2.4vw, 1.8rem);
-  font-stretch: 78%;
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
   align-self: start;
   position: sticky;
-  top: 4.6rem;
-  scroll-margin-top: 5rem;
+  top: 5.5rem;
+  scroll-margin-top: 6rem;
 }
 .sec-body {
   min-width: 0;
@@ -257,73 +436,8 @@ table.data th.num {
   }
 }
 
-/* ---------- Motion: a few drawn rules and nudges, all CSS, none of it needed to read the page ---------- */
-@keyframes rule-draw {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes wash-in {
-  from {
-    background-size: 0% 100%;
-  }
-}
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-/* Arrows lean the way they point. */
-.btn svg,
-.nudge svg {
-  transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.btn:hover svg.to-right,
-.btn:focus-visible svg.to-right,
-.nudge:hover svg.to-right,
-.nudge:focus-visible svg.to-right {
-  transform: translateX(3px);
-}
-.btn:hover svg.to-down,
-.btn:focus-visible svg.to-down,
-.nudge:hover svg.to-down,
-.nudge:focus-visible svg.to-down {
-  transform: translateY(2px);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Scroll-linked, where supported: each section's rule is drawn as it comes into view, and in the
-     work samples each correction is marked in as its row arrives. Without support they are simply there. */
-  @supports (animation-timeline: view()) and (animation-range: 0% 100%) {
-    .sec-grid::before {
-      animation: rule-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 80%;
-    }
-    .now {
-      animation: wash-in linear both;
-      animation-timeline: view();
-      animation-range: entry 30% cover 30%;
-    }
-  }
-}
-
-/* Moving between pages: the navy bar stays put and the page underneath cross-fades. */
-@view-transition {
-  navigation: auto;
-}
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.22s;
-  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
+/* ---------- Reduced motion: everything is simply in place ---------- */
 @media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
   *,
   *::before,
   *::after {
@@ -332,7 +446,25 @@ table.data th.num {
   }
 }
 
+/* ---------- Print: always the light palette, no chrome ---------- */
 @media print {
+  :root,
+  :root[data-theme='dark'] {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #f3f6f7;
+    --line: #d5dde2;
+    --line-strong: #9fb0ba;
+    --ink: #17222c;
+    --ink-2: #33414d;
+    --ink-3: #4f5d68;
+    --heading: #111c26;
+    --teal-ink: #17222c;
+    --was-bg: #f6e9e5;
+    --now-bg: #f6ebb4;
+    --now-ink: #17222c;
+    color-scheme: light;
+  }
   @page {
     margin: 14mm;
   }
@@ -352,15 +484,13 @@ table.data th.num {
   .no-print {
     display: none !important;
   }
-  .section {
-    padding-block: 0.8rem;
-  }
   a {
     color: inherit;
     text-decoration: none;
   }
   .sheet {
     border: 0;
+    box-shadow: none;
   }
   .sec-head {
     position: static;
