@@ -1,5 +1,18 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import alAzhar from '../assets/logos/al-azhar-university-gaza.png';
+import nasser from '../assets/logos/nasser-medical-complex.png';
+import amideast from '../assets/logos/amideast.png';
+import palmed from '../assets/logos/palmed.png';
+import taqat from '../assets/logos/taqat-academy.png';
+import flat6labs from '../assets/logos/flat6labs.png';
+import corti from '../assets/logos/corti.png';
+import upwork from '../assets/logos/upwork.png';
+import disasterready from '../assets/logos/disasterready.png';
+import toefl from '../assets/logos/toefl.png';
+import duolingo from '../assets/logos/duolingo.png';
+import anthropic from '../assets/logos/anthropic.png';
 import Photo from '../components/Photo.astro';
 import Todo from '../components/Todo.astro';
 import { profile, experience, skills, education, languages, credentials, awards, references } from '../data/profile';
@@ -26,6 +39,27 @@ const jsonld = {
   knowsAbout: skills.flatMap((s) => s.items.map((i) => i.name)),
   sameAs: [profile.linkedin],
 };
+
+// Organisations on the CV, each with its official logo in its own colours (from its own website, Wikimedia Commons,
+// the StudyBuddy deck, or, for TAQAT, the wordmark on Osama's TAQAT certificate).
+const orgs = [
+  { logo: alAzhar, name: 'Al-Azhar University – Gaza', what: 'MBBS, 2020–2026', h: '3.5' },
+  { logo: nasser, name: 'Nasser Medical Complex', what: 'Trauma bay volunteer', h: '3.9' },
+  { logo: amideast, name: 'AMIDEAST', what: 'Access English programme' },
+  { logo: palmed, name: 'PalMed', what: 'Competition winner, with PMSA Palestine', h: '3.9' },
+  { logo: taqat, name: 'TAQAT Academy', what: 'CodeMap programme' },
+  { logo: flat6labs, name: 'Flat6Labs', what: 'Nawah pre-accelerator' },
+  { logo: corti, name: 'Corti', what: 'Corti for Startups' },
+  { logo: upwork, name: 'Upwork', what: 'Freelance medical writing' },
+  { logo: disasterready, name: 'DisasterReady', what: 'PSEA certificate', dark: true },
+  { logo: toefl, name: 'TOEFL', what: 'TOEFL iBT 97' },
+  { logo: duolingo, name: 'Duolingo English Test', what: 'English Test 135' },
+  { logo: anthropic, name: 'Anthropic', what: 'AI Fluency certificate' },
+].map((o) => {
+  // Wide wordmarks sit lower, near-square marks taller, so every logo carries about the same weight.
+  const aspect = o.logo.width / o.logo.height;
+  return { ...o, h: o.h ?? Math.min(2.9, Math.max(1.05, 2.5 / Math.sqrt(aspect / 2.6))).toFixed(2) };
+});
 
 const arrow = 'M3 8h9M8.5 4l4 4-4 4';
 const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
@@ -86,6 +120,24 @@ const fmax = funnel[0].n;
       </div>
     </div>
   </header>
+
+  <section class="orgs-sec" aria-labelledby="orgs">
+    <div class="wrap">
+      <h2 id="orgs" class="orgs-title">Where I have studied, worked and been certified</h2>
+      <ul class="orgs">
+        {
+          orgs.map((o) => (
+            <li>
+              <span class:list={['o-tile', { dark: o.dark }]}>
+                <Image src={o.logo} alt={o.name} height={120} class="o-logo" style={`--h:${o.h}rem`} />
+              </span>
+              <span class="o-what">{o.what}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
   <section class="sec why-sec" aria-labelledby="why">
     <div class="wrap sec-grid">
@@ -577,6 +629,59 @@ const fmax = funnel[0].n;
     font-size: 0.96rem;
   }
 
+  /* ---------- organisations: official logos on white tiles, the same in both themes ---------- */
+  .orgs-sec {
+    padding-block: clamp(1.5rem, 4vw, 2.5rem) 0;
+  }
+  .orgs-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink-3);
+    letter-spacing: 0;
+    margin-bottom: 1rem;
+  }
+  .orgs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.1rem 0.8rem;
+  }
+  .orgs li {
+    display: grid;
+    gap: 0.45rem;
+    align-content: start;
+  }
+  .o-tile {
+    display: grid;
+    place-items: center;
+    height: 5rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radius-sm);
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .o-tile.dark {
+    background: #10293a;
+    border-color: #10293a;
+  }
+  :global([data-theme='dark']) .o-tile.dark {
+    border-color: var(--line-strong);
+  }
+  .o-logo {
+    height: var(--h);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .o-what {
+    font-size: 0.86rem;
+    color: var(--ink-3);
+    line-height: 1.35;
+    text-align: center;
+  }
+
   /* ---------- why data ---------- */
   .why p {
     max-width: 60ch;
@@ -1014,6 +1119,9 @@ const fmax = funnel[0].n;
 
   /* ---------- responsive ---------- */
   @media (max-width: 1060px) {
+    .orgs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
     .work-grid {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -1032,6 +1140,9 @@ const fmax = funnel[0].n;
     }
   }
   @media (max-width: 640px) {
+    .orgs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .entries > li {
       grid-template-columns: 1fr;
     }

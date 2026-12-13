@@ -55,7 +55,7 @@ const toc = [
           {
             backers.map((b) => (
               <li>
-                <Image src={b.logo} alt={b.name} height={72} class="logo" />
+                <span class="logo-tile"><Image src={b.logo} alt={b.name} height={72} class="logo" /></span>
                 <span>{b.what}</span>
               </li>
             ))
@@ -456,13 +456,18 @@ const toc = [
     justify-items: start;
     gap: 0.35rem;
   }
-  .logo {
-    height: 1.9rem;
-    width: auto;
-    opacity: 0.85;
+  .logo-tile {
+    display: grid;
+    place-items: center;
+    height: 3.2rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: #fff;
+    border: 1px solid var(--line);
   }
-  :global([data-theme='dark']) .logo {
-    filter: invert(1) hue-rotate(180deg);
+  .logo {
+    height: 1.7rem;
+    width: auto;
   }
   .backers li span {
     font-size: 0.84rem;
