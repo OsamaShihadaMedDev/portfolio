@@ -108,6 +108,11 @@ html {
   accent-color: var(--teal);
 }
 
+/* Stops tilted decoration from making phones scroll sideways. Clip, not hidden, so sticky parts still work. */
+main {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   background-color: var(--bg);
