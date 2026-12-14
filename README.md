@@ -8,9 +8,10 @@ The portfolio of Osama Shihada, an MBBS graduate in Gaza looking for health info
 
 | Page | What it shows |
 |---|---|
-| [Profile](https://osama-shihada.vercel.app/) | Summary, skills with links to proof, selected work, experience, education, certifications, languages, contact. |
-| [Case study](https://osama-shihada.vercel.app/work/studybuddy/) | A programme dashboard, then how I ran and monitored an early-access programme for 156 medical students: enrolment, consent, indicators, results and what changed. |
-| [Work samples](https://osama-shihada.vercel.app/work/samples/) | Eight data and office tasks on a fictional mobile-clinic project, each as a before/after table, a screenshot and the file to download. |
+| [Profile](https://osama-shihada.vercel.app/) | Summary, NGO work samples, projects, skills with links to the work behind them, experience, references, education, awards and certificates, languages, contact. |
+| [NGO work samples](https://osama-shihada.vercel.app/work/samples/) | Eight data and office tasks on a fictional mobile-clinic project, each as a before/after table, a screenshot and the file to download. |
+| [StudyBuddy AI](https://osama-shihada.vercel.app/work/studybuddy/) | Case study of a study platform built by a medical student in Gaza to support fellow students: a programme dashboard, then the early-access programme for 156 participants, its indicators, results, consent and limits. |
+| [Health tools](https://osama-shihada.vercel.app/work/tools/) | Luminary (clinical questions answered with cited, graded evidence) and the Clinical Reasoning Assistant (what to ask a patient next): how each works, an example, and its limits. |
 | [CV](https://osama-shihada.vercel.app/cv/) | One-column CV that prints to a clean A4 PDF, plus a [Word file](https://osama-shihada.vercel.app/Osama-Shihada-CV.docx) and a [plain-text version](https://osama-shihada.vercel.app/Osama-Shihada-CV.txt) for application forms. |
 
 ## How it is built
@@ -33,10 +34,12 @@ src/
   data/profile.ts       facts: experience, skills (with proof links), education, certificates
   data/samples.ts       the eight work samples, read from their files
   data/studybuddy.ts    the StudyBuddy programme figures (home preview, dashboard, and the CSV at work/studybuddy/figures.csv)
-  assets/logos/         logos of the programmes behind StudyBuddy, taken from its own pitch deck
+  data/tools.ts         Luminary and the Clinical Reasoning Assistant (home cards and work/tools; demoReady shows or hides the live link)
+  assets/logos/         logos of the places Osama studied, worked or was certified (sources under Credits)
+  assets/tools/         screenshots of Luminary and the Clinical Reasoning Assistant
   lib/office.ts         reads .xlsx / .docx / .zip; writes .zip (for the Word CV)
   lib/cv.ts             builds the Word and plain-text CV
-  pages/                index (profile), work/studybuddy, work/samples, cv, and the CV file endpoints
+  pages/                index (profile), work/studybuddy, work/tools, work/samples, cv, and the CV file endpoints
   layouts/Base.astro    page shell: top bar, footer, meta tags, favicon, view transitions
   styles/global.css     colours, type, sections and motion
 public/downloads/       files visitors can download (fictional data)
@@ -64,7 +67,7 @@ Node 24 is required (see `engines` in `package.json`).
 
 ## About the data
 
-The work samples use **Nabd Mobile Health**, a fictional organisation. All patients, staff, suppliers and figures in those files are invented. Figures about real people on the case-study page appear only in aggregate.
+The work samples use **Nabd Mobile Health**, a fictional organisation. All patients, staff, suppliers and figures in those files are invented. The cases shown for the two health tools are invented or general questions, with no real patients. Figures about real people on the StudyBuddy page appear only in aggregate.
 
 ## Credits
 
