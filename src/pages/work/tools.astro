@@ -1,0 +1,461 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Todo from '../../components/Todo.astro';
+import luminaryAnswer from '../../assets/tools/luminary-answer.png';
+import luminaryPapers from '../../assets/tools/luminary-papers.png';
+import { tools, rescore } from '../../data/tools';
+import { url } from '../../lib';
+
+const arrow = 'M3 8h9M8.5 4l4 4-4 4';
+---
+
+<Base
+  title="Health tools"
+  description="Two prototypes by Osama Shihada: Luminary answers clinical questions with cited studies, and the Clinical Reasoning Assistant suggests what to ask a patient next."
+>
+  <section class="head">
+    <div class="wrap">
+      <span class="capsule">Prototypes · 2026</span>
+      <h1>Two health tools for clinicians and students</h1>
+      <p class="sub">One answers clinical questions from published studies. The other suggests what to ask a patient next.</p>
+      
+      <nav class="index no-print" aria-label="Tools on this page">
+        {
+          tools.map((t) => (
+            <a class="lift" href={`#${t.id}`}>
+              <span class="ix-title">{t.name}</span>
+              <span class="ix-line">{t.line}</span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  <div class="wrap">
+    {
+      tools.map((t) => (
+        <article class="tool" aria-labelledby={t.id}>
+          <header class="t-head">
+            <div>
+              <h2 id={t.id}>{t.name}</h2>
+              <p class="task">{t.task}</p>
+              <p class="why">
+                <strong>Where it is useful.</strong> {t.why}
+              </p>
+              {t.demoReady ? (
+                <div class="demo no-print">
+                  <a class="btn primary" href={t.demo}>
+                    <span>
+                      Try {t.name}
+                      <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </span>
+                  </a>
+                  <span class="frame">The first visit can take up to a minute to open.</span>
+                </div>
+              ) : (
+                <Todo>The live site returns an error for every case. Fix its AI key, then set demoReady to true in src/data/tools.ts.</Todo>
+              )}
+            </div>
+            <dl>
+              <div>
+                <dt>Built</dt>
+                <dd>{t.built}</dd>
+              </div>
+              <div>
+                <dt>How it was made</dt>
+                <dd>{t.made}</dd>
+              </div>
+            </dl>
+          </header>
+
+          <h3>How it works</h3>
+          <ol class="steps">
+            {t.steps.map((s, i) => (
+              <li class="sheet">
+                <span class="num" aria-hidden="true">{i + 1}</span>
+                <strong>{s.title}</strong>
+                <span>{s.text}</span>
+              </li>
+            ))}
+          </ol>
+
+          {t.id === 'luminary' && (
+            <>
+              <h3>Example answer</h3>
+              <p class="ex-lead">
+                Question: “Does zinc supplementation shorten acute diarrhoea in children under five?” Luminary answered in about 90 seconds on
+                13 December 2026. Both images show parts of that answer, unedited.
+              </p>
+              <div class="shots">
+                <figure>
+                  <div class="shot-frame">
+                    <Image
+                      src={luminaryAnswer}
+                      widths={[564, 846, 1128]}
+                      sizes="(max-width: 860px) 92vw, 34rem"
+                      alt="Luminary’s answer, marked moderate confidence. It says zinc modestly shortens diarrhoea, by about 14 to 20 hours, mainly in children over six months at risk of zinc deficiency, and that studies disagree. Numbered citations follow each statement."
+                    />
+                  </div>
+                  <figcaption>The short answer comes first, then the evidence, including a trial of 808 children that found no benefit.</figcaption>
+                </figure>
+                <figure>
+                  <div class="shot-frame">
+                    <Image
+                      src={luminaryPapers}
+                      widths={[564, 846, 1128]}
+                      sizes="(max-width: 860px) 92vw, 34rem"
+                      alt="Four of the ten papers behind the answer, each with its database, study type, journal, year and a note on what it adds. Three are marked guideline and one is marked randomised trial."
+                    />
+                  </div>
+                  <figcaption>Four of the ten papers behind it, each with its study type and a note on what it adds.</figcaption>
+                </figure>
+              </div>
+            </>
+          )}
+
+          {t.id === 'clinical-reasoning' && (
+            <div class="case">
+              <figure class="sheet re">
+                <figcaption>
+                  <span class="re-title">Scores before and after one answer</span>
+                  <span class="frame">Invented patient · test of 22 June 2026 · scores out of 100</span>
+                </figcaption>
+                <p>
+                  The patient is a 60-year-old man who smokes and has chest pain. After an answer that points to a blood clot in the lung, that cause moves
+                  above the heart.
+                </p>
+                {rescore.map((r) => (
+                  <div class="pair">
+                    <p>{r.cause}</p>
+                    <ul>
+                      <li class="before" style={`--p:${r.before}%`}>
+                        <span>Before</span>
+                        <span class="track" aria-hidden="true"><span class="fill" /></span>
+                        <span class="n">{r.before}</span>
+                      </li>
+                      <li style={`--p:${r.after}%`}>
+                        <span>After</span>
+                        <span class="track" aria-hidden="true"><span class="fill" /></span>
+                        <span class="n">{r.after}</span>
+                      </li>
+                    </ul>
+                  </div>
+                ))}
+              </figure>
+              <figure class="start">
+                <div class="shot-frame">
+                  <Image src={t.cover} widths={[640, 960, 1490]} sizes="(max-width: 860px) 92vw, 38rem" alt={t.coverAlt} />
+                </div>
+                <figcaption>The start page. The scores on the right are the tool’s own sample, not a real patient.</figcaption>
+              </figure>
+            </div>
+          )}
+
+          <aside class="limits">
+            <h3>Limits</h3>
+            <ul>
+              {t.limits.map((l) => (
+                <li>{l}</li>
+              ))}
+            </ul>
+          </aside>
+        </article>
+      ))
+    }
+    <p class="back"><a href={url('')}>Back to profile</a></p>
+  </div>
+</Base>
+
+<style>
+  .head {
+    padding-block: clamp(2.25rem, 5vw, 3.75rem) 1rem;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.9rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 18ch;
+    margin-top: 1rem;
+  }
+  .sub {
+    font-size: 1.2rem;
+    color: var(--teal-ink);
+    font-weight: 600;
+    margin: 0.9rem 0 0;
+  }
+  
+  .index {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 0.8rem;
+    margin-top: 1.75rem;
+  }
+  .index a {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    line-height: 1.45;
+  }
+  .ix-title {
+    font-weight: 700;
+    font-size: 1.12rem;
+    color: var(--heading);
+  }
+  .ix-line {
+    color: var(--ink-2);
+  }
+
+  .tool {
+    margin-top: clamp(2rem, 5vw, 3.25rem);
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .t-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(15rem, 1fr);
+    gap: 1.25rem clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  h2 {
+    font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+    scroll-margin-top: 6rem;
+  }
+  .tool h3 {
+    font-size: 1.3rem;
+    margin: 2.25rem 0 0.8rem;
+  }
+  .task {
+    margin: 0.7rem 0 0;
+    font-size: 1.08rem;
+    color: var(--ink-2);
+    max-width: 58ch;
+  }
+  .why {
+    margin: 0.75rem 0 0;
+    padding: 0.55rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: var(--teal-soft);
+    max-width: 62ch;
+    line-height: 1.5;
+  }
+  .why strong {
+    color: var(--teal-ink);
+    font-weight: 700;
+  }
+  .demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    margin-top: 1.4rem;
+  }
+  dl {
+    margin: 0;
+    padding: 0.2rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+  }
+  dl div {
+    padding: 0.55rem 0 0.6rem;
+  }
+  dl div + div {
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  dd {
+    margin: 0.1rem 0 0;
+    font-weight: 500;
+    color: var(--heading);
+    line-height: 1.4;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+    gap: 0.8rem;
+  }
+  .steps li {
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+    padding: 1rem 1.15rem 1.1rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+    font-size: 0.98rem;
+  }
+  .steps strong {
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+  .num {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    margin-bottom: 0.25rem;
+    border-radius: 0.5rem;
+    background: var(--teal-soft);
+    color: var(--teal-ink);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .ex-lead {
+    max-width: 68ch;
+    color: var(--ink-2);
+  }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  figure {
+    margin: 0;
+  }
+  .shot-frame {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+  }
+  .shot-frame :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .shots figcaption,
+  .start figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+    max-width: 60ch;
+  }
+
+  /* the re-scoring example: the same before/after bars as the StudyBuddy dashboard, at rest */
+  .case {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 1.25rem;
+    align-items: start;
+    margin-top: 2.25rem;
+  }
+  .re {
+    padding: 1.2rem 1.35rem 1.3rem;
+  }
+  .re figcaption {
+    display: grid;
+    gap: 0.1rem;
+    margin-bottom: 0.7rem;
+  }
+  .re-title {
+    font-weight: 700;
+    font-size: 1.12rem;
+    color: var(--heading);
+  }
+  .re > p {
+    color: var(--ink-2);
+    font-size: 0.98rem;
+  }
+  .pair + .pair {
+    margin-top: 1rem;
+  }
+  .pair p {
+    margin: 0 0 0.35rem;
+    font-weight: 600;
+    color: var(--heading);
+  }
+  .pair ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .pair li {
+    display: grid;
+    grid-template-columns: 3.6rem minmax(0, 1fr) 2rem;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.85rem;
+    color: var(--ink-3);
+  }
+  .track {
+    height: 0.8rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .fill {
+    display: block;
+    width: var(--p);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--teal);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .before .fill {
+    background: var(--before);
+  }
+  .n {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--heading);
+    text-align: right;
+  }
+
+  .limits {
+    margin-top: 1.75rem;
+    padding: 1.3rem 1.5rem 0.9rem;
+    border-radius: var(--radius);
+    background: var(--coral-soft);
+  }
+  .limits h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.2rem;
+  }
+  .limits ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    max-width: 75ch;
+  }
+  .limits li {
+    margin-bottom: 0.4rem;
+  }
+  .limits li::marker {
+    color: var(--coral);
+  }
+  .back {
+    margin: 2.5rem 0 0;
+    font-weight: 600;
+  }
+
+  @media (max-width: 860px) {
+    .t-head,
+    .shots,
+    .case {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media print {
+    .steps li,
+    figure {
+      break-inside: avoid;
+    }
+  }
+</style>

@@ -47,7 +47,7 @@ export function cvBlocks(siteUrl: string): Block[] {
   for (const r of references) b.push({ kind: 'labelled', label: r.name, text: r.role });
   b.push({ kind: 'para', text: 'Contact details on request.' });
   b.push({ kind: 'heading', text: 'Portfolio' });
-  b.push({ kind: 'para', text: `Case study and work samples with downloadable files: ${siteUrl}` });
+  b.push({ kind: 'para', text: `NGO work samples with downloadable files, StudyBuddy AI case study and health tools: ${siteUrl}` });
   return b;
 }
 

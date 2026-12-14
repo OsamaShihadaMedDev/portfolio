@@ -9,17 +9,17 @@ export const profile = {
   email: 'osama200az@gmail.com',
   linkedin: 'https://www.linkedin.com/in/osamashihada',
   linkedinLabel: 'linkedin.com/in/osamashihada',
-  updated: '2026-12-11',
+  updated: '2026-12-14',
   availability: 'Available immediately',
   pitch:
-    'I bring clinical experience from a war-time trauma bay, field research with displaced patients, and two health-technology products I built myself. I am looking for health information, MEAL and data roles with humanitarian organisations in Gaza.',
+    'MBBS graduate with clinical experience from a war-time trauma bay, research on displaced patients across several Gaza hospitals, and practical skills in Excel, reporting and data protection. Creator of StudyBuddy AI, a study platform supporting medical students in Gaza. Looking for health information, MEAL and data roles with humanitarian organisations in Gaza.',
   openTo: 'Health information, MEAL, information management and data roles',
-  /** One line on the home page: what Osama is doing right now. Keep it current. */
-  now: 'Analysing the data for my Guillain-Barré research, and taking StudyBuddy AI through the Nawah pre-accelerator.',
-  /** Why he moved into data, in his own voice. */
-  whyData: [
-    'I trained as a doctor, and I moved into data because I saw the gap there. In the trauma bay, and later collecting records across Gaza’s hospitals for my research, I saw how much the health response depends on information that is hard to collect and harder to trust.',
-    'I have the clinical training and I have built the data skills. Bringing the two together is how I can make the most difference to Gaza’s situation.',
+  /** One line on the home page: current work. Keep it up to date. */
+  now: 'Analysing data for the Guillain-Barré study, and running StudyBuddy AI in the Nawah pre-accelerator.',
+  /** What a hiring team gets. Facts only, written for the reader. */
+  forYourTeam: [
+    'Clinical training and data skills in one person, for teams that depend on accurate health records.',
+    'Osama has worked in a trauma bay and an outpatient clinic, and has collected patient records from several Gaza hospitals for research, so registers, patient files and medical terms are familiar. The work samples below cover the office side: cleaning weekly clinic reports, counting visits, checking a purchase and a budget, and reviewing a donor email.',
   ],
 };
 
@@ -88,6 +88,7 @@ export const experience: Group[] = [
         points: [
           'Built and run a study platform for medical students in Gaza and across the MENA region: study sheets, flashcards and a question bank.',
           'Ran and monitored an early-access programme for 156 medical students in Gaza.',
+          'Opened it to all students in November 2026, to help those in Gaza keep studying and keep up with new AI tools.',
           'Selected for the Nawah pre-accelerator (Flat6Labs, supported by Google for Startups) and Corti’s startup programme.',
         ],
         link: { href: 'work/studybuddy/', label: 'Read the case study' },
@@ -97,7 +98,18 @@ export const experience: Group[] = [
         org: 'Luminary',
         place: 'Gaza / remote',
         period: '2026 – present',
-        points: ['A clinical-evidence assistant that answers clinical questions in plain language, with cited studies and the limits of the evidence.'],
+        points: [
+          'A clinical-evidence assistant that answers clinical questions in plain language, with cited studies, a confidence grade and the limits of the evidence.',
+        ],
+        link: { href: 'work/tools/#luminary', label: 'Luminary: how it works' },
+      },
+      {
+        role: 'Designer and developer',
+        org: 'Clinical Reasoning Assistant',
+        place: 'Gaza / remote',
+        period: 'Jun – Jul 2026',
+        points: ['A prototype that suggests what to ask a patient next and re-ranks possible causes after each answer.'],
+        link: { href: 'work/tools/#clinical-reasoning', label: 'Clinical Reasoning Assistant: how it works' },
       },
       {
         role: 'Software development intern, CodeMap programme',
@@ -246,7 +258,7 @@ export const references: Reference[] = [
   {
     name: 'Dr Ihab Saleh',
     role: 'Junior Clinical Fellow, Emergency Medicine, Imperial College Healthcare NHS Trust',
-    relation: 'My informal mentor since late 2025',
+    relation: 'Informal mentor since late 2025',
     quotes: [
       'He came with specific problems, not general requests for help, and returned having tried something, often with a view on whether it had worked.',
       'His emails and written work have been clear and well organised throughout.',
@@ -255,7 +267,7 @@ export const references: Reference[] = [
   {
     name: 'Dr Mohamed Riyad Zughbur',
     role: 'Dean, Faculty of Medicine, Al-Azhar University – Gaza',
-    relation: 'Taught my endocrinology course and oversaw our competition team',
+    relation: 'Taught endocrinology and oversaw the winning competition team',
     quotes: [
       'His team won the competition. The result reflects his readiness to work beyond the curriculum and to perform well under pressure against strong peers.',
       'Pursuing this work [StudyBuddy AI and Luminary] alongside a full medical programme shows real initiative and a practical interest in how technology can widen access to medical knowledge.',

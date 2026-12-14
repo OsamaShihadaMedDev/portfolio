@@ -20,32 +20,34 @@ const backers = [
 
 const toc = [
   ['dashboard', 'Dashboard'],
-  ['context', 'Context'],
-  ['design', 'What I designed'],
+  ['context', 'Background'],
+  ['support', 'Support for students'],
+  ['design', 'Programme design'],
   ['indicators', 'Indicators'],
   ['results', 'Results'],
-  ['learning', 'What changed'],
+  ['learning', 'Changes made'],
   ['protection', 'Data protection'],
   ['limits', 'Limits'],
 ];
 ---
 
 <Base
-  title="Case study: StudyBuddy early-access programme"
-  description="How I designed, ran and monitored an early-access programme for 156 medical students in Gaza: enrolment, consent, indicators, results and what changed."
+  title="StudyBuddy AI: supporting medical education in Gaza"
+  description="A study platform created by a medical student in Gaza for fellow students: the early-access programme for 156 participants, its indicators, results, consent and limits."
 >
   <section class="head">
     <div class="wrap">
       <span class="capsule">Case study · real programme</span>
-      <h1>Running and monitoring an early-access programme for 156 medical students</h1>
+      <h1>Supporting medical education in Gaza, by one of its own students</h1>
       <p class="sub">
         <Image src={mark} alt="" width={96} class="mark" />
         StudyBuddy AI · Gaza · October – November 2026
       </p>
 
       <dl class="glance">
-        <div class="sheet"><dt>My role</dt><dd>Founder. I designed and ran the programme on my own.</dd></div>
+        <div class="sheet"><dt>Osama’s role</dt><dd>Founder. Designed, ran and monitored the programme.</dd></div>
         <div class="sheet"><dt>Participants</dt><dd>About 156 medical students in Gaza, from at least two universities</dd></div>
+        <div class="sheet"><dt>Access</dt><dd>Open to all students since 13 November 2026</dd></div>
         <div class="sheet"><dt>Data sources</dt><dd>Enrolment form, usage logs (PostgreSQL), surveys</dd></div>
       </dl>
 
@@ -139,7 +141,7 @@ const toc = [
 
         <figure class="panel sheet coral">
           <figcaption>
-            <span class="p-title">After free access opened</span>
+            <span class="p-title">After opening to all students</span>
             <span class="frame">First 6 days from 13 Nov 2026 · n = {openAccess[0].n} new accounts</span>
           </figcaption>
           <ol class="bars">
@@ -158,8 +160,7 @@ const toc = [
             }
           </ol>
           <p class="p-note">
-            Without the two heaviest accounts, question-bank answers were flat: <strong>{withoutTopTwo.during}</strong> against {withoutTopTwo.before} the week
-            before. People try it; few return.
+            Without the two heaviest accounts, question-bank answers were flat: <strong>{withoutTopTwo.during}</strong> against {withoutTopTwo.before} the week before. Many students tried it once and few came back.
           </p>
         </figure>
 
@@ -178,7 +179,7 @@ const toc = [
         </figure>
       </div>
       <p class="dash-foot">
-        I chose these indicators and read them myself during the programme. This dashboard view was built for this site from those figures.
+        The indicators were chosen and tracked during the programme. The charts were made for this site from those figures.
       </p>
       <p class="dash-dl no-print">
         <a class="btn ghost" href={url('work/studybuddy/figures.csv')} download="StudyBuddy-early-access-figures.csv">
@@ -199,24 +200,46 @@ const toc = [
     </nav>
 
     <article class="prose">
-      <h2 id="context">Context</h2>
+      <h2 id="context">Background</h2>
       <p>
-        Students in Gaza lost their universities and libraries in the war. StudyBuddy AI is the study platform I built during my
-        final year of medicine: a student types a topic and gets a structured study sheet with PubMed citations, spaced-repetition
-        flashcards and a USMLE-style question bank. It had paying users across the MENA region before moving to free access in
-        November 2026.
+        Medical students in Gaza lost their universities and libraries in the war, just as students elsewhere were starting to learn with
+        AI. Osama Shihada built StudyBuddy AI in Gaza as a final-year medical student. It is an independent project that helps fellow
+        students keep studying and keep up with the new tools.
       </p>
       <p>
-        Quality is checked before anything reaches a student. Every AI-written question goes through automatic checks against 14
-        item-writing rules and a blind answer check, in which the answer is worked out without seeing the key. Of the first 1,302
+        A student types a topic and gets a structured study sheet with PubMed citations, flashcards that come back for review at the right
+        time, and practice questions in the style of the USMLE, the US medical licensing exam.
+      </p>
+      <p>
+        Every AI-written question is checked automatically against 14 item-writing rules, and its answer is worked out again without sight of the
+        key. Of the first 1,302
         questions generated, 906 passed and were shown to students; the rest were held back for review.
       </p>
       <p>
-        On 29 October 2026 I opened a month-long early-access programme for medical students in Gaza. I treated it as a small
-        programme with a monitoring plan, not a marketing launch.
+        A month-long early-access programme for medical students in Gaza opened on 29 October 2026, with its own monitoring plan.
       </p>
 
-      <h2 id="design">What I designed</h2>
+      <h2 id="support">Support for students</h2>
+      <p>
+        Students in Gaza were the first to get full access, through the early-access programme. Since 13 November 2026 the platform has been
+        open to all students. With a free account, each student can:
+      </p>
+      <ul>
+        <li>make about five study sheets, a deck of 50 flashcards and 40 practice questions a day;</li>
+        <li>study on a phone, in any browser;</li>
+        <li>see the sources used for each sheet, and open the PubMed papers among them;</li>
+        <li>see a warning when a topic is not in the reference library, with advice to check a primary source.</li>
+      </ul>
+      <p class="visit no-print">
+        <a class="btn primary" href="https://www.studyybuddyai.com/">
+          <span>
+            Visit StudyBuddy AI
+            <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+        </a>
+      </p>
+
+      <h2 id="design">Programme design</h2>
       <ul>
         <li>
           <strong>Enrolment.</strong> A form shared on WhatsApp groups and LinkedIn collected email, name, university, year of study,
@@ -234,7 +257,7 @@ const toc = [
       </ul>
 
       <h2 id="indicators">Indicators</h2>
-      <p>Five indicators, each with one source and a fixed time to read it.</p>
+      <p>The programme tracked five indicators, each with one data source and a set time for checking it.</p>
       <div class="table-scroll">
         <table class="data">
           <thead>
@@ -253,48 +276,47 @@ const toc = [
       <h2 id="results">Results</h2>
       <p>
         In the first eight days, {funnel[1].n} of {funnel[0].n} enrolled students redeemed their code and {funnel[2].n} used at least one
-        feature; about {funnel[3].n} used it on most days. Activity rose sharply against the eight days before the programme:
+        feature; about {funnel[3].n} used it on most days. Activity rose sharply against the eight days before the programme:{" "}
         {activity[0].during} question-bank answers against {activity[0].before}, and {activity[1].during} study sheets against {activity[1].before}.
         Cardiology was the most practised subject (about {cardiologyShare}% of question-bank answers), then obstetrics and gynaecology, then
         haematology. <a href="#dashboard">See the dashboard</a>.
       </p>
 
-      <h2 id="learning">What changed because of the data</h2>
+      <h2 id="learning">Changes made from feedback and data</h2>
       <ul>
         <li>
-          <strong>Student feedback, acted on.</strong> An early student sent detailed feedback in Arabic. Within days I added clearer
-          export file names, a simpler navigation bar and a dedicated flashcards page.
+          <strong>Student feedback.</strong> An early student sent detailed feedback in Arabic. Clearer export file names, a simpler navigation
+          bar and a dedicated flashcards page were added within days.
         </li>
         <li>
-          <strong>Open access.</strong> On 13 November 2026 the platform moved to free access with one daily usage limit. In the first
-          six days: {openAccess[0].n} new accounts, {openAccess[1].n} of them tried a feature, and {openAccess[2].n} came back on a second day.
+          <strong>Open access.</strong> The platform <a href="#support">opened to all students</a> on 13 November 2026. In the first six days: {openAccess[0].n} new accounts, {openAccess[1].n} of them tried a feature, and {openAccess[2].n} came back on a second day.
         </li>
         <li>
-          <strong>The honest reading.</strong> People try it; few return. In that open-access week volume rose, but two accounts
-          produced most of it. Without them, question-bank answers were flat against the week before ({withoutTopTwo.during} against
-          {withoutTopTwo.before}). Retention, not sign-ups, is the problem to solve next.
+          <strong>Next priority: return visits.</strong> Activity rose in the open-access week, but two accounts produced most of it. Without them,
+          question-bank answers were flat against the week before ({withoutTopTwo.during} against {withoutTopTwo.before}). Many students tried the
+          platform once and few came back.
         </li>
       </ul>
 
       <h2 id="protection">Data protection and consent</h2>
       <ul>
         <li>
-          The sign-up consent covered usage data "to improve the app", not research. I identified that gap before analysing anything
-          for publication.
+          The sign-up consent covered usage data "to improve the app", not research. The gap was found before any
+          analysis for publication.
         </li>
         <li>
-          The fix: a separate, optional research-consent question at the start of the end-of-month survey, covering survey answers
-          and the usage logs already collected. Saying no changes nothing about a student's access.
+          To close it, the end-of-month survey starts with a separate, optional research-consent question. It covers survey answers and the usage
+          logs already collected, and saying no does not affect a student's access.
         </li>
         <li>Access codes link logs to surveys without names, and any export for analysis is de-identified.</li>
         <li>
-          Approval from a research ethics committee comes before any research use. My conflict of interest, owning the platform while
-          participants received free access, will be declared.
+          Approval from a research ethics committee comes before any research use. Osama owns the platform that participants used, and
+          this conflict of interest will be declared.
         </li>
       </ul>
 
       <aside id="limits" class="limits">
-        <h2>What this data cannot tell you</h2>
+        <h2>Limits of this data</h2>
         <ul>
           <li>Participants chose to sign up, so they are not representative of all medical students in Gaza.</li>
           <li>There is no comparison group, so these figures say nothing about whether the app improves learning.</li>
@@ -406,7 +428,7 @@ const toc = [
   }
   .glance {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.8rem;
     margin: 2rem 0 0;
   }
@@ -775,7 +797,14 @@ const toc = [
     font-weight: 600;
   }
 
+  .visit {
+    margin-top: 1.4rem;
+  }
+
   @media (max-width: 960px) {
+    .glance {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .panels {
       grid-template-columns: minmax(0, 1fr);
     }

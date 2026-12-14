@@ -4,7 +4,7 @@ import type { APIRoute } from 'astro';
 import { funnel, activity, dailyUsers, openAccess, withoutTopTwo, subjects, cardiologyShare } from '../../../data/studybuddy';
 
 const FIRST = 'First 8 days from 29 Oct 2026, snapshot 6 Nov 2026';
-const OPEN = 'First 6 days of free access, from 13 Nov 2026';
+const OPEN = 'First 6 days open to all students, from 13 Nov 2026';
 
 type Row = [section: string, measure: string, period: string, value: string | number, note: string];
 
@@ -16,9 +16,9 @@ const rows: Row[] = [
   ]),
   ['Activity', 'Daily active users', '8 days before the programme', dailyUsers.before, 'all accounts'],
   ['Activity', 'Daily active users', '8 days during the programme', dailyUsers.during, 'all accounts'],
-  ...openAccess.map((f): Row => ['After free access opened', f.label, OPEN, f.n, f.note]),
-  ['After free access opened', 'Question-bank answers without the two heaviest accounts', 'Week before free access', withoutTopTwo.before, ''],
-  ['After free access opened', 'Question-bank answers without the two heaviest accounts', OPEN, withoutTopTwo.during, ''],
+  ...openAccess.map((f): Row => ['After opening to all students', f.label, OPEN, f.n, f.note]),
+  ['After opening to all students', 'Question-bank answers without the two heaviest accounts', 'Week before opening to all students', withoutTopTwo.before, ''],
+  ['After opening to all students', 'Question-bank answers without the two heaviest accounts', OPEN, withoutTopTwo.during, ''],
   ['Most practised subjects', 'Cardiology share of question-bank answers (%)', FIRST, cardiologyShare, 'approximate'],
   ...subjects.map((s, i): Row => ['Most practised subjects', `Rank ${i + 1}`, FIRST, s, '']),
 ];

@@ -12,7 +12,7 @@ const price = (x: number) => x.toFixed(2);
 
 // Filter tags: which tool, and whether the piece was done with no AI help at all.
 const tagsOf = (s: (typeof samples)[number]) =>
-  [s.tool.includes('Excel') && 'excel', s.tool.includes('Word') && 'word', s.made === 'Done by me.' && 'unaided'].filter(Boolean).join(' ');
+  [s.tool.includes('Excel') && 'excel', s.tool.includes('Word') && 'word', s.made === 'Osama’s own work.' && 'unaided'].filter(Boolean).join(' ');
 const tagMap = Object.fromEntries(samples.map((s) => [s.id, tagsOf(s)]));
 const filters = [
   { tag: 'all', label: 'All' },
@@ -23,20 +23,20 @@ const filters = [
 ---
 
 <Base
-  title="Work samples"
+  title="NGO work samples"
   description="Data and office tasks done on a fictional mobile-clinic project: cleaning clinic data in Excel, monthly counts, a purchase file, a budget check, a donor email and a letter in English and Arabic."
 >
   <section class="head">
     <div class="wrap">
       <span class="capsule coral">Fictional clinic project · invented data</span>
-      <h1>Work samples</h1>
-      <p class="sub">Data and office tasks on a fictional mobile-clinic project</p>
+      <h1>NGO work samples</h1>
+      <p class="sub">Data and office tasks from a humanitarian health programme, done on a fictional project</p>
 
       <dl class="glance">
         <div class="sheet"><dt>The project</dt><dd>Nabd Mobile Health, a fictional organisation running mobile clinics in Deir al-Balah and Khan Younis.</dd></div>
-        <div class="sheet"><dt>The data</dt><dd>Invented for practice. No real patients, staff or suppliers appear anywhere.</dd></div>
+        <div class="sheet"><dt>The data</dt><dd>Invented. It contains no real patients, staff or suppliers.</dd></div>
         <div class="sheet"><dt>Tools</dt><dd>Excel (Power Query, pivot tables, formulas, entry rules) and Word (track changes).</dd></div>
-        <div class="sheet"><dt>Each sample shows</dt><dd>What I was given, what I produced, and the file to open and check.</dd></div>
+        <div class="sheet"><dt>Each sample shows</dt><dd>The material received, the finished result, and the file to open and check.</dd></div>
       </dl>
     </div>
   </section>
@@ -142,11 +142,11 @@ const filters = [
           </figure>
 
           <div class="did">
-            <h3>What I did</h3>
+            <h3>What was done</h3>
             <ul>
               <li>Loaded every file in one folder through Power Query, so next week’s file is picked up with one refresh.</li>
               <li>Removed stray spaces and fixed capitals in names, and turned “F”, “M” and “female” into Female and Male.</li>
-              <li>Made Excel read the dates as day then month. This computer’s default would have turned 02/11 into 11 February.</li>
+              <li>Made Excel read the dates as day then month. The default setting would have turned 02/11 into 11 February.</li>
               <li>Left an age typed as “unknown” empty instead of guessing a number.</li>
               <li>
                 Removed {w.blank} blank row and {w.duplicates} duplicate: the same patient entered twice on the same day. A patient who came back a
@@ -224,14 +224,14 @@ const filters = [
           </figure>
 
           <div class="did">
-            <h3>What I did</h3>
+            <h3>What was done</h3>
             <ul>
               <li>Added an age group and a month to every register row with formulas, so neither is typed by hand.</li>
               <li>Built the site-by-sex table with counting formulas tied to one month cell: change the month and the table follows.</li>
               <li>Built the same count as a pivot table, split further by age group.</li>
               <li>
                 Compared the two totals. They did not agree at first: the pivot table gave {m.firstPivotCount} and the formulas gave {m.summaryTotal}.
-                One record had no patient ID, and the pivot table was counting IDs, so it skipped that visit. I changed it to count record numbers.
+                One record had no patient ID, and the pivot table was counting IDs, so it skipped that visit. It now counts record numbers.
                 Both now give {m.pivotTotal}, and the record stays flagged for the clinic to complete.
               </li>
             </ul>
@@ -260,7 +260,7 @@ const filters = [
               <table class="data mini quotes">
                 <thead>
                   <tr>
-                    <th scope="col">What I checked</th>
+                    <th scope="col">Check</th>
                     {p.quotes.map((q) => <th scope="col">{q.supplier}</th>)}
                   </tr>
                 </thead>
@@ -291,7 +291,7 @@ const filters = [
             </div>
             <p class="legend">
               <span class="was">Problem found</span>
-              <span>The cheapest quote is not always the one that can be accepted.</span>
+              <span>The lowest quote was ruled out because its stock expires too soon.</span>
             </p>
           </figure>
 
@@ -310,7 +310,7 @@ const filters = [
           </figure>
 
           <div class="did">
-            <h3>What I did</h3>
+            <h3>What was done</h3>
             <ul>
               {p.selected && p.selected.total !== p.selected.recalculated && (
                 <li>
@@ -325,7 +325,7 @@ const filters = [
               <li>Wrote the purchase order from the selected quote: supplier, price, quantity, delivery date and payment terms.</li>
               <li>
                 Checked the delivery against the order. {p.received.delivered} of {p.received.ordered} boxes arrived, and {p.received.rejected} of
-                them came from a batch that expires too soon, so I rejected those.
+                them came from a batch that expires too soon, so those were rejected.
               </li>
               <li>
                 Entered {p.received.accepted} boxes on the stock card, and put the supplier’s invoice for {p.received.ordered} boxes on hold for
@@ -337,7 +337,7 @@ const filters = [
           <Shot
             name="procurement"
             alt="The bid analysis sheet in Excel comparing three quotes row by row."
-            caption="The bid analysis sheet as I filled it in."
+            caption="The completed bid analysis sheet."
           />
           <Files items={p.downloads} />
         </article>
@@ -381,13 +381,12 @@ const filters = [
           </figure>
 
           <div class="did">
-            <h3>What I did</h3>
+            <h3>What was done</h3>
             <ul>
               <li>Renamed every file to one pattern: date, type of document, reference number, short description.</li>
               <li>Kept the whole purchase together under its request number: quotes, bid analysis, order, delivery note, goods received note.</li>
               <li>
-                Took a patient’s name and ID number out of a register’s file name. That one was a data protection problem, not only a naming
-                problem.
+                Took a patient’s name and ID number out of a register’s file name. Both are personal data and should not appear in a file name.
               </li>
             </ul>
           </div>
@@ -408,7 +407,7 @@ const filters = [
             </figcaption>
             <div class="pair">
               <div class="side">
-                <h3 class="side-label">Before: the draft I was given</h3>
+                <h3 class="side-label">Before: the draft received</h3>
                 <div class="paper">
                   {e.draft.map((runs) => <p>{runs.map((run) => (run.mark ? <span class="was">{run.text}</span> : run.text))}</p>)}
                 </div>
@@ -419,23 +418,23 @@ const filters = [
               </div>
             </div>
             <p class="legend">
-              <span class="was">Removed or replaced in my review</span>
+              <span class="was">Removed or replaced in the review</span>
             </p>
           </figure>
 
           <div class="did">
-            <h3>What I flagged</h3>
+            <h3>What the review changed</h3>
             <ul>
-              <li>A patient’s name, ID number and referral in an email to a donor. Removed: the donor has no need for it.</li>
+              <li>A patient’s name, ID number and referral in an email to a donor. Removed, because the donor does not need them.</li>
               <li>A consultation figure that was still being checked, given as final. Replaced with the date the final figure will be sent.</li>
-              <li>A request for the remaining funds. Removed: an update is not a payment request.</li>
-              <li>A promise that a missed visit “will never happen again”. Removed: the team cannot guarantee fuel.</li>
-              <li>A line praising our doctors against “other organisations”. Removed: it is not neutral.</li>
+              <li>A request for the remaining funds. Removed, because the email is an update and not a payment request.</li>
+              <li>A promise that a missed visit “will never happen again”. Removed, because the team cannot guarantee fuel.</li>
+              <li>A line praising the clinic’s doctors against “other organisations”. Removed, because it is not neutral.</li>
               <li>No subject line, “Dear Sir” to a named contact, and a casual opening and sign-off. All corrected.</li>
             </ul>
             <p class="made-note">
-              The review is my own work, made in Word with track changes and comments. An AI assistant then polished the wording of the final email
-              and corrected a date format and a few typing mistakes I had introduced.
+              Osama made the review in Word with track changes and comments. An AI assistant then polished the wording of the final email and corrected
+              a date format and a few typing mistakes left after the review.
             </p>
           </div>
         </article>
@@ -490,7 +489,7 @@ const filters = [
           </figure>
 
           <div class="did">
-            <h3>What I did</h3>
+            <h3>What was done</h3>
             <ul>
               <li>Converted shekel payments to dollars with one fixed rate kept in a settings cell, not typed into each formula.</li>
               <li>
@@ -500,7 +499,7 @@ const filters = [
               <li>Added up the month’s spending for each budget line and flagged the lines that were over budget.</li>
             </ul>
             <p class="made-note">
-              Finished with an AI assistant: the percentage in the total row (I had copied the wrong formula), the flag for lines under half spent,
+              Finished with an AI assistant: the percentage in the total row (the wrong formula had been copied), the flag for lines under half spent,
               and the written notes on three lines. This is recorded inside the workbook too.
             </p>
           </div>
@@ -536,7 +535,7 @@ const filters = [
           </figure>
 
           <div class="did">
-            <h3>What I did</h3>
+            <h3>What was done</h3>
             <ul>
               <li>Dropdown lists for sex, governorate, service and yes-or-no answers, so the same thing is never spelled two ways.</li>
               <li>Rules for the patient ID, the visit date and the age, each with a plain message for the person typing.</li>
@@ -544,8 +543,7 @@ const filters = [
               <li>Colours for entries that still need attention: a rule broken, a field left empty, a child under five.</li>
             </ul>
             <p class="made-note">
-              Written with an AI assistant: the site list that changes with the governorate, and the checks that tell “male” from “Male”. I tested
-              both against a sheet of entries with known right and wrong answers.
+              Written with an AI assistant: the site list that changes with the governorate, and the checks that tell “male” from “Male”. Osama tested both against a sheet of entries with known right and wrong answers.
             </p>
           </div>
 
@@ -588,9 +586,9 @@ const filters = [
             </div>
           </figure>
           <div class="did">
-            <h3>What I did</h3>
+            <h3>What was done</h3>
             <ul>
-              <li>Wrote both versions myself. The Arabic follows the form of an Arabic official letter; it is not a line-by-line translation.</li>
+              <li>Wrote both versions. The Arabic follows the form of an official Arabic letter and is not a line-by-line translation.</li>
               <li>Put the purpose first, the date in words, one clear request, and a way for families to give feedback.</li>
             </ul>
             <p class="made-note">An AI assistant proofread the final text in both languages.</p>

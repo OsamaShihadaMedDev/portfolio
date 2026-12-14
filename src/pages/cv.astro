@@ -9,7 +9,7 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
 
 <Base title="CV" description={`CV of ${profile.name}, ${profile.title}.`}>
   <div class="wrap tools no-print">
-    <p>The same record as this site, in one column with standard headings, so application systems read it correctly.</p>
+    <p>One column with standard headings, for printing and for online application forms.</p>
     <div class="tool-buttons">
       <button class="btn primary" type="button" onclick="window.print()">
         <span><svg viewBox="0 0 16 16" aria-hidden="true"

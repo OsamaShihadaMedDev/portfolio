@@ -18,8 +18,9 @@ const ogImage = new URL(url('og.png'), Astro.site ?? Astro.url).toString();
 
 const nav = [
   { href: '', label: 'Profile' },
-  { href: 'work/studybuddy/', label: 'Case study' },
-  { href: 'work/samples/', label: 'Work samples' },
+  { href: 'work/samples/', label: 'NGO work samples' },
+  { href: 'work/studybuddy/', label: 'StudyBuddy AI' },
+  { href: 'work/tools/', label: 'Health tools' },
   { href: 'cv/', label: 'CV' },
 ];
 const isActive = (href: string) => (href === '' ? path === url('') : path.startsWith(url(href)));
