@@ -1,27 +1,12 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import alAzhar from '../assets/logos/al-azhar-university-gaza.png';
-import nasser from '../assets/logos/nasser-medical-complex.png';
-import amideast from '../assets/logos/amideast.png';
-import palmed from '../assets/logos/palmed.png';
-import taqat from '../assets/logos/taqat-academy.png';
-import flat6labs from '../assets/logos/flat6labs.png';
-import corti from '../assets/logos/corti.png';
-import upwork from '../assets/logos/upwork.png';
-import disasterready from '../assets/logos/disasterready.png';
-import toefl from '../assets/logos/toefl.png';
-import duolingo from '../assets/logos/duolingo.png';
-import anthropic from '../assets/logos/anthropic.png';
 import Photo from '../components/Photo.astro';
-import Todo from '../components/Todo.astro';
-import { profile, experience, skills, education, languages, credentials, awards, references } from '../data/profile';
-import { data as work, samples } from '../data/samples.ts';
+import { profile, experience, skills, languages } from '../data/profile';
+import { samples } from '../data/samples.ts';
 import { funnel } from '../data/studybuddy';
 import { tools } from '../data/tools';
 import { url } from '../lib';
 
-const weekly = work.weekly;
 const home = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
 const hasPhoto = Object.keys(import.meta.glob('../assets/photo.{jpg,jpeg,png,webp}')).length > 0;
 
@@ -41,1204 +26,464 @@ const jsonld = {
   sameAs: [profile.linkedin],
 };
 
-// Organisations on the CV, each with its official logo in its own colours (from its own website, Wikimedia Commons,
-// the StudyBuddy deck, or, for TAQAT, the wordmark on Osama's TAQAT certificate).
-const orgs = [
-  { logo: alAzhar, name: 'Al-Azhar University – Gaza', what: 'MBBS, 2020–2026', h: '3.5' },
-  { logo: nasser, name: 'Nasser Medical Complex', what: 'Trauma bay volunteer', h: '3.9' },
-  { logo: amideast, name: 'AMIDEAST', what: 'Access English programme' },
-  { logo: palmed, name: 'PalMed', what: 'Competition winner, with PMSA Palestine', h: '3.9' },
-  { logo: taqat, name: 'TAQAT Academy', what: 'CodeMap programme' },
-  { logo: flat6labs, name: 'Flat6Labs', what: 'Nawah pre-accelerator' },
-  { logo: corti, name: 'Corti', what: 'Corti for Startups' },
-  { logo: upwork, name: 'Upwork', what: 'Freelance medical writing' },
-  { logo: disasterready, name: 'DisasterReady', what: 'PSEA certificate', dark: true },
-  { logo: toefl, name: 'TOEFL', what: 'TOEFL iBT 97' },
-  { logo: duolingo, name: 'Duolingo English Test', what: 'English Test 135' },
-  { logo: anthropic, name: 'Anthropic', what: 'AI Fluency certificate' },
-].map((o) => {
-  // Wide wordmarks sit lower, near-square marks taller, so every logo carries about the same weight.
-  const aspect = o.logo.width / o.logo.height;
-  return { ...o, h: o.h ?? Math.min(2.9, Math.max(1.05, 2.5 / Math.sqrt(aspect / 2.6))).toFixed(2) };
-});
+const unaided = samples.filter((s) => s.made === 'Osama’s own work.').length;
+
+// The three main pieces of work, NGO office work first: it is what Osama is applying for.
+const directory = [
+  {
+    href: 'work/samples/',
+    title: 'NGO work samples',
+    line: 'Routine data and office tasks of a humanitarian health programme, each with the material received, the result and the file.',
+    figure: String(samples.length),
+    unit: `tasks · ${unaided} done with no AI help`,
+  },
+  {
+    href: 'work/studybuddy/',
+    title: 'StudyBuddy AI',
+    line: 'A study platform for medical students in Gaza, run as a monitored programme: enrolment, consent, indicators and results.',
+    figure: String(funnel[0].n),
+    unit: 'students enrolled in the first programme',
+  },
+  {
+    href: 'work/tools/',
+    title: 'Health tools',
+    line: 'Luminary answers clinical questions from published studies. The Clinical Reasoning Assistant suggests what to ask a patient next.',
+    figure: String(tools.length),
+    unit: 'prototypes for clinicians and students',
+  },
+];
 
 const arrow = 'M3 8h9M8.5 4l4 4-4 4';
 const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
-const fmax = funnel[0].n;
 ---
 
 <Base title={profile.name} jsonld={jsonld}>
   <header class="hero" aria-label="Introduction">
     <div class="wrap hero-grid" data-photo={hasPhoto ? '' : undefined}>
       <div class="hero-main">
-        <p class="status"><span class="dot" aria-hidden="true"></span>{profile.availability} · {profile.location}</p>
         <h1>{profile.name}</h1>
-        <svg class="ecg" viewBox="0 0 640 64" preserveAspectRatio="none" aria-hidden="true">
-          <path
-            pathLength="1"
-            d="M0 40H170c6 0 8-8 14-8s8 8 14 8h28l8 6 12-40 12 52 8-18h34c10 0 14-14 26-14s16 14 26 14h288"
-          ></path>
-        </svg>
         <p class="role">{profile.title} · {profile.focus}</p>
         <h2 class="sr-only">Summary</h2>
-        <p class="pitch">{profile.pitch}</p>
+        <p class="lead">{profile.forYourTeam[0]}</p>
         <div class="ctas no-print">
-          <a class="btn primary" href="#work">
+          <a class="btn primary" href={url('work/samples/')}>
             <span>
               See work samples
-              <svg class="to-down" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" /></svg>
             </span>
           </a>
-          <a class="btn ghost" href={url('cv/')}>
-            <span>
-              Open CV
-              <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            </span>
-          </a>
-          <a class="btn ghost" href={`mailto:${profile.email}`}><span>Email</span></a>
+          <a class="btn ghost" href={url('cv/')}><span>Open CV</span></a>
         </div>
-        <ul class="contact" aria-label="Contact details">
-          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-          <li><a href={profile.linkedin} rel="me">{profile.linkedinLabel}</a></li>
-        </ul>
       </div>
 
-      <div class="hero-side">
-        {
-          hasPhoto && (
-            <div class="portrait">
-              <span class="portrait-back" aria-hidden="true" />
-              <Photo class="photo" width={720} />
-            </div>
-          )
-        }
-        <dl class="facts sheet">
-          <div class="f-now"><dt><span class="now-dot" aria-hidden="true"></span>Now</dt><dd>{profile.now}</dd></div>
-          <div><dt>Degree</dt><dd>MBBS, Al-Azhar University – Gaza, 2026</dd></div>
-          <div><dt>Clinical</dt><dd>Trauma bay and OB/GYN clinic, Khan Younis</dd></div>
-          <div><dt>Languages</dt><dd>Arabic (native), English (C1)</dd></div>
-        </dl>
-      </div>
+      {
+        hasPhoto && (
+          <figure class="portrait">
+            <Photo class="photo" width={640} />
+          </figure>
+        )
+      }
+
+      <dl class="facts-row hero-facts">
+        <div><dt>Degree</dt><dd>MBBS, Al-Azhar University – Gaza, 2026</dd></div>
+        <div><dt>Clinical</dt><dd>Trauma bay and OB/GYN clinic, Khan Younis</dd></div>
+        <div><dt>Languages</dt><dd>Arabic (native), English (C1)</dd></div>
+        <div><dt>Availability</dt><dd>{profile.availability}, {profile.location}</dd></div>
+      </dl>
     </div>
   </header>
 
-  <section class="orgs-sec" aria-labelledby="orgs">
-    <div class="wrap">
-      <h2 id="orgs" class="orgs-title">Education, work and certification</h2>
-      <ul class="orgs">
+  <section class="sec" aria-labelledby="work">
+    <div class="wrap sec-grid">
+      <h2 id="work" class="sec-head">Selected work</h2>
+      <ol class="directory">
         {
-          orgs.map((o) => (
+          directory.map((d) => (
             <li>
-              <span class:list={['o-tile', { dark: o.dark }]}>
-                <Image src={o.logo} alt={o.name} height={120} class="o-logo" style={`--h:${o.h}rem`} />
-              </span>
-              <span class="o-what">{o.what}</span>
+              <a href={url(d.href)} class="dir-row">
+                <span class="dir-text">
+                  <span class="dir-title">{d.title}</span>
+                  <span class="dir-line">{d.line}</span>
+                </span>
+                <span class="dir-fig">
+                  <span class="dir-n">{d.figure}</span>
+                  <span class="dir-unit">{d.unit}</span>
+                </span>
+                <svg class="dir-arrow to-right" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" /></svg>
+              </a>
             </li>
           ))
         }
-      </ul>
-    </div>
-  </section>
-
-  <section class="sec why-sec" aria-labelledby="why">
-    <div class="wrap sec-grid">
-      <h2 id="why" class="sec-head">For your team</h2>
-      <div class="sec-body why">
-        {profile.forYourTeam.map((p, i) => <p class={i === 0 ? 'why-lead' : undefined}>{p}</p>)}
-      </div>
-    </div>
-  </section>
-
-  {/* Humanitarian office work comes first: it is what Osama is applying for. Projects follow. */}
-  <section class="sec" aria-labelledby="work">
-    <div class="wrap sec-grid">
-      <h2 id="work" class="sec-head">NGO work samples</h2>
-      <div class="sec-body">
-        {
-          samples.length > 0 && (
-            <div class="work-grid">
-              <div>
-                <span class="capsule coral">Fictional project · invented data</span>
-                <p class="work-lead">
-                  Routine tasks of a data or programme assistant in a humanitarian office, done on a fictional mobile-clinic project. Each one shows the
-                  material received, the finished result and the file to open.
-                </p>
-                <ul class="work-list">
-                  {samples.slice(0, 4).map((s) => (
-                    <li>
-                      <a class="lift" href={url(`work/samples/#${s.id}`)}>
-                        <span class="capsule plain">{s.tool}</span>
-                        <span class="wl-title">{s.title}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <p class="work-all">
-                  <a class="btn ghost" href={url('work/samples/')}>
-                    <span>
-                      See all {samples.length} work samples
-                      <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                    </span>
-                  </a>
-                </p>
-              </div>
-              {weekly && (
-                <figure class="peek sheet">
-                  <figcaption>
-                    <span class="peek-title">Clinic data, before and after cleaning</span>
-                    <span class="frame">
-                      {weekly.recordsIn} records in · {weekly.rowsOut} clean rows out · fictional data
-                    </span>
-                  </figcaption>
-                  <div class="table-scroll">
-                    <table class="data peek-table">
-                      <thead>
-                        <tr><th scope="col">Column</th><th scope="col">As received</th><th scope="col">After cleaning</th></tr>
-                      </thead>
-                      <tbody>
-                        {weekly.examples.map((x) => (
-                          <tr>
-                            <th scope="row">{x.field}</th>
-                            <td><span class="was">{x.before}</span></td>
-                            <td><span class="now">{x.after || 'left empty'}</span></td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </figure>
-              )}
-            </div>
-          )
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="projects">
-    <div class="wrap sec-grid">
-      <h2 id="projects" class="sec-head">Projects</h2>
-      <div class="sec-body">
-        <a class="feature sheet lift" href={url('work/studybuddy/')}>
-          <div class="feature-text">
-            <span class="capsule">StudyBuddy AI · real programme</span>
-            <h3>Supporting medical education in Gaza, by one of its own students</h3>
-            <p>
-              A study platform built in Gaza during the war, to help medical students keep learning and keep up with new AI tools. The case study covers
-              enrolment, consent, indicators and results for its first 156 participants.
-            </p>
-            <span class="feature-cta nudge">
-              Open the dashboard and case study
-              <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            </span>
-          </div>
-          <figure class="mini-funnel" aria-label="Participation in the first eight days">
-            <ol>
-              {
-                funnel.map((f) => (
-                  <li style={`--w:${Math.max((f.n / fmax) * 100, 3)}%`}>
-                    <span class="mf-label">{f.label}</span>
-                    <span class="mf-bar" aria-hidden="true" />
-                    <span class="mf-n">{f.approx ? '~' : ''}{f.n}</span>
-                  </li>
-                ))
-              }
-            </ol>
-            <figcaption class="frame">First 8 days · snapshot 6 Nov 2026</figcaption>
-          </figure>
-        </a>
-
-        <h3 class="sub-title tools-title">Health tools</h3>
-        <div class="tools">
-          {
-            tools.map((t) => (
-              <a class="tool-card sheet lift" href={url(`work/tools/#${t.id}`)}>
-                <Image src={t.cover} alt="" widths={[480, 800, 1200]} sizes="(max-width: 640px) 92vw, 27rem" class="tool-cover" />
-                <span class="tool-text">
-                  <span class="tool-name">{t.name}</span>
-                  <span class="tool-line">{t.line}</span>
-                  <span class="feature-cta nudge">
-                    See how it works
-                    <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                  </span>
-                </span>
-              </a>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="skills">
-    <div class="wrap sec-grid">
-      <h2 id="skills" class="sec-head">Skills</h2>
-      <div class="sec-body">
-        <p class="sec-note">Links open the work that shows the skill.</p>
-        <div class="skills">
-          {
-            skills.map((s) => (
-              <div class="skill-group sheet">
-                <h3>{s.area}</h3>
-                <ul>
-                  {s.items.map((i) => (
-                    <li>
-                      <span class="skill">{i.name}</span>
-                      {i.proof && (
-                        <a class="proof nudge" href={url(i.proof.href)}>
-                          {i.proof.label}
-                          <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
-        </div>
-      </div>
+      </ol>
     </div>
   </section>
 
   <section class="sec" aria-labelledby="experience">
     <div class="wrap sec-grid">
       <h2 id="experience" class="sec-head">Experience</h2>
-      <div class="sec-body">
+      <div class="sec-body timeline">
         {
-          experience.map((g, gi) => (
-            <div class="group" style={`--tone: var(${['--teal', '--coral', '--teal', '--coral'][gi % 4]})`}>
-              <h3 class="group-title">{g.title}</h3>
-              <ol class="entries">
-                {g.entries.map((e) => (
-                  <li>
-                    <p class="when">{e.period}</p>
-                    <div>
-                      <h4>{e.role}</h4>
-                      <p class="org">
-                        {e.org}
-                        {e.place && <span> · {e.place}</span>}
-                      </p>
-                      <ul>
-                        {e.points.map((p) => (
-                          <li>{p}</li>
-                        ))}
-                      </ul>
-                      {e.link && (
-                        <p class="entry-link">
-                          <a class="nudge" href={url(e.link.href)}>
-                            {e.link.label}
-                            <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                          </a>
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ol>
+          experience.map((g) => (
+            <div class="t-group">
+              <h3 class="t-group-title">{g.title}</h3>
+              {g.entries.map((e) => (
+                <details class="fold t-entry">
+                  <summary>
+                    <span class="t-row">
+                      <span class="t-when">{e.period}</span>
+                      <span class="t-what">
+                        <span class="fold-title">{e.role}</span>
+                        <span class="t-org">
+                          {e.org}
+                          {e.place && <span> · {e.place}</span>}
+                        </span>
+                      </span>
+                    </span>
+                    <span class="pm" aria-hidden="true" />
+                  </summary>
+                  <div class="fold-body t-body">
+                    <ul>
+                      {e.points.map((p) => (
+                        <li>{p}</li>
+                      ))}
+                    </ul>
+                    {e.link && (
+                      <a class="go" href={url(e.link.href)}>
+                        {e.link.label}
+                        <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" /></svg>
+                      </a>
+                    )}
+                  </div>
+                </details>
+              ))}
             </div>
           ))
         }
+        <p class="t-more">
+          Education, skills, languages, certificates and references are on the <a href={url('cv/')}>CV</a>.
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="references">
+  <section class="sec contact" aria-labelledby="contact">
     <div class="wrap sec-grid">
-      <h2 id="references" class="sec-head">References</h2>
+      <h2 id="contact" class="sec-head">Contact</h2>
       <div class="sec-body">
-        <p class="sec-note">Extracts from signed reference letters. Full letters and contact details on request.</p>
-        <div class="refs">
-          {
-            references.map((r, ri) => (
-              <figure class="ref sheet" style={`--tone: var(${ri % 2 ? '--coral' : '--teal'})`}>
-                <svg class="ref-mark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9 6 2 18 0l2 6c-6 2-9 6-9 12h9v18zm28 0V22c0-13 6-20 18-22l2 6c-6 2-9 6-9 12h9v18z" /></svg>
-                {r.quotes.map((q) => (
-                  <blockquote>
-                    <p>{q}</p>
-                  </blockquote>
-                ))}
-                <figcaption>
-                  <strong>{r.name}</strong>
-                  <span>{r.role}</span>
-                  <span class="ref-rel">{r.relation}</span>
-                </figcaption>
-              </figure>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="education">
-    <div class="wrap sec-grid">
-      <h2 id="education" class="sec-head">Education</h2>
-      <div class="sec-body">
-        <ol class="entries">
-          {
-            education.map((e) => (
-              <li>
-                <p class="when">{e.period}</p>
-                <div>
-                  <h3 class="item-title">{e.degree}</h3>
-                  <p class="org">{e.org}</p>
-                  {e.note && <p class="item-note">{e.note}</p>}
-                </div>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="certifications">
-    <div class="wrap sec-grid">
-      <h2 id="certifications" class="sec-head">Awards and certificates</h2>
-      <div class="sec-body">
-        <ul class="tiles">
-          {
-            awards.map((a) => (
-              <li class="sheet award">
-                <span class="capsule coral">Award</span>
-                <strong>{a.name}</strong>
-                <span class="org">{[a.issuer, a.date].filter(Boolean).join(', ')}</span>
-                <span class="item-note small">{a.detail}</span>
-                {a.todo && <Todo>{a.todo}</Todo>}
-              </li>
-            ))
-          }
-          {
-            credentials.map((c) => (
-              <li class="sheet">
-                <strong>{c.name}</strong>
-                {(c.issuer || c.date) && <span class="org">{[c.issuer, c.date].filter(Boolean).join(', ')}</span>}
-                {c.url && (
-                  <a class="small-link" href={c.url}>
-                    Verify certificate
-                  </a>
-                )}
-                {c.todo && <Todo>{c.todo}</Todo>}
-              </li>
-            ))
-          }
+        <p class="c-q">Hiring for health information, MEAL or data work in Gaza?</p>
+        <p class="c-mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+        <ul class="c-links">
+          <li><a href={profile.linkedin} rel="me">LinkedIn</a></li>
+          <li><a href={url('cv/')}>CV to print or save as PDF</a></li>
+          <li>
+            <a class="go" href={url('Osama-Shihada-CV.docx')} download>
+              CV as a Word file
+              <svg class="to-down" viewBox="0 0 16 16" aria-hidden="true"><path d={down} fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+            </a>
+          </li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="languages">
-    <div class="wrap sec-grid">
-      <h2 id="languages" class="sec-head">Languages</h2>
-      <div class="sec-body">
-        <ul class="tiles">
-          {
-            languages.map((l) => (
-              <li class="sheet">
-                <strong>{l.name}</strong>
-                <span class="org">{l.level}</span>
-                {l.verify && (
-                  <a class="small-link" href={l.verify.href}>
-                    {l.verify.label}
-                  </a>
-                )}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="close-sec" aria-labelledby="contact">
-    <div class="wrap">
-      <div class="close">
-        <svg class="close-ecg" viewBox="0 0 640 64" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 40H170c6 0 8-8 14-8s8 8 14 8h28l8 6 12-40 12 52 8-18h34c10 0 14-14 26-14s16 14 26 14h288"></path>
-        </svg>
-        <div class="close-text">
-          <h2 id="contact">Contact</h2>
-          <p class="close-q">Hiring for health information, MEAL or data work in Gaza? {profile.availability}.</p>
-        </div>
-        <div class="ctas">
-          <a class="btn primary on-teal" href={`mailto:${profile.email}`}><span>{profile.email}</span></a>
-          <a class="btn ghost on-teal" href={url('cv/')}>
-            <span>
-              Open CV
-              <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </span>
-          </a>
-          <a class="btn ghost on-teal" href={url('Osama-Shihada-CV.docx')} download>
-            <span>
-              Word CV
-              <svg class="to-down" viewBox="0 0 16 16" aria-hidden="true"><path d={down} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </span>
-          </a>
-        </div>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  /* ---------- hero ---------- */
+  /* ---------- Introduction ---------- */
   .hero {
-    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 2.5rem);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) 0;
   }
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(17rem, 1fr);
-    gap: 2.5rem clamp(2.5rem, 6vw, 5rem);
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 16.5rem);
+    grid-template-areas:
+      'main photo'
+      'facts facts';
+    column-gap: clamp(2rem, 6vw, 5rem);
     align-items: center;
   }
-  .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    margin: 0 0 1.4rem;
-    padding: 0.3rem 0.9rem 0.3rem 0.7rem;
-    border-radius: 999px;
-    background: var(--coral-soft);
-    color: var(--coral-ink);
-    font-weight: 600;
-    font-size: 0.92rem;
+  .hero-grid:not([data-photo]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'main' 'facts';
   }
-  .dot {
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--coral);
-    box-shadow: 0 0 0 3px color-mix(in oklch, var(--coral) 25%, transparent);
+  .hero-main {
+    grid-area: main;
+    padding-bottom: 0.25rem;
   }
   h1 {
-    font-size: clamp(3rem, 8vw, 5.5rem);
-    font-weight: 700;
-    line-height: 0.95;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    font-weight: 650;
+    line-height: 1.02;
+    letter-spacing: -0.028em;
   }
-
-  /* Motion 1: the heartbeat trace draws itself under the name once, when the page opens. */
-  .ecg {
-    display: block;
-    width: min(100%, 34rem);
-    height: clamp(2.2rem, 4.5vw, 3.2rem);
-    margin: 0.5rem 0 0.4rem;
-    overflow: visible;
-  }
-  .ecg path,
-  .close-ecg path {
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
-  }
-  .ecg path {
-    stroke: var(--coral);
-    stroke-width: 3.5;
-    stroke-dasharray: 1;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .ecg path {
-      animation: trace 1.9s cubic-bezier(0.45, 0.05, 0.25, 1) 0.25s backwards;
-    }
-    @keyframes trace {
-      from {
-        stroke-dashoffset: 1;
-      }
-    }
-  }
-
   .role {
-    margin: 0 0 1.1rem;
-    font-weight: 600;
-    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
-    color: var(--teal-ink);
+    margin: 0.75rem 0 0;
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    font-weight: 500;
+    color: var(--green-ink);
   }
-  .pitch {
-    font-size: 1.13rem;
-    color: var(--ink-2);
-    max-width: 58ch;
-    margin-bottom: 1.6rem;
+  .lead {
+    margin: 1.4rem 0 0;
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 40ch;
   }
   .ctas {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 0.7rem;
-  }
-  .contact {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.4rem;
-    list-style: none;
-    margin: 1.2rem 0 0;
-    padding: 0;
-    font-size: 0.95rem;
-  }
-  .contact a {
-    color: var(--ink-2);
-  }
-  .contact a:hover {
-    color: var(--teal-ink);
-  }
-
-  .hero-side {
-    position: relative;
-    justify-self: center;
-    width: min(100%, 24rem);
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.9rem;
   }
   .portrait {
-    position: relative;
-    padding: 0 0 5.5rem;
-  }
-  /* A tilted teal card behind the photo, like a chart slipped under it. */
-  .portrait-back {
-    position: absolute;
-    inset: 1.1rem -1.1rem 6.6rem 1.1rem;
-    border-radius: calc(var(--radius) + 0.4rem);
-    background: var(--teal);
-    transform: rotate(4deg);
+    grid-area: photo;
+    margin: 0;
   }
   .portrait :global(.photo) {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: 48% 30%;
-    border-radius: calc(var(--radius) + 0.4rem);
-    box-shadow: var(--shadow);
-  }
-  .facts {
-    margin: 0;
-    padding: 0.4rem 1.2rem;
-    box-shadow: var(--shadow);
-  }
-  .hero-grid[data-photo] .facts {
-    position: absolute;
-    left: -2rem;
-    right: 2.5rem;
-    bottom: 0;
-  }
-  .facts div {
-    padding: 0.6rem 0;
-  }
-  .facts .f-now dt {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    color: var(--coral-ink);
-  }
-  .now-dot {
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 50%;
-    background: var(--coral);
-  }
-  .facts div + div {
-    border-top: 1px solid var(--line);
-  }
-  .facts dt {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--ink-3);
-  }
-  .facts dd {
-    margin: 0.05rem 0 0;
-    font-weight: 600;
-    color: var(--heading);
-    line-height: 1.35;
-    font-size: 0.96rem;
-  }
-
-  /* ---------- organisations: official logos on white tiles, the same in both themes ---------- */
-  .orgs-sec {
-    padding-block: clamp(1.5rem, 4vw, 2.5rem) 0;
-  }
-  .orgs-title {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--ink-3);
-    letter-spacing: 0;
-    margin-bottom: 1rem;
-  }
-  .orgs {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 1.1rem 0.8rem;
-  }
-  .orgs li {
-    display: grid;
-    gap: 0.45rem;
-    align-content: start;
-  }
-  .o-tile {
-    display: grid;
-    place-items: center;
-    height: 5rem;
-    padding: 0.35rem 0.8rem;
-    border-radius: var(--radius-sm);
-    background: #fff;
-    border: 1px solid var(--line);
-  }
-  .o-tile.dark {
-    background: #10293a;
-    border-color: #10293a;
-  }
-  :global([data-theme='dark']) .o-tile.dark {
-    border-color: var(--line-strong);
-  }
-  .o-logo {
-    height: var(--h);
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-  }
-  .o-what {
-    font-size: 0.86rem;
-    color: var(--ink-3);
-    line-height: 1.35;
-    text-align: center;
-  }
-
-  /* ---------- for your team ---------- */
-  .why p {
-    max-width: 60ch;
-    color: var(--ink-2);
-    font-size: 1.08rem;
-  }
-  .why .why-lead {
-    font-size: clamp(1.25rem, 2.3vw, 1.55rem);
-    line-height: 1.45;
-    font-weight: 500;
-    color: var(--heading);
-    letter-spacing: -0.01em;
-    margin-bottom: 0.9rem;
-  }
-
-  /* ---------- work samples and projects ---------- */
-  .feature {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(15rem, 1fr);
-    gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
-    align-items: center;
-    padding: clamp(1.3rem, 3vw, 2rem);
-    color: inherit;
-    text-decoration: none;
-    background: linear-gradient(135deg, var(--surface) 55%, var(--teal-soft));
-  }
-  .feature h3 {
-    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-    margin: 0.8rem 0 0.6rem;
-    max-width: 30ch;
-  }
-  .feature p {
-    color: var(--ink-2);
-    margin: 0 0 1rem;
-    max-width: 58ch;
-  }
-  .feature-cta {
-    display: inline;
-    font-weight: 600;
-    color: var(--teal-ink);
-  }
-  .feature-cta svg {
-    width: 1rem;
-    height: 1rem;
-    margin-left: 0.35rem;
-    vertical-align: -0.15em;
-  }
-  .tools-title {
-    margin: 2.75rem 0 1rem;
-  }
-  .tools {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-    gap: 1rem;
-  }
-  .tool-card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    color: inherit;
-    text-decoration: none;
-  }
-  .tool-card :global(.tool-cover) {
     width: 100%;
     height: auto;
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
-    object-position: 0 0;
-    border-bottom: 1px solid var(--line);
+    object-position: 50% 30%;
   }
-  .tool-text {
-    display: grid;
-    gap: 0.35rem;
-    padding: 1.1rem 1.25rem 1.25rem;
+  .hero-facts {
+    grid-area: facts;
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .tool-name {
-    font-weight: 700;
-    font-size: 1.2rem;
-    line-height: 1.2;
-    color: var(--heading);
-  }
-  .tool-line {
-    color: var(--ink-2);
-    line-height: 1.5;
-  }
-  .tool-card:hover .feature-cta svg,
-  .feature:hover .feature-cta svg {
-    transform: translateX(3px);
-  }
-  .mini-funnel {
-    margin: 0;
-    padding: 1rem 1.1rem 0.8rem;
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    border: 1px solid var(--line);
-  }
-  .mini-funnel ol {
-    list-style: none;
-    margin: 0 0 0.5rem;
-    padding: 0;
-    display: grid;
-    gap: 0.5rem;
-  }
-  .mini-funnel li {
-    display: grid;
-    grid-template-columns: 5.2rem minmax(0, 1fr) 2.6rem;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.86rem;
-  }
-  .mf-label {
-    color: var(--ink-2);
-    font-weight: 500;
-  }
-  .mf-bar {
-    height: 0.75rem;
-    border-radius: 999px;
-    background: linear-gradient(var(--teal), var(--teal)) no-repeat 0 0 / var(--w) 100%, var(--surface-2);
-  }
-  .mf-n {
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-    font-weight: 700;
-    color: var(--heading);
+  .hero-facts > div + div {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--line);
   }
 
-  .work-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 2rem clamp(2rem, 4vw, 3rem);
-    align-items: start;
-  }
-  .sub-title {
-    font-size: 1.3rem;
-  }
-  .work-lead {
-    color: var(--ink-2);
-    max-width: 56ch;
-    margin: 0.8rem 0 1rem;
-  }
-  .work-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.55rem;
-  }
-  .work-list a {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-    padding: 0.75rem 1rem;
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--heading);
-    font-weight: 600;
-    text-decoration: none;
-    line-height: 1.35;
-  }
-  .work-all {
-    margin: 1.2rem 0 0;
-  }
-  .peek {
-    margin: 0;
-    padding: 1.1rem 1.3rem 0.6rem;
-  }
-  .peek figcaption {
-    display: grid;
-    gap: 0.1rem;
-    padding-bottom: 0.6rem;
-  }
-  .peek-title {
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--heading);
-  }
-  .peek-table {
-    font-size: 0.94rem;
-  }
-  .peek-table tbody th {
-    font-weight: 500;
-    font-size: inherit;
-    color: var(--ink);
-    border-bottom: 1px solid var(--line);
-  }
-  .peek-table tbody tr:last-child th,
-  .peek-table tbody tr:last-child td {
-    border-bottom: 0;
-  }
-  .peek-table th,
-  .peek-table td {
-    vertical-align: middle;
-    white-space: nowrap;
-  }
-
-  /* ---------- skills ---------- */
-  .sec-note {
-    margin: 0 0 1rem;
-    color: var(--ink-3);
-    font-size: 0.95rem;
-  }
-  .skills {
-    columns: 2 20rem;
-    column-gap: 1rem;
-  }
-  .skill-group {
-    break-inside: avoid;
-    margin-bottom: 1rem;
-    padding: 1.1rem 1.25rem 0.9rem;
-  }
-  .skill-group h3 {
-    font-size: 1.05rem;
-    margin-bottom: 0.5rem;
-    color: var(--teal-ink);
-  }
-  .skill-group ul {
+  /* ---------- Selected work: a directory board ---------- */
+  .directory {
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  .skill-group li {
-    padding: 0.4rem 0;
-    line-height: 1.4;
-  }
-  .skill-group li + li {
-    border-top: 1px dashed var(--line);
-  }
-  .skill {
-    display: block;
-    color: var(--ink);
-  }
-  .proof {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    margin-top: 0.15rem;
-    font-size: 0.86rem;
-    font-weight: 500;
-    color: var(--coral-ink);
-    text-decoration: none;
-  }
-  .proof:hover {
-    text-decoration: underline;
-  }
-  .proof svg {
-    width: 0.8rem;
-    height: 0.8rem;
-  }
-
-  /* ---------- experience and education ---------- */
-  .group + .group {
-    margin-top: 2.25rem;
-  }
-  .group-title {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    font-size: 1.15rem;
-    margin-bottom: 0.4rem;
-  }
-  .group-title::before {
-    content: '';
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: 0.25rem;
-    background: var(--tone);
-    rotate: 45deg;
-  }
-  .entries {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .entries > li {
-    display: grid;
-    grid-template-columns: 10rem minmax(0, 1fr);
-    gap: 0.25rem 2rem;
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .entries > li:last-child {
-    border-bottom: 0;
-  }
-  .when {
-    margin: 0.1rem 0 0;
-    font-weight: 500;
-    font-size: 0.92rem;
-    color: var(--ink-3);
-  }
-  h4,
-  .item-title {
-    font-size: 1.15rem;
-  }
-  .org {
-    margin: 0.15rem 0 0.45rem;
-    color: var(--ink-2);
-    font-weight: 500;
-  }
-  .item-note {
-    margin: 0;
-    color: var(--ink-2);
-  }
-  .entries ul {
-    margin: 0;
-    padding-left: 1.1rem;
-    color: var(--ink-2);
-    max-width: 70ch;
-  }
-  .entries ul li {
-    margin-bottom: 0.25rem;
-  }
-  .entries ul li::marker {
-    color: var(--teal);
-  }
-  .entry-link {
-    margin: 0.5rem 0 0;
-    font-weight: 600;
-  }
-  .entry-link a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .entry-link svg {
-    width: 0.9rem;
-    height: 0.9rem;
-  }
-
-  /* ---------- references ---------- */
-  .refs {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    align-items: start;
-    gap: 1rem;
-  }
-  .ref {
-    margin: 0;
-    padding: 1.4rem 1.5rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-  }
-  .ref-mark {
-    width: 2rem;
-    height: 1.5rem;
-    margin-bottom: 0.8rem;
-    fill: var(--tone);
-  }
-  .ref blockquote {
-    margin: 0 0 0.8rem;
-  }
-  .ref blockquote p {
-    margin: 0;
-    font-size: 1.06rem;
-    line-height: 1.55;
-    color: var(--heading);
-  }
-  .ref figcaption {
-    margin-top: 1rem;
-    padding-top: 0.85rem;
+  .directory li + li {
     border-top: 1px solid var(--line);
-    display: grid;
-    gap: 0.1rem;
-    line-height: 1.4;
   }
-  .ref figcaption strong {
+  .dir-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 11rem 1.5rem;
+    gap: 0.5rem 2rem;
+    align-items: start;
+    padding: 0.35rem 0 1.5rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .directory li + li .dir-row {
+    padding-top: 1.4rem;
+  }
+  .dir-title {
+    display: block;
+    font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
     color: var(--heading);
+    transition: color 0.15s;
   }
-  .ref figcaption span {
-    font-size: 0.92rem;
+  .dir-line {
+    display: block;
+    margin-top: 0.4rem;
     color: var(--ink-2);
+    max-width: 60ch;
   }
-  .ref .ref-rel {
-    color: var(--ink-3);
-  }
-
-  /* ---------- certifications and languages ---------- */
-  .tiles {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    gap: 0.8rem;
-  }
-  .tiles li {
+  .dir-fig {
     display: grid;
     align-content: start;
-    gap: 0.2rem;
-    padding: 1rem 1.15rem;
+    padding-top: 0.15rem;
+  }
+  .dir-n {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--heading);
+  }
+  .dir-unit {
+    margin-top: 0.4rem;
+    font-size: 0.86rem;
     line-height: 1.4;
-  }
-  .tiles .org {
-    margin: 0;
-    font-size: 0.95rem;
-  }
-  .small-link {
-    font-size: 0.9rem;
-    font-weight: 500;
-  }
-  .award .capsule {
-    justify-self: start;
-    margin-bottom: 0.3rem;
-  }
-  .item-note.small {
-    font-size: 0.92rem;
     color: var(--ink-3);
   }
-
-  /* ---------- contact panel ---------- */
-  .close-sec {
-    padding-block: clamp(1.5rem, 4vw, 2.5rem) 0;
+  .dir-arrow {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.35rem;
+    color: var(--heading);
+    transition: transform 0.3s var(--ease-out);
   }
-  .close {
-    position: relative;
-    overflow: hidden;
+  .dir-row:hover .dir-title,
+  .dir-row:focus-visible .dir-title {
+    color: var(--green-ink);
+  }
+  .dir-row:hover .dir-arrow,
+  .dir-row:focus-visible .dir-arrow {
+    transform: translateX(4px);
+    color: var(--green-ink);
+  }
+
+  /* ---------- Experience: a timeline whose details open on click ---------- */
+  .t-group + .t-group {
+    margin-top: 1.75rem;
+  }
+  .t-group-title {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink-3);
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .t-row {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    gap: 0.15rem 1.5rem;
+  }
+  .t-when {
+    font-size: 0.92rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.1rem;
+  }
+  .t-what {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .t-org {
+    color: var(--ink-2);
+    font-size: 0.97rem;
+  }
+  .t-body {
+    padding-left: 12rem;
+    max-width: calc(12rem + 68ch);
+  }
+  .t-body ul {
+    margin: 0 0 0.75rem;
+    padding-left: 1.1rem;
+  }
+  .t-body li {
+    margin-bottom: 0.35rem;
+    color: var(--ink-2);
+  }
+  .t-body li::marker {
+    color: var(--ink-3);
+  }
+  .t-more {
+    margin: 1.5rem 0 0;
+    color: var(--ink-3);
+    font-size: 0.95rem;
+  }
+
+  /* ---------- Contact ---------- */
+  .c-q {
+    margin: 0;
+    font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+    line-height: 1.35;
+    color: var(--heading);
+    max-width: 30ch;
+  }
+  .c-mail {
+    margin: 0.6rem 0 0;
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .c-links {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1.5rem 3rem;
-    padding: clamp(1.8rem, 5vw, 3rem);
-    border-radius: calc(var(--radius) + 0.5rem);
-    background: var(--teal);
-    color: var(--on-teal);
-  }
-  .close-ecg {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0.4rem;
-    width: 100%;
-    height: 4.5rem;
-    opacity: 0.22;
-  }
-  .close-ecg path {
-    stroke: var(--on-teal);
-    stroke-width: 2.5;
-  }
-  .close-text,
-  .close .ctas {
-    position: relative;
-  }
-  .close h2 {
-    color: var(--on-teal);
-    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
-  }
-  .close-q {
-    margin: 0.5rem 0 0;
-    font-size: 1.12rem;
-    max-width: 42ch;
-    opacity: 0.92;
-  }
-  .btn.primary.on-teal {
-    background: color-mix(in oklch, var(--on-teal) 72%, var(--teal-edge));
-  }
-  .btn.primary.on-teal > span {
-    background: var(--on-teal);
-    color: var(--teal-edge);
-  }
-  :global([data-theme='dark']) .btn.primary.on-teal > span {
-    color: var(--teal);
-  }
-  .btn.ghost.on-teal > span {
-    background: transparent;
-    color: var(--on-teal);
-    box-shadow: inset 0 0 0 1.5px color-mix(in oklch, var(--on-teal) 55%, transparent);
-  }
-  .btn.ghost.on-teal:hover > span {
-    box-shadow: inset 0 0 0 1.5px var(--on-teal);
+    gap: 0.5rem 1.75rem;
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
   }
 
-  /* ---------- responsive ---------- */
-  @media (max-width: 1060px) {
-    .orgs {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+  @media (max-width: 860px) {
+    .hero-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .work-grid {
-      grid-template-columns: minmax(0, 1fr);
+    .hero-facts > div:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
     }
-  }
-  @media (max-width: 900px) {
-    .hero-grid {
-      grid-template-columns: minmax(0, 1fr);
+    .dir-row {
+      grid-template-columns: minmax(0, 1fr) 1.5rem;
     }
-    .hero-side {
-      justify-self: start;
-      width: min(100%, 22rem);
-      margin-left: 1rem;
+    .dir-fig {
+      grid-row: 2;
+      grid-column: 1;
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
     }
-    .feature {
-      grid-template-columns: minmax(0, 1fr);
+    .dir-n {
+      font-size: 1.5rem;
+    }
+    .dir-unit {
+      margin: 0;
+    }
+    .dir-arrow {
+      grid-row: 1;
+      grid-column: 2;
     }
   }
   @media (max-width: 640px) {
-    .orgs {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .hero-grid[data-photo] {
+      grid-template-columns: minmax(0, 1fr) 6.5rem;
+      column-gap: 1.25rem;
+      align-items: start;
     }
-    .entries > li {
-      grid-template-columns: 1fr;
+    .hero-grid[data-photo] .hero-main {
+      display: contents;
     }
-    .hero-side {
-      margin-left: 0.5rem;
-      width: min(100% - 1rem, 21rem);
+    .hero-grid[data-photo] {
+      grid-template-areas:
+        'name photo'
+        'role photo'
+        'lead lead'
+        'ctas ctas'
+        'facts facts';
     }
-    .hero-grid[data-photo] .facts {
-      left: -0.5rem;
-      right: 1rem;
+    h1 {
+      grid-area: name;
+      align-self: end;
     }
-    .ctas .btn {
-      flex: 1 1 auto;
+    .role {
+      grid-area: role;
     }
-    .close .ctas {
-      width: 100%;
+    .lead {
+      grid-area: lead;
+    }
+    .ctas {
+      grid-area: ctas;
+    }
+    .hero-facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero-facts > div + div {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .t-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .t-when {
+      order: 2;
+      font-size: 0.88rem;
+    }
+    .t-body {
+      padding-left: 0;
     }
   }
 
   @media print {
-    .hero-side,
-    .ecg,
-    .close-sec {
-      display: none;
-    }
-    .hero-grid {
-      grid-template-columns: 1fr;
+    .hero-facts > div + div {
+      border-left: 0;
     }
   }
 </style>

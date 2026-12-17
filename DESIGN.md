@@ -1,267 +1,224 @@
 ---
 name: Osama Shihada · Portfolio
-description: A warm, alive portfolio for a medical graduate moving into humanitarian data work: care teal, human coral, a heartbeat line, light and dark.
+description: A sober health-programme report read like a hospital directory board; headings and figures first, detail one click away.
 colors:
-  bg: "oklch(98.3% 0.009 195)"
-  bg-deep: "oklch(95.6% 0.016 190)"
+  paper: "oklch(99.3% 0.0015 247)"
+  paper-deep: "oklch(96.8% 0.004 247)"
   surface: "oklch(100% 0 0)"
-  surface-2: "oklch(96.4% 0.017 188)"
-  line: "oklch(90% 0.018 205)"
-  line-strong: "oklch(80% 0.025 210)"
-  ink: "oklch(25% 0.035 235)"
-  ink-2: "oklch(39% 0.03 232)"
-  ink-3: "oklch(48% 0.025 230)"
-  heading: "oklch(23% 0.045 238)"
-  teal: "oklch(50% 0.1 192)"
-  teal-edge: "oklch(36% 0.08 200)"
-  on-teal: "oklch(100% 0 0)"
-  teal-ink: "oklch(44% 0.09 196)"
-  teal-soft: "oklch(93.5% 0.038 185)"
-  coral: "oklch(66% 0.165 31)"
-  coral-ink: "oklch(51% 0.16 32)"
-  coral-soft: "oklch(94.5% 0.035 35)"
-  now-bg: "oklch(90.5% 0.13 95)"
-  was-bg: "oklch(94% 0.03 35)"
-  before: "oklch(72% 0.02 230)"
-  night-bg: "oklch(18.5% 0.03 232)"
-  night-surface: "oklch(22.5% 0.032 230)"
-  night-ink: "oklch(94.5% 0.012 200)"
-  night-teal: "oklch(79% 0.12 180)"
-  night-coral: "oklch(74% 0.15 32)"
+  surface-2: "oklch(96.6% 0.005 247)"
+  hairline: "oklch(89.5% 0.007 250)"
+  firm-line: "oklch(70% 0.012 252)"
+  heading: "oklch(19% 0.02 258)"
+  ink: "oklch(25% 0.018 256)"
+  ink-2: "oklch(37% 0.016 256)"
+  ink-3: "oklch(47% 0.014 256)"
+  ward-green: "oklch(43% 0.085 160)"
+  ward-green-hover: "oklch(36% 0.075 160)"
+  ward-green-ink: "oklch(39% 0.08 160)"
+  ward-green-wash: "oklch(95.6% 0.022 160)"
+  on-green: "oklch(100% 0 0)"
+  slate: "oklch(52% 0.075 252)"
+  slate-ink: "oklch(43% 0.07 252)"
+  slate-wash: "oklch(95.4% 0.014 252)"
+  was-bg: "oklch(94.5% 0.028 35)"
+  now-bg: "oklch(91% 0.12 95)"
+  before: "oklch(74% 0.012 252)"
+  night-paper: "oklch(18% 0.016 256)"
+  night-surface: "oklch(20.8% 0.017 256)"
+  night-ink: "oklch(92.5% 0.008 250)"
+  night-heading: "oklch(97.5% 0.005 250)"
+  night-green: "oklch(78% 0.11 162)"
 typography:
   display:
-    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "clamp(3rem, 8vw, 5.5rem)"
-    fontWeight: 700
-    lineHeight: 0.95
-    letterSpacing: "-0.035em"
-  headline:
-    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "clamp(2.2rem, 5vw, 4.2rem)"
-    fontWeight: 700
+    fontFamily: "'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "clamp(2.6rem, 6vw, 4rem)"
+    fontWeight: 650
     lineHeight: 1.02
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.028em"
+  headline:
+    fontFamily: "'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "clamp(2.1rem, 4.4vw, 3.2rem)"
+    fontWeight: 650
+    lineHeight: 1.08
+    letterSpacing: "-0.022em"
   title:
-    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "clamp(1.5rem, 2.6vw, 1.95rem)"
-    fontWeight: 700
-    lineHeight: 1.1
+    fontFamily: "'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "clamp(1.2rem, 2.2vw, 1.65rem)"
+    fontWeight: 650
+    lineHeight: 1.2
     letterSpacing: "-0.015em"
-  title-small:
-    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "1.12rem"
-    fontWeight: 700
-    lineHeight: 1.1
-  role:
-    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "clamp(1.15rem, 2.2vw, 1.4rem)"
-    fontWeight: 600
-    lineHeight: 1.3
   figure:
-    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "1.6rem"
-    fontWeight: 700
+    fontFamily: "'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "clamp(2rem, 4vw, 2.75rem)"
+    fontWeight: 600
     lineHeight: 1
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.025em"
     fontFeature: "'tnum'"
   body:
-    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
+    fontFamily: "'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.6
   label:
-    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "0.82rem"
+    fontFamily: "'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif"
+    fontSize: "0.84rem"
     fontWeight: 600
     lineHeight: 1.5
-  frame:
-    fontFamily: "'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "0.84rem"
-    fontWeight: 400
-    lineHeight: 1.5
-    fontFeature: "'tnum'"
 rounded:
-  sm: "0.75rem"
-  md: "1.25rem"
-  lg: "1.75rem"
-  pill: "999px"
+  none: "0"
 spacing:
   wrap: "72rem"
-  gutter: "clamp(1rem, 4.5vw, 2.5rem)"
-  section: "clamp(2.25rem, 5vw, 3.5rem)"
-  heading-column: "13rem"
+  gutter: "clamp(1.1rem, 4.5vw, 2.5rem)"
+  section: "clamp(2.5rem, 6vw, 4.25rem)"
+  heading-column: "14rem"
 components:
   button-primary:
-    backgroundColor: "{colors.teal}"
-    textColor: "{colors.on-teal}"
-    rounded: "{rounded.pill}"
-    padding: "0.65rem 1.35rem"
-    height: "2.9rem"
-  button-primary-edge:
-    backgroundColor: "{colors.teal-edge}"
-    rounded: "{rounded.pill}"
+    backgroundColor: "{colors.ward-green}"
+    textColor: "{colors.on-green}"
+    rounded: "{rounded.none}"
+    padding: "0.6rem 1.15rem"
+    height: "2.75rem"
+  button-primary-hover:
+    backgroundColor: "{colors.ward-green-hover}"
   button-ghost:
-    backgroundColor: "{colors.surface}"
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.heading}"
-    rounded: "{rounded.pill}"
-    padding: "0.65rem 1.35rem"
-    height: "2.9rem"
-  capsule:
-    backgroundColor: "{colors.teal-soft}"
-    textColor: "{colors.teal-ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "0.2rem 0.7rem"
-  capsule-coral:
-    backgroundColor: "{colors.coral-soft}"
-    textColor: "{colors.coral-ink}"
-    rounded: "{rounded.pill}"
-  panel:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.md}"
-    padding: "1.2rem 1.35rem"
+    rounded: "{rounded.none}"
+    padding: "0.6rem 1.15rem"
+    height: "2.75rem"
+  fold-toggle:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.heading}"
+    rounded: "{rounded.none}"
+    size: "1.75rem"
+  fold-toggle-open:
+    backgroundColor: "{colors.heading}"
+    textColor: "{colors.paper}"
   nav-link-active:
-    backgroundColor: "{colors.teal-soft}"
-    textColor: "{colors.teal-ink}"
-    rounded: "{rounded.pill}"
-    padding: "0.45rem 0.85rem"
-  contact-panel:
-    backgroundColor: "{colors.teal}"
-    textColor: "{colors.on-teal}"
-    rounded: "{rounded.lg}"
+    textColor: "{colors.heading}"
+    typography: "{typography.label}"
 ---
 
 # Design System: Osama Shihada · Portfolio
 
 ## Overview
 
-**Creative North Star: "Morning Clinic, Night Shift"**
+**Creative North Star: "The Directory Board"**
 
-A friendly, hand-made personal site with the warmth of a good teacher's blog, built from a health worker's world. Rounded type, rounded panels and things that press and spring make it feel alive; the materials keep it professional: care teal for action, coral for people and the heartbeat, a yellow highlighter for corrected data, and soft hued shadows instead of rules. Light mode is a cool, bright clinic morning; dark mode is the night shift, deep teal-ink with glowing mint and coral. The site follows the visitor's system setting until they choose.
+A health-programme report you read the way you read a hospital's directory board. Each page opens on headings, figures and one line each, and the detail sits behind its heading like a room behind a door. The visitor is a recruiter screening many applications, often on a phone, so the first screen answers who, for what role, and where the proof is. Everything longer opens on click and prints open.
 
-The signature is a coral ECG trace drawn under the name. It appears once, animated, in the hero, and again still and faint in the contact panel. Every figure on the site is real or labelled fictional, and every animation shows something true: a trace, a press, a wipe from raw to clean data, bars growing to real values.
+The material is white report paper and ink. One accent, ward green, marks what acts or is open. Square corners, 1px hairlines and a 2px ink rule over each section replace the panels, shadows and pill chips of the previous look. Variety comes from the layout, not from containers: a directory list, a timeline, a row of key figures, framed figures, and plain prose.
 
-The system replaced a sober UN-report look on 2026-12-13 at the owner's request. It rejects the stock clinic site (blue and white, stethoscope stock photos) and any red cross or red crescent imagery, which is a protected emblem.
+The system replaced the warm, rounded "Morning Clinic" look on 2026-12-17, after a viewer called it "too much in your face" and the owner asked for a neat, professional, sober look closer to a UN or WHO report, without imitating either. It rejects the stock clinic site (blue and white, stethoscope stock photos) and any red cross or red crescent imagery.
 
 **Key Characteristics:**
-- Cool aqua-white ground with white rounded panels (light); deep teal-ink ground with panels one step lighter (dark).
-- One family, Figtree variable: bold and tight for display, regular for prose.
-- Teal acts, coral is human, yellow marks corrections, grey-blue means "before".
-- Pill buttons; the primary is a pressable keycap on a darker edge.
-- Exactly four motions, all off under reduced motion.
+- Cool white paper (light) and ink-blue night (dark); never cream.
+- One family, Public Sans variable: semibold (650) heads, regular body, tabular figures.
+- Ward green acts and marks the open state; slate is the second data series; yellow only on corrected data.
+- No boxes as page structure: rules, hairlines, lists and folds.
+- At most four motions, all off under reduced motion.
 
 ## Colors
 
-A full palette with three named roles on a cool neutral ground, each defined twice: morning (light) and night (dark).
+A restrained palette: neutrals plus one accent, each defined for paper (light) and night (dark); print always uses the light values.
 
 ### Primary
-- **Care Teal** (teal): primary buttons, the brand mark, the contact panel, focus rings, bar fills, list markers, the slider divider. Its deep **Keycap Edge** (teal-edge) is the layer under the primary button. **Teal Ink** (teal-ink) is the text tone: links, the role line, page subtitles, skill-group titles. **Teal Wash** (teal-soft) fills capsules, the active nav pill and rank badges.
+- **Ward Green** (oklch(43% 0.085 160)): the primary button, the active nav underline, the selected filter tab, bar fills, the role line under the name, links (as Ward Green Ink, oklch(39% 0.08 160)). At night it lifts to oklch(78% 0.11 162).
 
 ### Secondary
-- **Human Coral** (coral): the ECG trace, the availability dot, the open-access bars, diamond markers on alternate experience groups. **Coral Ink** (coral-ink) is proof links and coral capsule text. **Coral Wash** (coral-soft) is the availability capsule, the "made with AI" notes, the limits box and dashboard callouts.
+- **Slate** (oklch(52% 0.075 252)): the second data series in charts (the open-access funnel) and the outline marker for AI-assisted samples. Slate Wash (oklch(95.4% 0.014 252)) backs a note that belongs to that series.
 
 ### Tertiary
-- **Highlighter Yellow** (now-bg): behind corrected values only ("now" marks). **Correction Rose** (was-bg) with a dotted underline marks values as received. **Before Grey** (before) is the "before" series in charts.
+- **Highlighter Yellow** (oklch(91% 0.12 95)): behind corrected values only. **Correction Rose** (oklch(94.5% 0.028 35)) with a dotted underline marks values as received. **Before Grey** (oklch(74% 0.012 252)) is the "before" bar.
 
 ### Neutral
-- **Morning Ground** (bg), **Deep Ground** (bg-deep: footer, dashboard tray), **Panel White** (surface), **Panel Tint** (surface-2: chart tracks, side facts, counts).
-- **Hairline** (line) and **Firm Line** (line-strong: table heads, outline buttons).
-- **Heading Ink** (heading), **Ink** (ink), **Ink 2** (ink-2: pitch, bullets), **Ink 3** (ink-3: dates, labels, frames).
-- Night versions (night-*) replace every token under `[data-theme='dark']`; print always uses the light values.
+- **Paper** (oklch(99.3% 0.0015 247)) page ground; **Surface** (white) inside figure frames; **Surface 2** for chart tracks.
+- **Hairline** (oklch(89.5% 0.007 250)) between rows; **Firm Line** (oklch(70% 0.012 252)) for outline buttons and toggles at rest.
+- **Heading** (oklch(19% 0.02 258)) for headings and the 2px section rules; **Ink**, **Ink 2**, **Ink 3** for body, secondary text and labels (all at least 4.5:1 on paper).
 
 ### Named Rules
-**The Three Roles Rule.** Teal acts, coral is human, yellow corrects. A new element takes the role its meaning asks for, never a fourth hue.
-
+**The One Accent Rule.** Ward green is the only accent. A new element takes green if it acts or is open, slate if it is the second data series, otherwise ink.
 **The Highlighter Rule.** Yellow appears only behind data that was corrected. It is never decoration.
 
 ## Typography
 
-**Display Font:** Figtree Variable (with Segoe UI, system-ui)
-**Body Font:** Figtree Variable
+**Display Font:** Public Sans Variable (with Segoe UI, system-ui)
+**Body Font:** Public Sans Variable
 **Label/Mono Font:** none
 
-**Character:** One clean geometric sans, friendly but quiet. At 700 with tight tracking it carries the name and page titles; at 400 it reads plainly for long prose. Chosen on 2026-12-13 to replace Rubik, which the owner found too heavy; an Arabic version will need a companion Arabic face.
+**Character:** A neutral, legible public-service sans, the register of a government or programme report. Semibold at 650 with slight negative tracking for heads; regular for prose. Noto Naskh Arabic sets the Arabic letter in the samples.
 
 ### Hierarchy
-- **Display** (700, clamp(3rem, 8vw, 5.5rem), 0.95, -0.035em): the name in the home hero only.
-- **Headline** (700, clamp(2.2rem, 5vw, 4.2rem), 1.02, -0.03em): inner page titles.
-- **Title** (700, clamp(1.5rem, 2.6vw, 1.95rem), 1.1): section headings in the left column; prose h2 at clamp(1.5rem, 2.8vw, 2rem).
-- **Title small** (700, 1.05–1.3rem): panel titles, group titles, sample sub-heads.
-- **Role** (600, clamp(1.15rem, 2.2vw, 1.4rem), teal ink): the role line and page subtitles.
-- **Figure** (700, 1.6rem, tabular): dashboard counts; the share figure goes to clamp(2.6rem, 5vw, 3.4rem).
-- **Body** (400, 1.0625rem, 1.65): prose, max 68ch; the hero pitch 1.13rem at 58ch.
-- **Label** (600, 0.78–0.84rem): field names, capsules, frames.
+- **Display** (650, clamp(2.6rem, 6vw, 4rem), 1.02): the name on the home page only.
+- **Headline** (650, clamp(2.1rem, 4.4vw, 3.2rem), 1.08): inner page titles.
+- **Title** (650, 1.2–1.65rem, 1.2): directory rows, sample and fold headings; section heads at 1.3rem in the left column.
+- **Figure** (600, clamp(2rem, 4vw, 2.75rem), 1, tabular): key figures; 2rem in the directory.
+- **Body** (400, 1.0625rem, 1.6): prose at most 68ch; leads at 1.15–1.35rem.
+- **Label** (600, 0.82–0.86rem): field names, group titles, meta lines.
 
 ### Named Rules
-**The Tabular-Where-It-Counts Rule.** Tabular numerals only in tables, frames and figures; running text keeps proportional figures.
+**The Tabular-Where-It-Counts Rule.** Tabular numerals in tables, frames, figures and dates; running text keeps proportional figures.
 
 ## Layout
 
-A 72rem column with a fluid gutter. Profile sections put the heading in a 13rem sticky left column and the content beside it; below 860px the heading stacks on top. The hero is two columns (text 1.35fr, portrait 1fr) and stacks below 900px. The case study opens with a full-width dashboard tray (2×2 panels, one column below 960px), then a 12rem sticky contents list beside the prose. Work samples open with a responsive grid of sample cards (min 21rem). Section rhythm is clamp(2.25rem, 5vw, 3.5rem); groups inside a section use 1–2.25rem. The header is sticky on wide screens and static on phones, where the nav wraps under the brand.
+A 72rem column with a fluid gutter. Sections are a 2px ink rule spanning the text column, then a 14rem left column holding the section heading beside the content; below 860px the heading stacks. The home introduction is text beside a straight 4:5 portrait (16.5rem), then a four-column facts row with hairlines between. The directory is three rows of title and line, a figure column (11rem) and an arrow. The timeline puts dates in a 10.5rem column. On phones, facts and the timeline become single columns and the portrait sits beside the name at 6.5rem.
 
 ## Elevation & Depth
 
-Depth is soft, hued shadow, never hard offsets or rules. Panels rest on a small shadow; feature panels carry a medium one; link cards lift to the large one on hover. In dark mode the shadows deepen to near-black. The only stacked material is the primary button's keycap edge and the tilted teal card behind the portrait.
-
-### Shadow Vocabulary
-- **Rest** (`--shadow-sm`): panels, tiles.
-- **Raised** (`--shadow`): dashboard panels, exhibits, the facts card, the photo.
-- **Lifted** (`--shadow-lift`): a link card under the pointer.
+Flat. No shadows anywhere. Depth comes from rules (2px ink over sections, 1px ink under table heads), hairlines between rows, and white figure frames on the paper ground.
 
 ### Named Rules
-**The Lift-On-Intent Rule.** Shadows grow only in answer to a pointer; nothing pulses or floats on its own.
+**The Flat Paper Rule.** Nothing floats. A hover changes a colour or moves an arrow; it never lifts a surface.
 
 ## Shapes
 
-Generous, friendly curves: 0.75rem for small panels, list cards and table papers; 1.25rem for panels; 1.75rem for the dashboard tray, contact panel and portrait; full pills for buttons, nav links, capsules and the theme switch. Diamonds (a rotated rounded square) mark experience groups. The portrait sits on a teal card rotated 4°.
+Square. Corners are 0 everywhere except the round grip of the before/after wipe. Borders are 1px hairlines; the plus/minus toggle is a 1.75rem square. Photos and screenshots are plain rectangles.
 
 ## Components
 
 ### Buttons
-- **Shape:** full pill (999px), min height 2.9rem.
-- **Primary:** a keycap. Teal face lifted 4px over a Keycap Edge; on hover it rises to about 6px with a spring; on press it sinks to 1px in 80ms.
-- **Ghost:** white pill with a 1.5px firm-line ring; on hover it rises 2px, the ring turns teal and a soft shadow appears.
-- **On teal:** inside the contact panel the primary becomes a white keycap and the ghost a translucent white ring.
-- **Focus:** 2.5px teal outline, 3px offset, on the face.
+- **Shape:** square (0), min height 2.75rem.
+- **Primary:** Ward Green field, white text, 600 weight; hover darkens to oklch(36% 0.075 160).
+- **Ghost:** transparent with a 1px Firm Line border; hover turns the border to Heading.
+- **Focus:** 2px Ward Green outline, 3px offset.
+- **Text link with arrow (`.go`):** 600 weight; the arrow moves 3px on hover.
 
-### Chips (capsules)
-- **Style:** pill, Teal Wash with Teal Ink text (tools, "Case study"); coral variant for status and fictional-data notices; plain variant (Panel Tint, Ink 2) for tool names on sample cards.
+### Folds (signature)
+A row with the heading (and on samples and case-study sections, one line and a meta line) and a square plus toggle on the right. Open, the toggle fills with Heading and the plus turns to a minus. The body opens with a 0.38s ease-out height and fade (motion 1). Links into a closed fold open it first; every fold prints open.
 
-### Cards / Containers
-- **Corner Style:** 1.25rem (panels), 0.75rem (list cards).
-- **Background:** Panel White on the ground; Panel Tint for side facts and counts.
-- **Shadow Strategy:** see Elevation.
-- **Border:** 1px Hairline.
-- **Internal Padding:** 1–1.35rem.
+### Directory board (signature)
+Numbered destinations without numbers: title, one line, a key figure with its unit, and an arrow. Rows are separated by hairlines; hover turns the title green and moves the arrow 4px (motion 2).
+
+### Key figures and facts rows
+Figures: large tabular numbers over a short label, in four columns with hairlines between, under a 2px rule. Facts: label over value, hairlines between, no boxes.
+
+### Figure frames
+Charts, tables and screenshots sit in white frames with a 1px hairline, captioned with a frame line (date, window, n).
 
 ### Navigation
-- Brand mark (the "heart-cardiogram" icon from Health Icons, healthicons.org, public domain, in coral on a night-blue rounded square; the same mark is the favicon) and name on the left; four pill links on the right, Ink 2 at rest, Panel Tint on hover, Teal Wash with Teal Ink and 600 weight when current; a round theme switch showing the mode you would switch to.
+Wordmark with the Health Icons mark (white glyph on a Heading square, same source as the favicon). Five text links; the current page is Heading, 600, with a 2px Ward Green underline. The theme toggle is a 2.4rem square with a hairline. Below 860px the links wrap to a second row.
 
-### Programme dashboard (signature)
-A Deep Ground tray holding four white panels: a funnel (label and count over a rounded track, note below), paired before/during bars with a "times as many" capsule, a coral funnel with a coral-wash callout, and a large share figure with ranked badges. A one-line note says the view was built for the site from the programme's figures.
+### Filter tabs
+Text tabs with counts; the selected tab is Heading with a 2px green underline. Used only on the work samples page.
 
-### Before/after wipe (signature)
-Two row-aligned tables stacked in one cell; the cleaned table is clipped from a teal divider with a round grip. A labelled range input (Before … After) is the accessible control; mouse drags anywhere, touch drags from the grip. In print the tables stack.
-
-### Motion (exactly four)
-1. **ECG trace** draws once under the name on load (1.9s).
-2. **Spring** lift and press on buttons and link cards (`--spring`, a linear() spring).
-3. **Wipe** between raw and clean data, driven by the reader.
-4. **Dashboard** bars grow and figures count up once as each panel enters view (1.1s ease-out, staggered).
-Everything is at its final state without JavaScript and under reduced motion. No page transitions.
+### Motion (at most four)
+1. **Folds** open and close (height and opacity, 0.38s ease-out).
+2. **Arrows** lean the way they point on hover.
+3. **Wipe** between raw and cleaned data, driven by the reader.
+4. **Dashboard** bars grow and figures count up once when the dashboard opens.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** follow the Three Roles Rule: teal acts, coral is human, yellow corrects.
+- **Do** open every page on headings, figures and one line each; put long text in folds.
+- **Do** separate with rules and hairlines; vary the layout (list, timeline, figures, frames) instead of adding containers.
 - **Do** keep every figure real or labelled fictional, with its date or frame beside it.
-- **Do** define every colour for both themes, and check contrast in both.
-- **Do** keep motion to the four named effects, each with a reduced-motion state that is already final.
-- **Do** let the CV stay a white sheet in both themes, as it prints.
+- **Do** define every colour for both themes and check contrast in both.
+- **Do** let the CV stay a white sheet that prints on two A4 pages.
 
 ### Don't:
-- **Don't** use a red cross, red crescent or any medical emblem; the O-and-heartbeat mark is the brand.
-- **Don't** add hard offset shadows, gradient text, glass, side stripes or kickers above headings.
+- **Don't** use rounded panels, pill chips, shadows, gradients or glass.
+- **Don't** put a small label above a heading, or number sections.
+- **Don't** add a second accent colour; slate is for data only.
+- **Don't** use a red cross, red crescent or another organisation's branding.
 - **Don't** use yellow for anything but corrected data.
-- **Don't** add page transitions, scroll-drawn rules or ambient looping animation.
-- **Don't** apply tabular numerals to running text.

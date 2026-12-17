@@ -24,8 +24,9 @@ The portfolio of Osama Shihada, an MBBS graduate in Gaza looking for health info
   - A real `.docx` with Word heading styles.
   - schema.org `Person` data for search engines.
 - **Work samples read from the real files.** The before/after tables are built at build time from the Excel, Word and CSV files in [`public/downloads/`](public/downloads/) and [`samples/`](samples/), using a small zero-dependency reader in [`src/lib/office.ts`](src/lib/office.ts). Replace a file and the page follows.
-- **Four animations, no more.** A heartbeat line draws under the name, buttons and cards spring when pressed, a slider wipes between raw and cleaned clinic data, and the StudyBuddy dashboard counts up as you scroll to it. All of it switches off for visitors who ask their system for reduced motion.
-- **Design.** Friendly and alive: care teal, human coral, a yellow highlighter for corrected data, rounded panels, set in [Figtree](https://fonts.google.com/specimen/Figtree). Light and dark modes follow the visitor's system until they choose. The design system is written up in [`DESIGN.md`](DESIGN.md).
+- **Headlines first.** Every page opens on headings, key figures and one line each. Longer text sits in sections that open on click, and links into a closed section open it. When printed, every section prints open.
+- **Four animations, no more.** Sections open and close smoothly, arrows lean the way they point, a slider wipes between raw and cleaned clinic data, and the StudyBuddy dashboard counts up when opened. All of it switches off for visitors who ask their system for reduced motion.
+- **Design.** Sober, in the register of a health-programme report: white paper and ink, one green accent, a yellow highlighter for corrected data, square corners and thin rules instead of boxes, set in [Public Sans](https://fonts.google.com/specimen/Public+Sans). Light and dark modes follow the visitor's system until they choose. The design system is written up in [`DESIGN.md`](DESIGN.md).
 
 ## Project layout
 
@@ -34,19 +35,22 @@ src/
   data/profile.ts       facts: experience, skills (with proof links), education, certificates
   data/samples.ts       the eight work samples, read from their files
   data/studybuddy.ts    the StudyBuddy programme figures (home preview, dashboard, and the CSV at work/studybuddy/figures.csv)
-  data/tools.ts         Luminary and the Clinical Reasoning Assistant (home cards and work/tools; demoReady shows or hides the live link)
-  assets/logos/         logos of the places Osama studied, worked or was certified (sources under Credits)
+  data/tools.ts         Luminary and the Clinical Reasoning Assistant (work/tools; demoReady shows or hides the live link)
+  assets/logos/         logos of the places Osama studied, worked or was certified; not shown on the site at the moment (sources under Credits)
+  assets/illos/         the picture at the top of the work samples page (credit below)
+  assets/mark.svg       the header mark, written by scripts/make-icons.mjs
   assets/tools/         screenshots of Luminary and the Clinical Reasoning Assistant
   lib/office.ts         reads .xlsx / .docx / .zip; writes .zip (for the Word CV)
   lib/cv.ts             builds the Word and plain-text CV
   pages/                index (profile), work/studybuddy, work/tools, work/samples, cv, and the CV file endpoints
-  layouts/Base.astro    page shell: top bar, footer, meta tags, favicon, view transitions
+  layouts/Base.astro    page shell: top bar, footer, meta tags, favicon, opening sections from links and for print
   styles/global.css     colours, type, sections and motion
 public/downloads/       files visitors can download (fictional data)
 samples/                source files read by the work-samples page
 scripts/
   prepare-samples.mjs   copies sample files in, removes internal reference codes, crops screenshots
-  make-icons.mjs        favicon set and the link-preview card (og.png)
+  make-icons.mjs        favicon set, header mark and link-preview card (og.png); pass an icon name to switch icons
+  icons/                the Health Icons the favicon can use
 ```
 
 ## Run it locally
@@ -72,6 +76,7 @@ The work samples use **Nabd Mobile Health**, a fictional organisation. All patie
 ## Credits
 
 - Organisation logos (src/assets/logos/) belong to their owners and are shown only to identify where Osama studied, worked or was certified. Sources: each organisation's own website (Al-Azhar, AMIDEAST, Flat6Labs, PalMed Europe, DisasterReady), Wikimedia Commons (Duolingo, Anthropic, Upwork, ETS TOEFL), Flags of the World (Nasser Medical Complex), the StudyBuddy pitch deck (Corti), and the TAQAT certificate (TAQAT wordmark).
-- Favicon and header mark: "heart-cardiogram" from [Health Icons](https://healthicons.org), public domain (CC0).
+- Favicon and header mark: "heart-cardiogram" from [Health Icons](https://healthicons.org), public domain (CC0). Other options in scripts/icons/ are from the same set.
+- The "Data warehouse" picture on the work samples page is from [Illos](https://illos.dev), free for commercial use ([licence](https://illos.dev/license)); its licence note stays inside the file.
 
 Content and documents © Osama Shihada. Built with the help of Claude (Anthropic) as a coding assistant.

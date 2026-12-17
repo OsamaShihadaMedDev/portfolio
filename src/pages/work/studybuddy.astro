@@ -3,77 +3,53 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib';
 import mark from '../../assets/studybuddy-mark.png';
-import flat6labs from '../../assets/logos/flat6labs.png';
-import corti from '../../assets/logos/corti.png';
-import taqat from '../../assets/logos/taqat-academy.png';
 import { funnel, activity, dailyUsers, openAccess, withoutTopTwo, subjects, cardiologyShare } from '../../data/studybuddy';
 
 const pct = (n: number, of: number) => Math.round((n / of) * 100);
 const times = (a: number, b: number) => (b / a).toFixed(1);
 
-// The programmes behind StudyBuddy AI, as listed on its own pitch deck.
-const backers = [
-  { logo: flat6labs, name: 'Flat6Labs', what: 'Nawah pre-accelerator' },
-  { logo: corti, name: 'Corti', what: 'Corti for Startups' },
-  { logo: taqat, name: 'TAQAT Academy', what: 'CodeMap programme' },
-];
-
-const toc = [
-  ['dashboard', 'Dashboard'],
-  ['context', 'Background'],
-  ['support', 'Support for students'],
-  ['design', 'Programme design'],
-  ['indicators', 'Indicators'],
-  ['results', 'Results'],
-  ['learning', 'Changes made'],
-  ['protection', 'Data protection'],
-  ['limits', 'Limits'],
-];
 ---
 
 <Base
   title="StudyBuddy AI: supporting medical education in Gaza"
   description="A study platform created by a medical student in Gaza for fellow students: the early-access programme for 156 participants, its indicators, results, consent and limits."
 >
-  <section class="head">
+  <section class="page-head">
     <div class="wrap">
-      <span class="capsule">Case study · real programme</span>
       <h1>Supporting medical education in Gaza, by one of its own students</h1>
-      <p class="sub">
+      <p class="sub mark-line">
         <Image src={mark} alt="" width={96} class="mark" />
         StudyBuddy AI · Gaza · October – November 2026
       </p>
 
-      <dl class="glance">
-        <div class="sheet"><dt>Osama’s role</dt><dd>Founder. Designed, ran and monitored the programme.</dd></div>
-        <div class="sheet"><dt>Participants</dt><dd>About 156 medical students in Gaza, from at least two universities</dd></div>
-        <div class="sheet"><dt>Access</dt><dd>Open to all students since 13 November 2026</dd></div>
-        <div class="sheet"><dt>Data sources</dt><dd>Enrolment form, usage logs (PostgreSQL), surveys</dd></div>
-      </dl>
+      <ul class="figures" aria-label="Key figures">
+        <li><span class="f-n">{funnel[0].n}</span><span class="f-l">medical students enrolled</span></li>
+        <li><span class="f-n">{funnel[1].n}</span><span class="f-l">redeemed their access code in the first 8 days</span></li>
+        <li><span class="f-n">{times(activity[0].before, activity[0].during)}×</span><span class="f-l">question-bank answers against the 8 days before</span></li>
+        <li><span class="f-n">{openAccess[2].n} <span class="f-of">of {openAccess[0].n}</span></span><span class="f-l">new accounts came back on a second day after open access</span></li>
+      </ul>
 
-      <div class="backers">
-        <p class="backers-label">StudyBuddy AI is backed by</p>
-        <ul>
-          {
-            backers.map((b) => (
-              <li>
-                <span class="logo-tile"><Image src={b.logo} alt={b.name} height={72} class="logo" /></span>
-                <span>{b.what}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+      <dl class="facts-row">
+        <div><dt>Osama’s role</dt><dd>Founder. Designed, ran and monitored the programme</dd></div>
+        <div><dt>Participants</dt><dd>About 156 medical students in Gaza, from at least two universities</dd></div>
+        <div><dt>Access</dt><dd>Open to all students since 13 November 2026</dd></div>
+        <div><dt>Backed by</dt><dd>Flat6Labs (Nawah pre-accelerator), Corti for Startups, TAQAT Academy (CodeMap)</dd></div>
+      </dl>
     </div>
   </section>
 
-  {/* Bars grow and figures count up as each panel scrolls into view (script at the end). */}
-  <section class="dash" id="dashboard" aria-labelledby="dash-title" data-dash>
-    <div class="wrap">
-      <div class="dash-head">
-        <h2 id="dash-title">Programme dashboard</h2>
-        <p class="frame">Aggregate figures from the programme’s usage logs. No individual can be identified.</p>
-      </div>
+  <div class="wrap folds">
+  {/* Bars grow and figures count up when the dashboard is opened (script at the end). */}
+  <details class="fold dash" id="dashboard" data-dash>
+    <summary>
+      <span class="s-text">
+        <h2 id="dash-title" class="fold-title">Programme dashboard</h2>
+        <span class="s-line">Four charts from the programme’s usage logs: sign-up to regular use, activity before and during, open access, and subjects.</span>
+      </span>
+      <span class="pm" aria-hidden="true"></span>
+    </summary>
+    <div class="fold-body">
+      <p class="frame dash-note">Aggregate figures from the programme’s usage logs. No individual can be identified.</p>
 
       <div class="panels">
         <figure class="panel sheet">
@@ -190,176 +166,207 @@ const toc = [
         </a>
       </p>
     </div>
-  </section>
-
-  <div class="wrap body-grid">
-    <nav class="toc no-print" aria-label="On this page" data-toc>
-      <ol>
-        {toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
-      </ol>
-    </nav>
-
-    <article class="prose">
-      <h2 id="context">Background</h2>
-      <p>
-        Medical students in Gaza lost their universities and libraries in the war, just as students elsewhere were starting to learn with
-        AI. Osama Shihada built StudyBuddy AI in Gaza as a final-year medical student. It is an independent project that helps fellow
-        students keep studying and keep up with the new tools.
-      </p>
-      <p>
-        A student types a topic and gets a structured study sheet with PubMed citations, flashcards that come back for review at the right
-        time, and practice questions in the style of the USMLE, the US medical licensing exam.
-      </p>
-      <p>
-        Every AI-written question is checked automatically against 14 item-writing rules, and its answer is worked out again without sight of the
-        key. Of the first 1,302
-        questions generated, 906 passed and were shown to students; the rest were held back for review.
-      </p>
-      <p>
-        A month-long early-access programme for medical students in Gaza opened on 29 October 2026, with its own monitoring plan.
-      </p>
-
-      <h2 id="support">Support for students</h2>
-      <p>
-        Students in Gaza were the first to get full access, through the early-access programme. Since 13 November 2026 the platform has been
-        open to all students. With a free account, each student can:
-      </p>
+  </details>
+  <details class="fold">
+    <summary>
+      <span class="s-text">
+        <h2 id="context" class="fold-title">Background</h2>
+        <span class="s-line">Why the platform was built, and what it does.</span>
+      </span>
+      <span class="pm" aria-hidden="true"></span>
+    </summary>
+    <div class="fold-body prose">
+    <p>
+      Medical students in Gaza lost their universities and libraries in the war, just as students elsewhere were starting to learn with
+      AI. Osama Shihada built StudyBuddy AI in Gaza as a final-year medical student. It is an independent project that helps fellow
+      students keep studying and keep up with the new tools.
+    </p>
+    <p>
+      A student types a topic and gets a structured study sheet with PubMed citations, flashcards that come back for review at the right
+      time, and practice questions in the style of the USMLE, the US medical licensing exam.
+    </p>
+    <p>
+      Every AI-written question is checked automatically against 14 item-writing rules, and its answer is worked out again without sight of the
+      key. Of the first 1,302
+      questions generated, 906 passed and were shown to students; the rest were held back for review.
+    </p>
+    <p>
+      A month-long early-access programme for medical students in Gaza opened on 29 October 2026, with its own monitoring plan.
+    </p>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>
+      <span class="s-text">
+        <h2 id="support" class="fold-title">Support for students</h2>
+        <span class="s-line">What a free account gives each student.</span>
+      </span>
+      <span class="pm" aria-hidden="true"></span>
+    </summary>
+    <div class="fold-body prose">
+    <p>
+      Students in Gaza were the first to get full access, through the early-access programme. Since 13 November 2026 the platform has been
+      open to all students. With a free account, each student can:
+    </p>
+    <ul>
+      <li>make about five study sheets, a deck of 50 flashcards and 40 practice questions a day;</li>
+      <li>study on a phone, in any browser;</li>
+      <li>see the sources used for each sheet, and open the PubMed papers among them;</li>
+      <li>see a warning when a topic is not in the reference library, with advice to check a primary source.</li>
+    </ul>
+    <p class="visit no-print">
+      <a class="btn primary" href="https://www.studyybuddyai.com/">
+        <span>
+          Visit StudyBuddy AI
+          <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </span>
+      </a>
+    </p>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>
+      <span class="s-text">
+        <h2 id="design" class="fold-title">Programme design</h2>
+        <span class="s-line">Enrolment, coded access, commitments and feedback.</span>
+      </span>
+      <span class="pm" aria-hidden="true"></span>
+    </summary>
+    <div class="fold-body prose">
+    <ul>
+      <li>
+        <strong>Enrolment.</strong> A form shared on WhatsApp groups and LinkedIn collected email, name, university, year of study,
+        prior use of AI tools, a stated commitment to use the app three times a week, and agreement to usage-data collection.
+      </li>
+      <li>
+        <strong>Coded access.</strong> Each student received a personal access code for one month of full access. The code, not the
+        name, links a person's usage to their survey answers.
+      </li>
+      <li>
+        <strong>Participant commitments.</strong> Use the app at least three times a week, answer a week-1 survey and an end-of-month
+        survey, and report bugs.
+      </li>
+      <li><strong>Feedback.</strong> A week-1 product-feedback survey, kept separate from any research data.</li>
+    </ul>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>
+      <span class="s-text">
+        <h2 id="indicators" class="fold-title">Indicators</h2>
+        <span class="s-line">Five indicators, each with a source and a time for checking.</span>
+      </span>
+      <span class="pm" aria-hidden="true"></span>
+    </summary>
+    <div class="fold-body prose">
+    <p>The programme tracked five indicators, each with one data source and a set time for checking it.</p>
+    <div class="table-scroll">
+      <table class="data">
+        <thead>
+          <tr><th>Indicator</th><th>Definition</th><th>Source</th><th>When</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Activation</td><td>Share of enrolled students who redeem their code</td><td>Usage logs</td><td>Daily</td></tr>
+          <tr><td>Daily active users</td><td>Accounts that use any feature that day</td><td>Usage logs</td><td>Daily</td></tr>
+          <tr><td>Feature use</td><td>Study sheets generated, flashcard reviews, question-bank answers</td><td>Usage logs</td><td>Weekly</td></tr>
+          <tr><td>Retention</td><td>Active again on day 7 and day 28</td><td>Usage logs</td><td>Day 7, day 28</td></tr>
+          <tr><td>Usability</td><td>System Usability Scale score and open questions</td><td>End-of-month survey</td><td>Once</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>
+      <span class="s-text">
+        <h2 id="results" class="fold-title">Results</h2>
+        <span class="s-line">The first eight days, against the eight days before.</span>
+      </span>
+      <span class="pm" aria-hidden="true"></span>
+    </summary>
+    <div class="fold-body prose">
+    <p>
+      In the first eight days, {funnel[1].n} of {funnel[0].n} enrolled students redeemed their code and {funnel[2].n} used at least one
+      feature; about {funnel[3].n} used it on most days. Activity rose sharply against the eight days before the programme:{" "}
+      {activity[0].during} question-bank answers against {activity[0].before}, and {activity[1].during} study sheets against {activity[1].before}.
+      Cardiology was the most practised subject (about {cardiologyShare}% of question-bank answers), then obstetrics and gynaecology, then
+      haematology. <a href="#dashboard">See the dashboard</a>.
+    </p>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>
+      <span class="s-text">
+        <h2 id="learning" class="fold-title">Changes made from feedback and data</h2>
+        <span class="s-line">What changed after student feedback and the usage data.</span>
+      </span>
+      <span class="pm" aria-hidden="true"></span>
+    </summary>
+    <div class="fold-body prose">
+    <ul>
+      <li>
+        <strong>Student feedback.</strong> An early student sent detailed feedback in Arabic. Clearer export file names, a simpler navigation
+        bar and a dedicated flashcards page were added within days.
+      </li>
+      <li>
+        <strong>Open access.</strong> The platform <a href="#support">opened to all students</a> on 13 November 2026. In the first six days: {openAccess[0].n} new accounts, {openAccess[1].n} of them tried a feature, and {openAccess[2].n} came back on a second day.
+      </li>
+      <li>
+        <strong>Next priority: return visits.</strong> Activity rose in the open-access week, but two accounts produced most of it. Without them,
+        question-bank answers were flat against the week before ({withoutTopTwo.during} against {withoutTopTwo.before}). Many students tried the
+        platform once and few came back.
+      </li>
+    </ul>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>
+      <span class="s-text">
+        <h2 id="protection" class="fold-title">Data protection and consent</h2>
+        <span class="s-line">A consent gap found before any analysis, and how it was closed.</span>
+      </span>
+      <span class="pm" aria-hidden="true"></span>
+    </summary>
+    <div class="fold-body prose">
+    <ul>
+      <li>
+        The sign-up consent covered usage data "to improve the app", not research. The gap was found before any
+        analysis for publication.
+      </li>
+      <li>
+        To close it, the end-of-month survey starts with a separate, optional research-consent question. It covers survey answers and the usage
+        logs already collected, and saying no does not affect a student's access.
+      </li>
+      <li>Access codes link logs to surveys without names, and any export for analysis is de-identified.</li>
+      <li>
+        Approval from a research ethics committee comes before any research use. Osama owns the platform that participants used, and
+        this conflict of interest will be declared.
+      </li>
+    </ul>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>
+      <span class="s-text">
+        <h2 id="limits" class="fold-title">Limits of this data</h2>
+        <span class="s-line">What these figures cannot show.</span>
+      </span>
+      <span class="pm" aria-hidden="true"></span>
+    </summary>
+    <div class="fold-body prose">
       <ul>
-        <li>make about five study sheets, a deck of 50 flashcards and 40 practice questions a day;</li>
-        <li>study on a phone, in any browser;</li>
-        <li>see the sources used for each sheet, and open the PubMed papers among them;</li>
-        <li>see a warning when a topic is not in the reference library, with advice to check a primary source.</li>
+        <li>Participants chose to sign up, so they are not representative of all medical students in Gaza.</li>
+        <li>There is no comparison group, so these figures say nothing about whether the app improves learning.</li>
+        <li>Daily active users count every account, not only programme participants.</li>
+        <li>Eight days is early: day-28 retention and the usability survey are not in this snapshot.</li>
       </ul>
-      <p class="visit no-print">
-        <a class="btn primary" href="https://www.studyybuddyai.com/">
-          <span>
-            Visit StudyBuddy AI
-            <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          </span>
-        </a>
-      </p>
-
-      <h2 id="design">Programme design</h2>
-      <ul>
-        <li>
-          <strong>Enrolment.</strong> A form shared on WhatsApp groups and LinkedIn collected email, name, university, year of study,
-          prior use of AI tools, a stated commitment to use the app three times a week, and agreement to usage-data collection.
-        </li>
-        <li>
-          <strong>Coded access.</strong> Each student received a personal access code for one month of full access. The code, not the
-          name, links a person's usage to their survey answers.
-        </li>
-        <li>
-          <strong>Participant commitments.</strong> Use the app at least three times a week, answer a week-1 survey and an end-of-month
-          survey, and report bugs.
-        </li>
-        <li><strong>Feedback.</strong> A week-1 product-feedback survey, kept separate from any research data.</li>
-      </ul>
-
-      <h2 id="indicators">Indicators</h2>
-      <p>The programme tracked five indicators, each with one data source and a set time for checking it.</p>
-      <div class="table-scroll">
-        <table class="data">
-          <thead>
-            <tr><th>Indicator</th><th>Definition</th><th>Source</th><th>When</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Activation</td><td>Share of enrolled students who redeem their code</td><td>Usage logs</td><td>Daily</td></tr>
-            <tr><td>Daily active users</td><td>Accounts that use any feature that day</td><td>Usage logs</td><td>Daily</td></tr>
-            <tr><td>Feature use</td><td>Study sheets generated, flashcard reviews, question-bank answers</td><td>Usage logs</td><td>Weekly</td></tr>
-            <tr><td>Retention</td><td>Active again on day 7 and day 28</td><td>Usage logs</td><td>Day 7, day 28</td></tr>
-            <tr><td>Usability</td><td>System Usability Scale score and open questions</td><td>End-of-month survey</td><td>Once</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2 id="results">Results</h2>
-      <p>
-        In the first eight days, {funnel[1].n} of {funnel[0].n} enrolled students redeemed their code and {funnel[2].n} used at least one
-        feature; about {funnel[3].n} used it on most days. Activity rose sharply against the eight days before the programme:{" "}
-        {activity[0].during} question-bank answers against {activity[0].before}, and {activity[1].during} study sheets against {activity[1].before}.
-        Cardiology was the most practised subject (about {cardiologyShare}% of question-bank answers), then obstetrics and gynaecology, then
-        haematology. <a href="#dashboard">See the dashboard</a>.
-      </p>
-
-      <h2 id="learning">Changes made from feedback and data</h2>
-      <ul>
-        <li>
-          <strong>Student feedback.</strong> An early student sent detailed feedback in Arabic. Clearer export file names, a simpler navigation
-          bar and a dedicated flashcards page were added within days.
-        </li>
-        <li>
-          <strong>Open access.</strong> The platform <a href="#support">opened to all students</a> on 13 November 2026. In the first six days: {openAccess[0].n} new accounts, {openAccess[1].n} of them tried a feature, and {openAccess[2].n} came back on a second day.
-        </li>
-        <li>
-          <strong>Next priority: return visits.</strong> Activity rose in the open-access week, but two accounts produced most of it. Without them,
-          question-bank answers were flat against the week before ({withoutTopTwo.during} against {withoutTopTwo.before}). Many students tried the
-          platform once and few came back.
-        </li>
-      </ul>
-
-      <h2 id="protection">Data protection and consent</h2>
-      <ul>
-        <li>
-          The sign-up consent covered usage data "to improve the app", not research. The gap was found before any
-          analysis for publication.
-        </li>
-        <li>
-          To close it, the end-of-month survey starts with a separate, optional research-consent question. It covers survey answers and the usage
-          logs already collected, and saying no does not affect a student's access.
-        </li>
-        <li>Access codes link logs to surveys without names, and any export for analysis is de-identified.</li>
-        <li>
-          Approval from a research ethics committee comes before any research use. Osama owns the platform that participants used, and
-          this conflict of interest will be declared.
-        </li>
-      </ul>
-
-      <aside id="limits" class="limits">
-        <h2>Limits of this data</h2>
-        <ul>
-          <li>Participants chose to sign up, so they are not representative of all medical students in Gaza.</li>
-          <li>There is no comparison group, so these figures say nothing about whether the app improves learning.</li>
-          <li>Daily active users count every account, not only programme participants.</li>
-          <li>Eight days is early: day-28 retention and the usability survey are not in this snapshot.</li>
-        </ul>
-      </aside>
-
-      <p class="back"><a href={url('')}>Back to profile</a></p>
-    </article>
+    </div>
+  </details>
+  <p class="back"><a href={url('')}>Back to profile</a></p>
   </div>
 </Base>
 
 <script>
-  // Contents list: mark the section being read. A colour change only, not an animation.
-  const toc = document.querySelector<HTMLElement>('[data-toc]');
-  if (toc) {
-    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
-    const targets = links.map((a) => document.getElementById(a.hash.slice(1))).filter((el): el is HTMLElement => !!el);
-    let queued = false;
-    const update = () => {
-      queued = false;
-      const line = innerHeight * 0.3;
-      let current = targets[0];
-      for (const t of targets) if (t.getBoundingClientRect().top <= line) current = t;
-      // At the very bottom of the page the last section wins, even if its heading never reaches the line.
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = targets[targets.length - 1];
-      for (const a of links) {
-        if (a.hash === '#' + current.id) a.setAttribute('aria-current', 'location');
-        else a.removeAttribute('aria-current');
-      }
-    };
-    const queue = () => {
-      if (!queued) {
-        queued = true;
-        requestAnimationFrame(update);
-      }
-    };
-    addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
-    update();
-  }
-
   // Motion 4. Without this script (or with reduced motion) every bar and figure is already at its final value.
   const dash = document.querySelector<HTMLElement>('[data-dash]');
   if (dash && 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
@@ -399,129 +406,83 @@ const toc = [
 </script>
 
 <style>
-  .head {
-    padding-block: clamp(2.25rem, 5vw, 3.75rem) 1.5rem;
-  }
-  h1 {
-    font-size: clamp(2.2rem, 5vw, 3.9rem);
-    font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-    max-width: 22ch;
-    margin-top: 1rem;
-  }
-  .sub {
-    font-size: 1.2rem;
-    color: var(--teal-ink);
-    font-weight: 600;
-    margin: 0.9rem 0 0;
-  }
-  .sub:has(.mark) {
+  .mark-line {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.65rem;
+    color: var(--ink-2);
   }
   .mark {
-    width: 2.4rem;
+    width: 2.1rem;
     height: auto;
     flex: none;
   }
-  .glance {
+
+  /* Four key figures, set as large numbers in fixed columns; no boxes. */
+  .figures {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.8rem;
-    margin: 2rem 0 0;
-  }
-  .glance div {
-    padding: 0.9rem 1.1rem 1rem;
-  }
-  dt {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--ink-3);
-  }
-  dd {
-    margin: 0.15rem 0 0;
-    font-weight: 500;
-    color: var(--heading);
-    line-height: 1.4;
-  }
-
-  /* the programmes behind StudyBuddy: real logos, kept quiet and monochrome */
-  .backers {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.9rem 2rem;
-    margin-top: 1.5rem;
-    padding: 1rem 1.4rem;
-    border-radius: var(--radius);
-    border: 1px dashed var(--line-strong);
-  }
-  .backers-label {
-    margin: 0;
-    font-weight: 600;
-    font-size: 0.92rem;
-    color: var(--ink-3);
-  }
-  .backers ul {
     list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 2.5rem;
+    margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
+    padding: 1.1rem 0 0;
+    border-top: 2px solid var(--heading);
   }
-  .backers li {
+  .figures li {
     display: grid;
-    justify-items: start;
-    gap: 0.35rem;
+    align-content: start;
+    gap: 0.45rem;
+    padding-right: 1.5rem;
   }
-  .logo-tile {
-    display: grid;
-    place-items: center;
-    height: 3.2rem;
-    padding: 0.4rem 0.9rem;
-    border-radius: var(--radius-sm);
-    background: #fff;
-    border: 1px solid var(--line);
+  .figures li + li {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--line);
   }
-  .logo {
-    height: 1.7rem;
-    width: auto;
+  .f-n {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--heading);
+    font-variant-numeric: tabular-nums;
   }
-  .backers li span {
-    font-size: 0.84rem;
+  .f-of {
+    font-size: 0.45em;
+    font-weight: 500;
+    letter-spacing: 0;
     color: var(--ink-3);
   }
+  .f-l {
+    font-size: 0.92rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+    max-width: 22ch;
+  }
 
-  /* ---------- dashboard ---------- */
-  .dash {
-    padding-block: clamp(1.5rem, 4vw, 2.5rem);
+  /* ---------- the folds ---------- */
+  .folds {
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+    background: linear-gradient(var(--heading), var(--heading)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 2px no-repeat;
+    padding-top: 2px;
   }
-  .dash > .wrap {
-    padding-block: clamp(1.4rem, 3vw, 2rem);
-    border-radius: calc(var(--radius) + 0.5rem);
-    background: var(--bg-deep);
-    border: 1px solid var(--line);
-    max-width: calc(var(--wrap) + 1rem);
+  .s-text {
+    display: grid;
+    gap: 0.3rem;
   }
-  .dash-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.3rem 1.5rem;
-    margin-bottom: 1.2rem;
+  .folds .fold-title {
+    font-size: clamp(1.2rem, 2vw, 1.4rem);
+    scroll-margin-top: 5rem;
   }
-  .dash-head h2 {
-    font-size: clamp(1.5rem, 2.8vw, 2rem);
-    scroll-margin-top: 6rem;
+  .s-line {
+    color: var(--ink-2);
+    max-width: 70ch;
   }
-  .dash-head p {
-    margin: 0;
+  .folds .prose :global(table.data) {
+    margin-bottom: 1rem;
   }
+  .dash-note {
+    margin: 0 0 1rem;
+  }
+
   .panels {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -585,14 +546,14 @@ const toc = [
   .b-track {
     display: block;
     height: 0.8rem;
-    border-radius: 999px;
+    
     background: var(--surface-2);
     overflow: hidden;
   }
   .b-fill {
     display: block;
     height: 100%;
-    border-radius: inherit;
+    
     background: var(--tone);
     transform-origin: left;
     transform: scaleX(var(--p));
@@ -717,7 +678,7 @@ const toc = [
     place-items: center;
     width: 1.7rem;
     height: 1.7rem;
-    border-radius: 0.5rem;
+    
     background: var(--teal-soft);
     color: var(--teal-ink);
     font-weight: 700;
@@ -733,65 +694,6 @@ const toc = [
     max-width: 75ch;
   }
 
-  /* ---------- reading column ---------- */
-  .body-grid {
-    display: grid;
-    grid-template-columns: 12rem minmax(0, 1fr);
-    gap: 3rem;
-    padding-bottom: 3rem;
-  }
-  .toc {
-    position: sticky;
-    top: 5.5rem;
-    align-self: start;
-    padding-top: 3rem;
-  }
-  .toc ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.1rem;
-  }
-  .toc a {
-    display: block;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    color: var(--ink-2);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.95rem;
-  }
-  .toc a:hover {
-    color: var(--teal-ink);
-    background: var(--teal-soft);
-  }
-  .toc a[aria-current] {
-    color: var(--on-teal);
-    background: var(--teal);
-    font-weight: 600;
-  }
-
-  .prose h2 {
-    scroll-margin-top: 6rem;
-  }
-  .prose :global(table.data) {
-    margin-bottom: 1.5rem;
-  }
-
-  .limits {
-    margin-top: 2.75rem;
-    padding: 1.4rem 1.6rem 0.8rem;
-    border-radius: var(--radius);
-    background: var(--coral-soft);
-  }
-  .limits h2 {
-    margin-top: 0;
-    font-size: 1.35rem;
-  }
-  .limits li::marker {
-    color: var(--coral);
-  }
   .back {
     margin-top: 2.5rem;
     font-weight: 600;
@@ -802,27 +704,16 @@ const toc = [
   }
 
   @media (max-width: 960px) {
-    .glance {
+    .figures {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 1.25rem;
+    }
+    .figures li:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
     }
     .panels {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .body-grid {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
-    .toc {
-      display: none;
-    }
-  }
-  @media (max-width: 560px) {
-    .glance {
-      grid-template-columns: 1fr;
-    }
-    .dash > .wrap {
-      border-radius: 0;
-      border-inline: 0;
     }
   }
   @media print {

@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import { profile } from '../data/profile';
 import { url, formatDate } from '../lib';
+// The same Health Icons glyph as the favicon; scripts/make-icons.mjs writes both.
+import mark from '../assets/mark.svg?raw';
 
 interface Props {
   title: string;
@@ -43,7 +45,7 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${profile.name}, ${profile.title}: ${profile.focus}`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f6fbfb" />
+    <meta name="theme-color" content="#fbfcfd" />
     <link rel="icon" href={url('favicon.ico')} sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
@@ -58,7 +60,7 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
         } catch (e) {}
         var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        document.querySelector('meta[name="theme-color"]').content = dark ? '#0e1a22' : '#f6fbfb';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#11171e' : '#fbfcfd';
       })();
     </script>
   </head>
@@ -68,11 +70,7 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
     <header class="topbar no-print">
       <div class="wrap topbar-inner">
         <a class="brand" href={url('')}>
-          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-            {/* "heart-cardiogram" from Health Icons (healthicons.org), public domain (CC0). */}
-            <rect width="64" height="64" rx="15" fill="#10293a"/>
-            <path transform="translate(6 6) scale(1.0833)" fill="#ff6a4d" d="M9 19.0345C9 13.3091 12.8117 8 18.0312 8C21.6533 8 24.341 10.382 26 13.7611C27.6589 10.3822 30.3466 8 33.9688 8C39.1889 8 43 13.31 43 19.0345C43 31.2888 26 40 26 40C26 40 14.5487 34.4872 10.4431 25.4444H20.5848L22.1968 22.5788L24.0797 29.1692L28.4891 23.5H34V21.5H27.5109L24.9203 24.8308L22.8032 17.4212L19.4152 23.4444H9.67984C9.89182 24.1288 10.1486 24.7957 10.4431 25.4444L6 25.4443V23.4443L9.67984 23.4444C9.24643 22.0453 9 20.5731 9 19.0345Z"/>
-          </svg>
+          <span class="brand-mark" aria-hidden="true"><Fragment set:html={mark} /></span>
           <span class="brand-name">{profile.name}</span>
         </a>
         <nav aria-label="Main">
@@ -106,7 +104,7 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
 
     <footer class="footer no-print">
       <div class="wrap footer-inner">
-        <div class="footer-id">
+        <div>
           <p class="footer-name">{profile.name}</p>
           <p>{profile.title} · {profile.location}</p>
         </div>
@@ -131,7 +129,7 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
       const apply = (dark: boolean) => {
         root.dataset.theme = dark ? 'dark' : 'light';
         button.setAttribute('aria-pressed', String(dark));
-        meta.content = dark ? '#0e1a22' : '#f6fbfb';
+        meta.content = dark ? '#11171e' : '#fbfcfd';
       };
       apply(root.dataset.theme === 'dark');
       button.addEventListener('click', () => {
@@ -148,6 +146,38 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
         } catch {}
         if (!saved) apply(e.matches);
       });
+
+      // Folds: a link to something inside a closed fold opens it first, so the link lands where it points.
+      const reveal = (hash: string) => {
+        if (!hash || hash === '#') return;
+        let el: Element | null = null;
+        try {
+          el = document.querySelector(decodeURIComponent(hash));
+        } catch {}
+        if (!el) return;
+        let opened = false;
+        for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) {
+          if (!d.open) {
+            d.open = true;
+            opened = true;
+          }
+        }
+        if (opened) requestAnimationFrame(() => el!.scrollIntoView({ block: 'start' }));
+      };
+      reveal(location.hash);
+      addEventListener('hashchange', () => reveal(location.hash));
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+        if (a && a.pathname === location.pathname && a.hash === location.hash) reveal(a.hash);
+      });
+
+      // On paper every fold prints open, then returns to how the reader left it.
+      let closed: HTMLDetailsElement[] = [];
+      addEventListener('beforeprint', () => {
+        closed = [...document.querySelectorAll<HTMLDetailsElement>('details:not([open])')];
+        closed.forEach((d) => (d.open = true));
+      });
+      addEventListener('afterprint', () => closed.forEach((d) => (d.open = false)));
     </script>
   </body>
 </html>
@@ -157,10 +187,9 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
     position: absolute;
     left: -999px;
     top: 0;
-    background: var(--teal);
-    color: var(--on-teal);
+    background: var(--heading);
+    color: var(--bg);
     padding: 0.6rem 1rem;
-    border-radius: 0 0 0.6rem 0;
     z-index: 100;
   }
   .skip:focus {
@@ -171,14 +200,14 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in oklch, var(--bg) 94%, transparent);
+    background: color-mix(in oklch, var(--bg) 96%, transparent);
     border-bottom: 1px solid var(--line);
   }
   .topbar-inner {
     display: flex;
     align-items: center;
-    gap: 0.5rem 1.5rem;
-    min-height: 4.25rem;
+    gap: 0.5rem 1.75rem;
+    min-height: 4rem;
   }
   .brand {
     display: flex;
@@ -187,68 +216,75 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
     margin-right: auto;
     color: var(--heading);
     text-decoration: none;
-    font-weight: 700;
-    font-size: 1.12rem;
-    letter-spacing: -0.01em;
+    font-weight: 650;
+    font-size: 1.05rem;
+    letter-spacing: -0.005em;
   }
   .brand-mark {
-    width: 2rem;
-    height: 2rem;
+    display: grid;
+    place-items: center;
+    width: 1.85rem;
+    height: 1.85rem;
     flex: none;
+    background: var(--heading);
+    color: var(--bg);
+  }
+  .brand-mark :global(svg) {
+    width: 1.55rem;
+    height: 1.55rem;
   }
   nav ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.15rem;
+    gap: 0 1.5rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
   nav a {
     display: block;
-    padding: 0.45rem 0.85rem;
-    border-radius: 999px;
+    padding: 1.2rem 0 1.05rem;
+    border-bottom: 2px solid transparent;
     color: var(--ink-2);
     text-decoration: none;
     font-weight: 500;
-    font-size: 0.98rem;
+    font-size: 0.97rem;
     transition:
       color 0.15s,
-      background-color 0.15s;
+      border-color 0.15s;
   }
   nav a:hover {
     color: var(--heading);
-    background: var(--surface-2);
+    border-bottom-color: var(--line-strong);
   }
   nav a[aria-current='page'] {
-    color: var(--teal-ink);
-    background: var(--teal-soft);
+    color: var(--heading);
     font-weight: 600;
+    border-bottom-color: var(--green);
   }
 
   .theme {
     display: grid;
     place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 2.4rem;
+    height: 2.4rem;
     flex: none;
-    border: 0;
-    border-radius: 999px;
-    background: var(--surface-2);
+    border: 1px solid var(--line);
+    background: transparent;
     color: var(--heading);
     cursor: pointer;
-    transition: background-color 0.15s;
+    transition: border-color 0.15s;
   }
   .theme:hover {
-    background: var(--teal-soft);
+    border-color: var(--line-strong);
   }
   .theme svg {
     grid-area: 1 / 1;
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.15rem;
+    height: 1.15rem;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.8;
+    stroke-width: 1.7;
     stroke-linecap: round;
   }
   .t-sun circle {
@@ -266,52 +302,55 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
     display: none;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 860px) {
     .topbar {
       position: static;
     }
     .topbar-inner {
       flex-wrap: wrap;
-      padding-block: 0.7rem 0.5rem;
+      padding-top: 0.75rem;
+      gap: 0 1rem;
     }
     nav {
       order: 3;
       width: 100%;
-      margin-inline: -0.6rem;
+      padding-bottom: 0.25rem;
+    }
+    nav ul {
+      gap: 0 1.1rem;
     }
     nav a {
-      padding: 0.4rem 0.6rem;
-      font-size: 0.95rem;
+      padding: 0.5rem 0 0.4rem;
+      font-size: 0.94rem;
+      white-space: nowrap;
     }
   }
 
   .footer {
-    margin-top: clamp(2rem, 5vw, 3rem);
-    background: var(--bg-deep);
-    border-top: 1px solid var(--line);
+    margin-top: clamp(3.5rem, 8vw, 5.5rem);
+    border-top: 2px solid var(--heading);
     color: var(--ink-2);
-    padding-block: 2.75rem 3rem;
-    font-size: 0.95rem;
+    padding-block: 2rem 3rem;
+    font-size: 0.94rem;
   }
   .footer p {
-    margin: 0 0 0.35rem;
+    margin: 0 0 0.3rem;
   }
   .footer-inner {
     display: grid;
-    grid-template-columns: 1fr 1fr 1.3fr;
-    gap: 1.75rem 3rem;
+    grid-template-columns: 14rem 1fr 1fr;
+    gap: 1.5rem clamp(2rem, 5vw, 4rem);
   }
   .footer-name {
-    font-weight: 700;
+    font-weight: 650;
     color: var(--heading);
-    font-size: 1.2rem;
   }
   .footer-links {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 0.35rem;
+    gap: 0.3rem;
     align-content: start;
   }
   .footer-meta {

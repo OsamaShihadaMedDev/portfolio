@@ -5,6 +5,8 @@ import Shot from '../../components/Shot.astro';
 import Files from '../../components/Files.astro';
 import { data, samples, money } from '../../data/samples.ts';
 import { url } from '../../lib';
+// "Data warehouse" from Illos.dev (free licence, https://illos.dev/license); its licence comment stays inside the file.
+import warehouse from '../../assets/illos/data-warehouse.svg?raw';
 
 const { weekly: w, monthly: m, procurement: p, filing: f, email: e, budget: b, register: r, letter: l } = data;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -26,17 +28,19 @@ const filters = [
   title="NGO work samples"
   description="Data and office tasks done on a fictional mobile-clinic project: cleaning clinic data in Excel, monthly counts, a purchase file, a budget check, a donor email and a letter in English and Arabic."
 >
-  <section class="head">
-    <div class="wrap">
-      <span class="capsule coral">Fictional clinic project · invented data</span>
-      <h1>NGO work samples</h1>
-      <p class="sub">Data and office tasks from a humanitarian health programme, done on a fictional project</p>
-
-      <dl class="glance">
-        <div class="sheet"><dt>The project</dt><dd>Nabd Mobile Health, a fictional organisation running mobile clinics in Deir al-Balah and Khan Younis.</dd></div>
-        <div class="sheet"><dt>The data</dt><dd>Invented. It contains no real patients, staff or suppliers.</dd></div>
-        <div class="sheet"><dt>Tools</dt><dd>Excel (Power Query, pivot tables, formulas, entry rules) and Word (track changes).</dd></div>
-        <div class="sheet"><dt>Each sample shows</dt><dd>The material received, the finished result, and the file to open and check.</dd></div>
+  <section class="page-head">
+    <div class="wrap head-grid">
+      <div>
+        <h1>NGO work samples</h1>
+        <p class="sub">Routine data and office tasks from a humanitarian health programme, done on a fictional project. Open a sample to see the material received, the finished result and the file.</p>
+      </div>
+      <figure class="art" aria-hidden="true">
+        <Fragment set:html={warehouse} />
+      </figure>
+      <dl class="facts-row glance">
+        <div><dt>The project</dt><dd>Nabd Mobile Health, a fictional organisation running mobile clinics in Deir al-Balah and Khan Younis</dd></div>
+        <div><dt>The data</dt><dd>Invented. No real patients, staff or suppliers</dd></div>
+        <div><dt>Tools</dt><dd>Excel (Power Query, pivot tables, formulas, entry rules) and Word (track changes)</dd></div>
       </dl>
     </div>
   </section>
@@ -57,25 +61,13 @@ const filters = [
       <p class="filter-status" aria-live="polite" data-status></p>
     </div>
 
-    <nav class="index no-print" aria-label="Samples on this page">
-      <ol>
-        {
-          samples.map((s) => (
-            <li data-tags={tagMap[s.id]}>
-              <a class="lift" href={`#${s.id}`}>
-                <span class="capsule plain">{s.tool}</span>
-                <span class="ix-title">{s.title}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-    </nav>
+    <div class="samples">
 
     {
       w && (
-        <article class="sample" aria-labelledby="weekly">
+        <details class="fold sample" aria-labelledby="weekly">
           <SampleHead id="weekly" />
+          <div class="fold-body s-body">
           <figure class="exhibit sheet">
             <figcaption>
               <span class="fc-title">The same records, before and after</span>
@@ -161,14 +153,16 @@ const filters = [
             caption="Power Query in Excel. The list on the right is every cleaning step, saved in order, so the same cleaning runs again on new files."
           />
           <Files items={w.downloads} />
-        </article>
+        </div>
+        </details>
       )
     }
 
     {
       m && (
-        <article class="sample" aria-labelledby="monthly">
+        <details class="fold sample" aria-labelledby="monthly">
           <SampleHead id="monthly" />
+          <div class="fold-body s-body">
           <figure class="exhibit sheet">
             <figcaption>
               <span class="fc-title">Consultations in {m.month}</span>
@@ -243,14 +237,16 @@ const filters = [
             caption="The formula summary in Excel. The selected cell counts one site, one sex and one month straight from the register."
           />
           <Files items={m.downloads} />
-        </article>
+        </div>
+        </details>
       )
     }
 
     {
       p && (
-        <article class="sample" aria-labelledby="procurement">
+        <details class="fold sample" aria-labelledby="procurement">
           <SampleHead id="procurement" />
+          <div class="fold-body s-body">
           <figure class="exhibit sheet">
             <figcaption>
               <span class="fc-title">Three quotes for 200 boxes of paracetamol</span>
@@ -340,14 +336,16 @@ const filters = [
             caption="The completed bid analysis sheet."
           />
           <Files items={p.downloads} />
-        </article>
+        </div>
+        </details>
       )
     }
 
     {
       f && (
-        <article class="sample" aria-labelledby="filing">
+        <details class="fold sample" aria-labelledby="filing">
           <SampleHead id="filing" />
+          <div class="fold-body s-body">
           <figure class="exhibit sheet">
             <figcaption>
               <span class="fc-title">The shared folder, before and after</span>
@@ -390,14 +388,16 @@ const filters = [
               </li>
             </ul>
           </div>
-        </article>
+        </div>
+        </details>
       )
     }
 
     {
       e && (
-        <article class="sample" aria-labelledby="email">
+        <details class="fold sample" aria-labelledby="email">
           <SampleHead id="email" />
+          <div class="fold-body s-body">
           <figure class="exhibit sheet">
             <figcaption>
               <span class="fc-title">A donor update, before and after review</span>
@@ -437,14 +437,16 @@ const filters = [
               a date format and a few typing mistakes left after the review.
             </p>
           </div>
-        </article>
+        </div>
+        </details>
       )
     }
 
     {
       b && (
-        <article class="sample" aria-labelledby="budget">
+        <details class="fold sample" aria-labelledby="budget">
           <SampleHead id="budget" />
+          <div class="fold-body s-body">
           <figure class="exhibit sheet">
             <figcaption>
               <span class="fc-title">Budget against spending, {b.month}</span>
@@ -504,14 +506,16 @@ const filters = [
             </p>
           </div>
           <Files items={b.downloads} />
-        </article>
+        </div>
+        </details>
       )
     }
 
     {
       r && (
-        <article class="sample" aria-labelledby="register">
+        <details class="fold sample" aria-labelledby="register">
           <SampleHead id="register" />
+          <div class="fold-body s-body">
           <figure class="exhibit sheet">
             <figcaption>
               <span class="fc-title">What the register tells the person typing</span>
@@ -553,14 +557,16 @@ const filters = [
             caption="Wrong entries typed in on purpose to test the rules: a bad ID, a date outside the period, a site in the wrong governorate, and one patient entered twice (DUP). The ID rule was tightened to 9 digits after this test."
           />
           <Files items={r.downloads} />
-        </article>
+        </div>
+        </details>
       )
     }
 
     {
       l && (
-        <article class="sample" aria-labelledby="letter">
+        <details class="fold sample" aria-labelledby="letter">
           <SampleHead id="letter" />
+          <div class="fold-body s-body">
           <figure class="exhibit sheet">
             <figcaption>
               <span class="fc-title">The same letter in English and Arabic</span>
@@ -594,10 +600,12 @@ const filters = [
             <p class="made-note">An AI assistant proofread the final text in both languages.</p>
           </div>
           <Files items={l.downloads} />
-        </article>
+        </div>
+        </details>
       )
     }
 
+    </div>
     <p class="back"><a href={url('')}>Back to profile</a></p>
   </div>
 </Base>
@@ -609,8 +617,8 @@ const filters = [
     const map: Record<string, string> = JSON.parse(bar.dataset.map ?? '{}');
     const chips = [...bar.querySelectorAll<HTMLButtonElement>('.chip')];
     const status = bar.querySelector<HTMLElement>('[data-status]')!;
-    const cards = [...document.querySelectorAll<HTMLElement>('.index li[data-tags]')];
-    const articles = [...document.querySelectorAll<HTMLElement>('article.sample')];
+    const cards: HTMLElement[] = [];
+    const articles = [...document.querySelectorAll<HTMLElement>('details.sample')];
     const apply = (tag: string) => {
       const keep = (id: string) => tag === 'all' || (map[id] ?? '').split(' ').includes(tag);
       let shown = 0;
@@ -668,50 +676,45 @@ const filters = [
 </script>
 
 <style>
-  .head {
-    padding-block: clamp(2.25rem, 5vw, 3.75rem) 1.5rem;
-  }
-  h1 {
-    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    margin-top: 1rem;
-  }
-  .sub {
-    font-size: 1.2rem;
-    color: var(--teal-ink);
-    font-weight: 600;
-    margin: 0.8rem 0 0;
+  .head-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 19rem);
+    gap: 0 clamp(2rem, 6vw, 5rem);
+    align-items: center;
   }
   .glance {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.8rem;
-    margin: 2rem 0 0;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .glance div {
-    padding: 0.9rem 1.1rem 1rem;
+  .glance > div + div {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--line);
   }
-  .glance dt {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--ink-3);
+  /* The picture takes the page's own palette in both themes. */
+  .art {
+    margin: 0;
+    --illos-ground: var(--bg);
+    --illos-ink: var(--ink-3);
+    --illos-ramp-1: var(--green);
+    --illos-ramp-2: color-mix(in oklch, var(--green) 70%, var(--bg));
+    --illos-ramp-3: color-mix(in oklch, var(--green) 42%, var(--bg));
+    --illos-ramp-4: color-mix(in oklch, var(--green) 18%, var(--bg));
   }
-  .glance dd {
-    margin: 0.15rem 0 0;
-    font-weight: 500;
-    color: var(--heading);
-    line-height: 1.4;
+  .art :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
-  /* filter chips */
+  /* filter: plain text tabs */
   .filter {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem 0.9rem;
-    margin-top: 1.75rem;
+    align-items: baseline;
+    gap: 0.4rem 1.25rem;
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--heading);
   }
   .filter[hidden] {
     display: none;
@@ -719,76 +722,48 @@ const filters = [
   .filter-label {
     font-weight: 600;
     color: var(--ink-3);
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
   .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.25rem 1.25rem;
   }
   .chip {
     font: inherit;
-    font-weight: 600;
-    font-size: 0.95rem;
-    padding: 0.4rem 0.95rem;
-    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.97rem;
+    padding: 0.2rem 0;
     border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
     cursor: pointer;
-    background: var(--surface);
     color: var(--ink-2);
-    box-shadow: inset 0 0 0 1.5px var(--line-strong);
   }
   .chip:hover {
-    color: var(--teal-ink);
-    box-shadow: inset 0 0 0 1.5px var(--teal);
+    color: var(--heading);
+    border-bottom-color: var(--line-strong);
   }
   .chip[aria-pressed='true'] {
-    background: var(--teal);
-    color: var(--on-teal);
-    box-shadow: none;
+    color: var(--heading);
+    font-weight: 600;
+    border-bottom-color: var(--green);
   }
   .chip-n {
     font-variant-numeric: tabular-nums;
-    opacity: 0.7;
+    color: var(--ink-3);
     margin-left: 0.15rem;
   }
   .filter-status {
-    margin: 0;
+    margin: 0 0 0 auto;
     font-size: 0.92rem;
     color: var(--ink-3);
   }
-  .index li[hidden],
   .sample[hidden] {
     display: none;
   }
-
-  /* contents: one card per sample, tool in a capsule */
-  .index ol {
-    list-style: none;
-    margin: 1rem 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
-    gap: 0.6rem;
-  }
-  .index a {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.45rem;
-    height: 100%;
-    padding: 0.85rem 1rem 0.95rem;
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--heading);
-    font-weight: 600;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-
-  .sample {
-    margin-top: clamp(3.5rem, 8vw, 5rem);
+  .s-body {
+    padding-bottom: 2.5rem;
   }
 
   /* exhibit: a rounded panel with a captioned frame */
@@ -1162,16 +1137,23 @@ const filters = [
   }
 
   @media (max-width: 960px) {
-    .glance {
-      grid-template-columns: 1fr 1fr;
-    }
     .pair {
       grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (max-width: 640px) {
+    .head-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .art {
+      display: none;
+    }
     .glance {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .glance > div + div {
+      padding-left: 0;
+      border-left: 0;
     }
     .exhibit {
       padding: 0.95rem 0.85rem 1rem;

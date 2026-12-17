@@ -1,96 +1,90 @@
-@import '@fontsource-variable/figtree/wght.css';
+@import '@fontsource-variable/public-sans/wght.css';
 
-/* Morning clinic (light) and night shift (dark). Teal = care and action, coral = people and the heartbeat,
-   sun = the highlighter on corrected data, ink-grey = "before". */
+/* A health-programme report: white paper and ink, one accent (ward green) for actions, open states and figures,
+   yellow only on corrected data, slate as the second data series. Square corners, hairlines, no shadows. */
 :root {
-  --bg: oklch(98.3% 0.009 195);
-  --bg-deep: oklch(95.6% 0.016 190);
+  --bg: oklch(99.3% 0.0015 247);
+  --bg-deep: oklch(96.8% 0.004 247);
   --surface: oklch(100% 0 0);
-  --surface-2: oklch(96.4% 0.017 188);
-  --line: oklch(90% 0.018 205);
-  --line-strong: oklch(80% 0.025 210);
+  --surface-2: oklch(96.6% 0.005 247);
+  --line: oklch(89.5% 0.007 250);
+  --line-strong: oklch(70% 0.012 252);
 
-  --ink: oklch(25% 0.035 235);
-  --ink-2: oklch(39% 0.03 232);
-  --ink-3: oklch(48% 0.025 230);
-  --heading: oklch(23% 0.045 238);
+  --ink: oklch(25% 0.018 256);
+  --ink-2: oklch(37% 0.016 256);
+  --ink-3: oklch(47% 0.014 256);
+  --heading: oklch(19% 0.02 258);
 
-  --teal: oklch(50% 0.1 192);
-  --teal-edge: oklch(36% 0.08 200);
-  --on-teal: oklch(100% 0 0);
-  --teal-ink: oklch(44% 0.09 196);
-  --teal-soft: oklch(93.5% 0.038 185);
-  --teal-glow: oklch(50% 0.1 192 / 0.18);
+  --green: oklch(43% 0.085 160);
+  --green-hover: oklch(36% 0.075 160);
+  --green-ink: oklch(39% 0.08 160);
+  --green-soft: oklch(95.6% 0.022 160);
+  --on-green: oklch(100% 0 0);
 
-  --coral: oklch(66% 0.165 31);
-  --coral-ink: oklch(51% 0.16 32);
-  --coral-soft: oklch(94.5% 0.035 35);
+  --slate: oklch(52% 0.075 252);
+  --slate-ink: oklch(43% 0.07 252);
+  --slate-soft: oklch(95.4% 0.014 252);
 
-  --sun: oklch(89% 0.14 93);
-  --sun-soft: oklch(96% 0.06 95);
-
-  --was-bg: oklch(94% 0.03 35);
+  --was-bg: oklch(94.5% 0.028 35);
   --was-line: oklch(55% 0.13 32);
-  --now-bg: oklch(90.5% 0.13 95);
-  --now-ink: oklch(25% 0.04 235);
-  --before: oklch(72% 0.02 230);
+  --now-bg: oklch(91% 0.12 95);
+  --now-ink: oklch(24% 0.03 256);
+  --before: oklch(74% 0.012 252);
 
-  --shadow-hue: 220 40% 25%;
-  --shadow-sm: 0 1px 2px hsl(var(--shadow-hue) / 0.06), 0 2px 6px hsl(var(--shadow-hue) / 0.05);
-  --shadow: 0 1px 2px hsl(var(--shadow-hue) / 0.05), 0 6px 16px -4px hsl(var(--shadow-hue) / 0.1), 0 18px 40px -12px hsl(var(--shadow-hue) / 0.12);
-  --shadow-lift: 0 2px 4px hsl(var(--shadow-hue) / 0.06), 0 12px 24px -6px hsl(var(--shadow-hue) / 0.14), 0 28px 56px -16px hsl(var(--shadow-hue) / 0.18);
+  /* Older names, kept so every page reads the same palette. */
+  --teal: var(--green);
+  --teal-edge: var(--green-hover);
+  --teal-ink: var(--green-ink);
+  --teal-soft: var(--green-soft);
+  --on-teal: var(--on-green);
+  --coral: var(--slate);
+  --coral-ink: var(--slate-ink);
+  --coral-soft: var(--slate-soft);
+  --sun: var(--now-bg);
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-lift: none;
 
-  --font: 'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif;
+  --font: 'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif;
 
-  --radius: 1.25rem;
-  --radius-sm: 0.75rem;
+  --radius: 0;
+  --radius-sm: 0;
   --wrap: 72rem;
-  --gutter: clamp(1rem, 4.5vw, 2.5rem);
-
-  /* A spring: overshoots a little and settles. Used for lift and press only. */
-  --spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
+  --gutter: clamp(1.1rem, 4.5vw, 2.5rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   color-scheme: light;
+  interpolate-size: allow-keywords;
 }
 
 :root[data-theme='dark'] {
-  --bg: oklch(18.5% 0.03 232);
-  --bg-deep: oklch(16% 0.028 234);
-  --surface: oklch(22.5% 0.032 230);
-  --surface-2: oklch(26% 0.036 226);
-  --line: oklch(32% 0.035 226);
-  --line-strong: oklch(42% 0.035 222);
+  --bg: oklch(18% 0.016 256);
+  --bg-deep: oklch(15.8% 0.014 256);
+  --surface: oklch(20.8% 0.017 256);
+  --surface-2: oklch(23.8% 0.019 256);
+  --line: oklch(31.5% 0.02 256);
+  --line-strong: oklch(50% 0.022 256);
 
-  --ink: oklch(94.5% 0.012 200);
-  --ink-2: oklch(84% 0.02 208);
-  --ink-3: oklch(74% 0.025 214);
-  --heading: oklch(97.5% 0.01 195);
+  --ink: oklch(92.5% 0.008 250);
+  --ink-2: oklch(83% 0.012 250);
+  --ink-3: oklch(72% 0.014 250);
+  --heading: oklch(97.5% 0.005 250);
 
-  --teal: oklch(79% 0.12 180);
-  --teal-edge: oklch(55% 0.1 188);
-  --on-teal: oklch(19% 0.035 230);
-  --teal-ink: oklch(83% 0.11 180);
-  --teal-soft: oklch(29% 0.05 192);
-  --teal-glow: oklch(79% 0.12 180 / 0.16);
+  --green: oklch(78% 0.11 162);
+  --green-hover: oklch(84% 0.1 162);
+  --green-ink: oklch(81% 0.1 162);
+  --green-soft: oklch(26.5% 0.04 162);
+  --on-green: oklch(17% 0.02 256);
 
-  --coral: oklch(74% 0.15 32);
-  --coral-ink: oklch(80% 0.12 35);
-  --coral-soft: oklch(29% 0.05 30);
-
-  --sun: oklch(87% 0.14 93);
-  --sun-soft: oklch(30% 0.05 95);
+  --slate: oklch(74% 0.08 252);
+  --slate-ink: oklch(80% 0.07 252);
+  --slate-soft: oklch(27% 0.03 252);
 
   --was-bg: oklch(31% 0.055 30);
   --was-line: oklch(76% 0.12 35);
-  --now-bg: oklch(86% 0.14 93);
-  --now-ink: oklch(20% 0.04 235);
-  --before: oklch(48% 0.03 225);
-
-  --shadow-hue: 230 60% 4%;
-  --shadow-sm: 0 1px 2px hsl(var(--shadow-hue) / 0.3);
-  --shadow: 0 1px 2px hsl(var(--shadow-hue) / 0.3), 0 10px 28px -8px hsl(var(--shadow-hue) / 0.5);
-  --shadow-lift: 0 2px 4px hsl(var(--shadow-hue) / 0.35), 0 18px 40px -10px hsl(var(--shadow-hue) / 0.6);
+  --now-bg: oklch(86% 0.13 93);
+  --now-ink: oklch(20% 0.03 256);
+  --before: oklch(47% 0.02 252);
 
   color-scheme: dark;
 }
@@ -103,12 +97,12 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 5rem;
   scrollbar-color: var(--line-strong) var(--bg);
-  accent-color: var(--teal);
+  accent-color: var(--green);
+  caret-color: var(--green);
 }
 
-/* Stops tilted decoration from making phones scroll sideways. Clip, not hidden, so sticky parts still work. */
 main {
   overflow-x: clip;
 }
@@ -119,14 +113,14 @@ body {
   color: var(--ink);
   font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--teal);
-  color: var(--on-teal);
+  background: var(--green);
+  color: var(--on-green);
 }
 
 img {
@@ -135,28 +129,27 @@ img {
 }
 
 a {
-  color: var(--teal-ink);
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.22em;
-  text-decoration-color: color-mix(in oklch, currentColor 45%, transparent);
+  color: var(--green-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklch, currentColor 50%, transparent);
 }
 a:hover {
   text-decoration-color: currentColor;
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--teal);
+  outline: 2px solid var(--green);
   outline-offset: 3px;
-  border-radius: 0.35rem;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
   margin: 0;
   text-wrap: balance;
   color: var(--heading);
@@ -168,7 +161,7 @@ p {
 }
 
 strong {
-  font-weight: 600;
+  font-weight: 650;
   color: var(--heading);
 }
 
@@ -178,7 +171,16 @@ strong {
   padding-inline: var(--gutter);
 }
 
-/* Figures line up in columns; kept off running text, where tabular spacing looks uneven. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Figures line up in columns; kept off running text. */
 table,
 .frame,
 .tnum {
@@ -191,31 +193,14 @@ table,
   color: var(--ink-3);
 }
 
-/* A panel: a rounded white sheet with a soft shadow. */
+/* A figure frame: a hairline box, square, as figures sit in a printed report. */
 .sheet {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
 }
 
-/* Page sections */
-.section-title {
-  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
-  max-width: 30ch;
-}
-
-/* Prose measure */
 .prose {
   max-width: 68ch;
-}
-.prose h2 {
-  font-size: clamp(1.5rem, 2.8vw, 2rem);
-  margin: 3rem 0 0.8rem;
-}
-.prose h3 {
-  font-size: 1.25rem;
-  margin: 1.8rem 0 0.4rem;
 }
 .prose ul,
 .prose ol {
@@ -226,19 +211,56 @@ table,
   margin-bottom: 0.45rem;
 }
 .prose li::marker {
-  color: var(--teal);
+  color: var(--ink-3);
+}
+
+/* ---------- Inner page heading ---------- */
+.page-head {
+  padding-block: clamp(2.25rem, 5vw, 3.5rem) clamp(1.5rem, 3vw, 2.25rem);
+}
+.page-head h1 {
+  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  max-width: 24ch;
+}
+.page-head .sub {
+  margin: 0.85rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+
+/* A row of key facts: label over value, hairlines between, no boxes. */
+.facts-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  margin: 1.75rem 0 0;
+  border-top: 1px solid var(--line);
+}
+.facts-row > div {
+  padding: 0.8rem 1.25rem 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.facts-row dt {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.facts-row dd {
+  margin: 0.15rem 0 0;
+  color: var(--heading);
+  line-height: 1.45;
 }
 
 /* ---------- Buttons ---------- */
-/* Primary: a keycap on a darker edge. It lifts on hover and presses down on click (motion 2). */
 .btn {
-  --lift: 4px;
-  position: relative;
   display: inline-flex;
-  min-height: 2.9rem;
+  min-height: 2.75rem;
   padding: 0;
   border: 0;
-  border-radius: 999px;
   font-family: var(--font);
   font-weight: 600;
   font-size: 1rem;
@@ -253,110 +275,181 @@ table,
   justify-content: center;
   gap: 0.55rem;
   width: 100%;
-  padding: 0.65rem 1.35rem;
-  border-radius: inherit;
-  transition: transform 0.6s var(--spring);
+  padding: 0.6rem 1.15rem;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
 }
 .btn svg {
   width: 1rem;
   height: 1rem;
   flex: none;
 }
-.btn.primary {
-  background: var(--teal-edge);
-  margin-bottom: var(--lift);
-}
 .btn.primary > span {
-  background: var(--teal);
-  color: var(--on-teal);
-  transform: translateY(calc(var(--lift) * -1));
+  background: var(--green);
+  color: var(--on-green);
+  border: 1px solid var(--green);
 }
 .btn.primary:hover > span {
-  transform: translateY(calc(var(--lift) * -1.6));
+  background: var(--green-hover);
+  border-color: var(--green-hover);
 }
-.btn.primary:active > span {
-  transform: translateY(-1px);
-  transition-duration: 0.08s;
-}
-/* Secondary: a pill outline that rises a little. */
 .btn.ghost > span {
   color: var(--heading);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1.5px var(--line-strong);
-  transition:
-    transform 0.6s var(--spring),
-    box-shadow 0.2s;
+  border: 1px solid var(--line-strong);
 }
 .btn.ghost:hover > span {
-  transform: translateY(-2px);
-  box-shadow: inset 0 0 0 1.5px var(--teal), var(--shadow);
-}
-.btn.ghost:active > span {
-  transform: translateY(0);
-  transition-duration: 0.08s;
+  border-color: var(--heading);
 }
 .btn:focus-visible {
   outline: none;
 }
 .btn:focus-visible > span {
-  outline: 2.5px solid var(--teal);
+  outline: 2px solid var(--green);
   outline-offset: 3px;
 }
 
-/* Arrows lean the way they point. */
+/* A text link with an arrow. */
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.go:hover {
+  text-decoration: underline;
+}
+.go svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+}
+
+/* Motion 2: arrows lean the way they point. */
 .btn svg,
-.nudge svg {
-  transition: transform 0.45s var(--spring);
+.nudge svg,
+.go svg {
+  transition: transform 0.3s var(--ease-out);
 }
 .btn:hover svg.to-right,
 .nudge:hover svg.to-right,
+.go:hover svg.to-right,
 .nudge:focus-visible svg.to-right {
   transform: translateX(3px);
 }
 .btn:hover svg.to-down,
 .nudge:hover svg.to-down,
+.go:hover svg.to-down,
 .nudge:focus-visible svg.to-down {
   transform: translateY(2px);
 }
 
-/* A link card lifts on hover (motion 2). */
 .lift {
-  transition:
-    transform 0.6s var(--spring),
-    box-shadow 0.3s var(--ease-out),
-    border-color 0.2s;
+  transition: border-color 0.15s;
 }
 .lift:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lift);
-  border-color: color-mix(in oklch, var(--teal) 40%, var(--line));
-}
-.lift:active {
-  transform: translateY(-1px);
-  transition-duration: 0.1s;
+  border-color: var(--line-strong);
 }
 
-/* A capsule: tool names and small status labels. */
+/* A small label: tool names, notices. Text only, no pill. */
 .capsule {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.2rem 0.7rem;
-  border-radius: 999px;
-  background: var(--teal-soft);
-  color: var(--teal-ink);
-  font-size: 0.82rem;
+  display: inline;
+  color: var(--ink-3);
+  font-size: 0.84rem;
   font-weight: 600;
   line-height: 1.5;
-  white-space: nowrap;
 }
 .capsule.coral {
-  background: var(--coral-soft);
-  color: var(--coral-ink);
+  color: var(--slate-ink);
 }
 .capsule.plain {
-  background: var(--surface-2);
-  color: var(--ink-2);
+  color: var(--ink-3);
+}
+
+/* ---------- Folds: a heading row that opens to its detail (motion 1) ---------- */
+details.fold {
+  border-bottom: 1px solid var(--line);
+}
+details.fold > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.25rem 1.25rem;
+  padding: 1rem 0 1.05rem;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+details.fold > summary::-webkit-details-marker {
+  display: none;
+}
+details.fold > summary:focus-visible {
+  outline-offset: 2px;
+}
+details.fold > summary:hover .fold-title {
+  color: var(--green-ink);
+}
+.fold-title {
+  font-weight: 650;
+  color: var(--heading);
+  transition: color 0.15s;
+}
+/* The plus becomes a minus when open. */
+.pm {
+  position: relative;
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.1rem;
+  border: 1px solid var(--line-strong);
+  color: var(--heading);
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+.pm::before,
+.pm::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.7rem;
+  height: 1.5px;
+  background: currentColor;
+  translate: -50% -50%;
+  transition: rotate 0.3s var(--ease-out);
+}
+.pm::after {
+  rotate: 90deg;
+}
+details.fold[open] > summary .pm::after {
+  rotate: 0deg;
+}
+details.fold > summary:hover .pm {
+  border-color: var(--heading);
+}
+details.fold[open] > summary .pm {
+  background: var(--heading);
+  border-color: var(--heading);
+  color: var(--bg);
+}
+details.fold::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  opacity: 0;
+  transition:
+    block-size 0.38s var(--ease-out),
+    opacity 0.3s var(--ease-out),
+    content-visibility 0.38s allow-discrete;
+}
+details.fold[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+.fold-body {
+  padding: 0 0 1.5rem;
 }
 
 /* ---------- Data tables ---------- */
@@ -374,11 +467,11 @@ table.data th {
   font-size: 0.84rem;
   color: var(--ink-3);
   padding: 0.55rem 1rem 0.55rem 0;
-  border-bottom: 1.5px solid var(--line-strong);
+  border-bottom: 1px solid var(--heading);
   vertical-align: bottom;
 }
 table.data td {
-  padding: 0.75rem 1rem 0.75rem 0;
+  padding: 0.7rem 1rem 0.7rem 0;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
@@ -390,9 +483,8 @@ table.data th.num {
 /* The two marks on corrected data. Each also differs in weight or underline, so they survive greyscale printing. */
 .was,
 .now {
-  padding: 0.08rem 0.32rem;
-  margin-inline: -0.32rem;
-  border-radius: 0.3rem;
+  padding: 0.08rem 0.3rem;
+  margin-inline: -0.3rem;
   white-space: pre-wrap;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
@@ -412,21 +504,22 @@ td .now {
   font-weight: 600;
 }
 
-/* ---------- Standard sections: heading beside content on wide screens ---------- */
-/* One heading per section, in the plain words recruiters and CV parsers look for. */
+/* ---------- Sections: a ruled heading beside its content on wide screens ---------- */
 .sec {
-  padding-block: clamp(2.25rem, 5vw, 3.5rem);
+  padding-block: clamp(2.5rem, 6vw, 4.25rem) 0;
 }
 .sec-grid {
   display: grid;
-  grid-template-columns: 13rem minmax(0, 1fr);
+  grid-template-columns: 14rem minmax(0, 1fr);
   gap: 1rem clamp(2rem, 5vw, 4rem);
+  padding-top: 1.1rem;
+  /* The rule spans the text column, not the page margins. */
+  background: linear-gradient(var(--heading), var(--heading)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 2px no-repeat;
 }
 .sec-head {
-  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  font-size: 1.3rem;
+  font-weight: 650;
   align-self: start;
-  position: sticky;
-  top: 5.5rem;
   scroll-margin-top: 6rem;
 }
 .sec-body {
@@ -436,38 +529,37 @@ td .now {
   .sec-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .sec-head {
-    position: static;
-  }
 }
 
-/* ---------- Reduced motion: everything is simply in place ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
+  *::after,
+  details.fold::details-content {
     animation: none !important;
     transition: none !important;
   }
 }
 
-/* ---------- Print: always the light palette, no chrome ---------- */
+/* ---------- Print: always the light palette, no chrome, every fold open ---------- */
 @media print {
   :root,
   :root[data-theme='dark'] {
     --bg: #fff;
     --surface: #fff;
-    --surface-2: #f3f6f7;
-    --line: #d5dde2;
-    --line-strong: #9fb0ba;
-    --ink: #17222c;
-    --ink-2: #33414d;
-    --ink-3: #4f5d68;
-    --heading: #111c26;
-    --teal-ink: #17222c;
+    --surface-2: #f3f5f7;
+    --line: #d5dbe1;
+    --line-strong: #9aa6b2;
+    --ink: #17202a;
+    --ink-2: #333e4a;
+    --ink-3: #4e5965;
+    --heading: #10181f;
+    --green: #1d5f45;
+    --green-ink: #17202a;
+    --slate-ink: #17202a;
     --was-bg: #f6e9e5;
     --now-bg: #f6ebb4;
-    --now-ink: #17222c;
+    --now-ink: #17202a;
     color-scheme: light;
   }
   @page {
@@ -486,18 +578,17 @@ td .now {
     word-spacing: 0.06em !important;
     font-kerning: none;
   }
-  .no-print {
+  .no-print,
+  .pm {
     display: none !important;
   }
   a {
     color: inherit;
     text-decoration: none;
   }
-  .sheet {
-    border: 0;
-    box-shadow: none;
-  }
-  .sec-head {
-    position: static;
+  details.fold::details-content {
+    block-size: auto;
+    opacity: 1;
+    content-visibility: visible;
   }
 }
