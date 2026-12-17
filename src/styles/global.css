@@ -1,35 +1,49 @@
-@import '@fontsource-variable/public-sans/wght.css';
+@import '@fontsource/courier-prime/400.css';
+@import '@fontsource/courier-prime/700.css';
+@import '@fontsource-variable/literata/wght.css';
+@import '@fontsource-variable/literata/wght-italic.css';
+@import '@fontsource/just-another-hand/400.css';
 
-/* A health-programme report: white paper and ink, one accent (ward green) for actions, open states and figures,
-   yellow only on corrected data, slate as the second data series. Square corners, hairlines, no shadows. */
+/* A research card file: ruled white card stock, a red line under every heading, typewriter ink for headings,
+   labels and figures, a book face for reading, pencil for short filing notes, manila tabs for the menu.
+   Colour always means one thing: blue is the paper's ruling, red starts a heading, pencil grey is a note,
+   manila is filing, yellow marks corrected data. */
 :root {
-  --bg: oklch(99.3% 0.0015 247);
-  --bg-deep: oklch(96.8% 0.004 247);
-  --surface: oklch(100% 0 0);
-  --surface-2: oklch(96.6% 0.005 247);
-  --line: oklch(89.5% 0.007 250);
-  --line-strong: oklch(70% 0.012 252);
+  --bg: oklch(98.9% 0.0035 95);
+  --bg-deep: oklch(95.4% 0.008 88);
+  --surface: oklch(99.7% 0.0015 95);
+  --surface-2: oklch(95.6% 0.006 90);
+  --line: oklch(84.5% 0.045 248);
+  --line-soft: oklch(89.5% 0.035 248);
+  --line-strong: oklch(60% 0.07 250);
 
-  --ink: oklch(25% 0.018 256);
-  --ink-2: oklch(37% 0.016 256);
-  --ink-3: oklch(47% 0.014 256);
-  --heading: oklch(19% 0.02 258);
+  --ink: oklch(27% 0.008 260);
+  --ink-2: oklch(37% 0.008 260);
+  --ink-3: oklch(46% 0.006 260);
+  --heading: oklch(21% 0.01 260);
 
-  --green: oklch(43% 0.085 160);
-  --green-hover: oklch(36% 0.075 160);
-  --green-ink: oklch(39% 0.08 160);
-  --green-soft: oklch(95.6% 0.022 160);
-  --on-green: oklch(100% 0 0);
+  --red: oklch(55% 0.165 28);
+  --manila: oklch(87.5% 0.062 84);
+  --manila-edge: oklch(73% 0.075 78);
+  --manila-ink: oklch(33% 0.04 70);
 
-  --slate: oklch(52% 0.075 252);
-  --slate-ink: oklch(43% 0.07 252);
-  --slate-soft: oklch(95.4% 0.014 252);
+  /* Actions are typed in ink. */
+  --green: oklch(24% 0.01 260);
+  --green-hover: oklch(36% 0.012 260);
+  --green-ink: oklch(24% 0.01 260);
+  --green-soft: oklch(94.5% 0.03 85);
+  --on-green: oklch(98.9% 0.0035 95);
 
-  --was-bg: oklch(94.5% 0.028 35);
-  --was-line: oklch(55% 0.13 32);
-  --now-bg: oklch(91% 0.12 95);
-  --now-ink: oklch(24% 0.03 256);
-  --before: oklch(74% 0.012 252);
+  /* The second data series and the AI-assisted mark: manila ochre. */
+  --slate: oklch(62% 0.1 72);
+  --slate-ink: oklch(44% 0.08 66);
+  --slate-soft: oklch(95% 0.03 82);
+
+  --was-bg: oklch(94% 0.03 35);
+  --was-line: oklch(55% 0.14 30);
+  --now-bg: oklch(91% 0.13 98);
+  --now-ink: oklch(24% 0.02 260);
+  --before: oklch(76% 0.02 250);
 
   /* Older names, kept so every page reads the same palette. */
   --teal: var(--green);
@@ -45,7 +59,13 @@
   --shadow: none;
   --shadow-lift: none;
 
-  --font: 'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+  --font: 'Literata Variable', Literata, Georgia, serif;
+  --type: 'Courier Prime', 'Courier New', Courier, monospace;
+  --hand: 'Just Another Hand', 'Segoe Print', cursive;
+
+  /* One line of ruled paper. */
+  --lh: 1.75rem;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .3 0 0 0 0 .26 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   --radius: 0;
   --radius-sm: 0;
@@ -57,34 +77,43 @@
   interpolate-size: allow-keywords;
 }
 
+/* Night: the same card under a desk lamp. */
 :root[data-theme='dark'] {
-  --bg: oklch(18% 0.016 256);
-  --bg-deep: oklch(15.8% 0.014 256);
-  --surface: oklch(20.8% 0.017 256);
-  --surface-2: oklch(23.8% 0.019 256);
-  --line: oklch(31.5% 0.02 256);
-  --line-strong: oklch(50% 0.022 256);
+  --bg: oklch(20.5% 0.006 80);
+  --bg-deep: oklch(17.5% 0.006 80);
+  --surface: oklch(23% 0.007 80);
+  --surface-2: oklch(25.5% 0.008 80);
+  --line: oklch(39% 0.045 250);
+  --line-soft: oklch(33% 0.035 250);
+  --line-strong: oklch(62% 0.06 250);
 
-  --ink: oklch(92.5% 0.008 250);
-  --ink-2: oklch(83% 0.012 250);
-  --ink-3: oklch(72% 0.014 250);
-  --heading: oklch(97.5% 0.005 250);
+  --ink: oklch(91% 0.008 90);
+  --ink-2: oklch(82% 0.008 90);
+  --ink-3: oklch(72% 0.008 90);
+  --heading: oklch(96.5% 0.006 90);
 
-  --green: oklch(78% 0.11 162);
-  --green-hover: oklch(84% 0.1 162);
-  --green-ink: oklch(81% 0.1 162);
-  --green-soft: oklch(26.5% 0.04 162);
-  --on-green: oklch(17% 0.02 256);
+  --red: oklch(69% 0.15 30);
+  --manila: oklch(37% 0.045 80);
+  --manila-edge: oklch(50% 0.06 78);
+  --manila-ink: oklch(90% 0.03 85);
 
-  --slate: oklch(74% 0.08 252);
-  --slate-ink: oklch(80% 0.07 252);
-  --slate-soft: oklch(27% 0.03 252);
+  --green: oklch(94% 0.006 90);
+  --green-hover: oklch(84% 0.008 90);
+  --green-ink: oklch(95% 0.006 90);
+  --green-soft: oklch(28% 0.025 80);
+  --on-green: oklch(19% 0.006 80);
 
-  --was-bg: oklch(31% 0.055 30);
+  --slate: oklch(76% 0.1 78);
+  --slate-ink: oklch(82% 0.08 80);
+  --slate-soft: oklch(28% 0.03 78);
+
+  --was-bg: oklch(32% 0.055 30);
   --was-line: oklch(76% 0.12 35);
-  --now-bg: oklch(86% 0.13 93);
-  --now-ink: oklch(20% 0.03 256);
-  --before: oklch(47% 0.02 252);
+  --now-bg: oklch(86% 0.13 95);
+  --now-ink: oklch(20% 0.02 260);
+  --before: oklch(48% 0.03 250);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .88 0 0 0 0 .8 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   color-scheme: dark;
 }
@@ -98,9 +127,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 5rem;
-  scrollbar-color: var(--line-strong) var(--bg);
-  accent-color: var(--green);
-  caret-color: var(--green);
+  scrollbar-color: var(--manila-edge) var(--bg-deep);
+  accent-color: var(--heading);
+  caret-color: var(--red);
 }
 
 main {
@@ -109,18 +138,19 @@ main {
 
 body {
   margin: 0;
-  background-color: var(--bg);
+  background: var(--grain) var(--bg);
   color: var(--ink);
   font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.65;
+  font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--green);
-  color: var(--on-green);
+  background: var(--now-bg);
+  color: var(--now-ink);
 }
 
 img {
@@ -128,28 +158,31 @@ img {
   display: block;
 }
 
+/* Links are ink, underlined with the paper's blue rule. */
 a {
   color: var(--green-ink);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  text-decoration-color: color-mix(in oklch, currentColor 50%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--line-strong);
 }
 a:hover {
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--red);
 }
 
 :focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--red);
   outline-offset: 3px;
 }
 
+/* Headings are typed. */
 h1,
 h2,
 h3,
 h4 {
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.012em;
+  font-family: var(--type);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
   margin: 0;
   text-wrap: balance;
   color: var(--heading);
@@ -161,7 +194,7 @@ p {
 }
 
 strong {
-  font-weight: 650;
+  font-weight: 640;
   color: var(--heading);
 }
 
@@ -180,6 +213,43 @@ strong {
   white-space: nowrap;
 }
 
+/* ---------- Ruled paper: each line of text sits on a blue rule ---------- */
+.ruled,
+.prose > p,
+.prose li {
+  line-height: var(--lh);
+  background-image: linear-gradient(to top, var(--line-soft) 1px, transparent 1px);
+  background-size: 100% var(--lh);
+  /* Lift each rule from the foot of its line box to just under the baseline. */
+  background-position: 0 calc(-1 * ((var(--lh) - 1em) / 2 + 0.12em));
+  background-origin: content-box;
+}
+.prose > p {
+  margin: 0;
+  padding-bottom: var(--lh);
+}
+.prose > p:last-child {
+  padding-bottom: 0;
+}
+.prose li {
+  margin-bottom: 0 !important;
+}
+
+/* A pencilled filing note: short, never more than a line or two. */
+.pencil {
+  font-family: var(--hand);
+  font-size: 1.65rem;
+  line-height: 1.05;
+  color: var(--ink-3);
+  rotate: -2deg;
+  letter-spacing: 0.01em;
+}
+
+/* Typed labels, as on a printed card form. */
+.typed {
+  font-family: var(--type);
+}
+
 /* Figures line up in columns; kept off running text. */
 table,
 .frame,
@@ -189,6 +259,7 @@ table,
 
 /* A measurement frame: date, window, n. */
 .frame {
+  font-family: var(--type);
   font-size: 0.84rem;
   color: var(--ink-3);
 }
@@ -219,14 +290,15 @@ table,
   padding-block: clamp(2.25rem, 5vw, 3.5rem) clamp(1.5rem, 3vw, 2.25rem);
 }
 .page-head h1 {
-  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
-  font-weight: 650;
-  line-height: 1.08;
-  letter-spacing: -0.022em;
-  max-width: 24ch;
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  line-height: 1.12;
+  max-width: 26ch;
+  padding-bottom: 0.55rem;
+  /* The card's red heading line. */
+  background: linear-gradient(var(--red), var(--red)) 0 100% / min(100%, 34rem) 1.5px no-repeat;
 }
 .page-head .sub {
-  margin: 0.85rem 0 0;
+  margin: 1rem 0 0;
   font-size: 1.15rem;
   line-height: 1.5;
   color: var(--ink-2);
@@ -245,8 +317,11 @@ table,
   border-bottom: 1px solid var(--line);
 }
 .facts-row dt {
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-family: var(--type);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--ink-3);
 }
 .facts-row dd {
@@ -261,8 +336,8 @@ table,
   min-height: 2.75rem;
   padding: 0;
   border: 0;
-  font-family: var(--font);
-  font-weight: 600;
+  font-family: var(--type);
+  font-weight: 700;
   font-size: 1rem;
   text-decoration: none;
   cursor: pointer;
@@ -298,6 +373,7 @@ table,
 .btn.ghost > span {
   color: var(--heading);
   border: 1px solid var(--line-strong);
+  background: var(--bg);
 }
 .btn.ghost:hover > span {
   border-color: var(--heading);
@@ -306,7 +382,7 @@ table,
   outline: none;
 }
 .btn:focus-visible > span {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--red);
   outline-offset: 3px;
 }
 
@@ -315,7 +391,8 @@ table,
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-weight: 600;
+  font-family: var(--type);
+  font-weight: 700;
   text-decoration: none;
 }
 .go:hover {
@@ -357,8 +434,9 @@ table,
 .capsule {
   display: inline;
   color: var(--ink-3);
+  font-family: var(--type);
   font-size: 0.84rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.5;
 }
 .capsule.coral {
@@ -389,10 +467,11 @@ details.fold > summary:focus-visible {
   outline-offset: 2px;
 }
 details.fold > summary:hover .fold-title {
-  color: var(--green-ink);
+  text-decoration: underline 1.5px var(--red);
+  text-underline-offset: 0.22em;
 }
 .fold-title {
-  font-weight: 650;
+  font-weight: 640;
   color: var(--heading);
   transition: color 0.15s;
 }
@@ -404,6 +483,7 @@ details.fold > summary:hover .fold-title {
   height: 1.75rem;
   margin-top: -0.1rem;
   border: 1px solid var(--line-strong);
+  background: var(--bg);
   color: var(--heading);
   transition:
     border-color 0.15s,
@@ -435,18 +515,22 @@ details.fold[open] > summary .pm {
   border-color: var(--heading);
   color: var(--bg);
 }
+/* Signature: the detail slides up out of the file like a card being pulled, onto ruled lines. */
 details.fold::details-content {
   block-size: 0;
   overflow-y: clip;
   opacity: 0;
+  translate: 0 0.6rem;
   transition:
-    block-size 0.38s var(--ease-out),
+    block-size 0.42s var(--ease-out),
     opacity 0.3s var(--ease-out),
-    content-visibility 0.38s allow-discrete;
+    translate 0.42s var(--ease-out),
+    content-visibility 0.42s allow-discrete;
 }
 details.fold[open]::details-content {
   block-size: auto;
   opacity: 1;
+  translate: 0 0;
 }
 .fold-body {
   padding: 0 0 1.5rem;
@@ -463,8 +547,9 @@ table.data {
 }
 table.data th {
   text-align: left;
-  font-weight: 600;
-  font-size: 0.84rem;
+  font-family: var(--type);
+  font-weight: 700;
+  font-size: 0.82rem;
   color: var(--ink-3);
   padding: 0.55rem 1rem 0.55rem 0;
   border-bottom: 1px solid var(--heading);
@@ -513,12 +598,11 @@ td .now {
   grid-template-columns: 14rem minmax(0, 1fr);
   gap: 1rem clamp(2rem, 5vw, 4rem);
   padding-top: 1.1rem;
-  /* The rule spans the text column, not the page margins. */
-  background: linear-gradient(var(--heading), var(--heading)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 2px no-repeat;
+  /* The card's red heading line spans the text column, not the page margins. */
+  background: linear-gradient(var(--red), var(--red)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1.5px no-repeat;
 }
 .sec-head {
-  font-size: 1.3rem;
-  font-weight: 650;
+  font-size: 1.25rem;
   align-self: start;
   scroll-margin-top: 6rem;
 }
@@ -546,7 +630,10 @@ td .now {
   :root,
   :root[data-theme='dark'] {
     --bg: #fff;
+    --bg-deep: #f4f2ec;
     --surface: #fff;
+    --red: #b8402f;
+    --manila: #efe0b5;
     --surface-2: #f3f5f7;
     --line: #d5dbe1;
     --line-strong: #9aa6b2;
@@ -554,9 +641,11 @@ td .now {
     --ink-2: #333e4a;
     --ink-3: #4e5965;
     --heading: #10181f;
-    --green: #1d5f45;
+    --green: #17202a;
     --green-ink: #17202a;
+    --slate: #b07a1e;
     --slate-ink: #17202a;
+    --line-soft: #e3e9f2;
     --was-bg: #f6e9e5;
     --now-bg: #f6ebb4;
     --now-ink: #17202a;
@@ -568,6 +657,11 @@ td .now {
   body {
     background: #fff;
     font-size: 10pt;
+  }
+  .ruled,
+  .prose > p,
+  .prose li {
+    background: none;
   }
   /* keep real word spaces in the PDF text layer for keyword search */
   *,

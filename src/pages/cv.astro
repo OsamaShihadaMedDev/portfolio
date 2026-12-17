@@ -187,8 +187,9 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
     --ink-2: #33414d;
     --ink-3: #4f5d68;
     --heading: #111c26;
-    --teal: oklch(50% 0.1 192);
-    --teal-ink: oklch(44% 0.09 196);
+    --teal: #b8402f;
+    --teal-ink: #33414d;
+    --line-soft: #e3e9f2;
     background: var(--surface);
     color: var(--ink);
     box-shadow: var(--shadow);
@@ -203,7 +204,7 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
     justify-content: space-between;
     gap: 1.5rem;
     padding-bottom: 0.9rem;
-    border-bottom: 3px solid var(--teal);
+    border-bottom: 1.5px solid var(--teal);
     align-items: flex-end;
   }
   h1 {
@@ -255,6 +256,7 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
     align-items: baseline;
   }
   h3 {
+    font-family: var(--font);
     font-size: 0.96rem;
     font-weight: 700;
     color: var(--ink);
@@ -311,7 +313,8 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
       max-width: none;
       margin: 0;
       padding: 10mm 14mm 0;
-      font-size: 9.4pt;
+      font-size: 9pt;
+      line-height: 1.36;
     }
     .cv-head {
       print-color-adjust: exact;

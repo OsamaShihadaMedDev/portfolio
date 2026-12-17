@@ -97,7 +97,7 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
         <h1>{profile.name}</h1>
         <p class="role">{profile.title} · {profile.focus}</p>
         <h2 class="sr-only">Summary</h2>
-        <p class="lead">{profile.forYourTeam[0]}</p>
+        <p class="lead ruled">{profile.forYourTeam[0]}</p>
         <div class="ctas no-print">
           <a class="btn primary" href={url('work/samples/')}>
             <span>
@@ -106,6 +106,7 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
             </span>
           </a>
           <a class="btn ghost" href={url('cv/')}><span>Open CV</span></a>
+          <span class="pencil cta-note" aria-hidden="true">eight tasks, each with its file</span>
         </div>
       </div>
 
@@ -113,6 +114,9 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
         hasPhoto && (
           <figure class="portrait">
             <Photo class="photo" width={640} />
+            <svg class="clip" viewBox="0 0 28 72" aria-hidden="true">
+              <path d="M9 52V14a5 5 0 0 1 10 0v44a8 8 0 0 1-16 0V10a11 11 0 0 1 22 0v40" />
+            </svg>
           </figure>
         )
       }
@@ -130,7 +134,7 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     <div class="wrap sec-grid">
       <h2 id="why" class="sec-head">Why data</h2>
       <div class="sec-body why">
-        {profile.forYourTeam.slice(1).map((p) => <p>{p}</p>)}
+        {profile.forYourTeam.slice(1).map((p) => <p class="ruled">{p}</p>)}
       </div>
     </div>
   </section>
@@ -138,6 +142,7 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
   <section class="sec" aria-labelledby="orgs">
     <div class="wrap sec-grid">
       <h2 id="orgs" class="sec-head">Education, work and certification</h2>
+      <div class="sec-body">
       <ul class="orgs">
         {
           orgs.map((o) => (
@@ -150,12 +155,15 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
           ))
         }
       </ul>
+      <p class="pencil side-note" aria-hidden="true">dates and certificates on the CV</p>
+      </div>
     </div>
   </section>
 
   <section class="sec" aria-labelledby="work">
     <div class="wrap sec-grid">
       <h2 id="work" class="sec-head">Selected work</h2>
+      <div class="sec-body">
       <ol class="directory">
         {
           directory.map((d) => (
@@ -175,6 +183,7 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
           ))
         }
       </ol>
+      </div>
     </div>
   </section>
 
@@ -201,7 +210,7 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
                     </span>
                     <span class="pm" aria-hidden="true" />
                   </summary>
-                  <div class="fold-body t-body">
+                  <div class="fold-body t-body prose">
                     <ul>
                       {e.points.map((p) => (
                         <li>{p}</li>
@@ -236,7 +245,7 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
               <figure class="ref">
                 {r.quotes.map((q) => (
                   <blockquote>
-                    <p>{q}</p>
+                    <p class="ruled">{q}</p>
                   </blockquote>
                 ))}
                 <figcaption>
@@ -248,7 +257,7 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
             ))
           }
         </div>
-        <p class="ref-note">Extracts from signed reference letters. Full letters and contact details on request.</p>
+        <p class="ref-note">Extracts from signed reference letters. <span class="pencil">full letters and contacts on request</span></p>
       </div>
     </div>
   </section>
@@ -296,24 +305,30 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     grid-area: main;
     padding-bottom: 0.25rem;
   }
+  /* The name is typed on the card's red heading line. */
   h1 {
-    font-size: clamp(2.6rem, 6vw, 4rem);
-    font-weight: 650;
-    line-height: 1.02;
-    letter-spacing: -0.028em;
+    font-size: clamp(2.3rem, 5.6vw, 3.7rem);
+    line-height: 1.05;
+    padding-bottom: 0.7rem;
+    background: linear-gradient(var(--red), var(--red)) 0 100% / 100% 1.5px no-repeat;
   }
   .role {
-    margin: 0.75rem 0 0;
-    font-size: clamp(1.1rem, 2vw, 1.3rem);
-    font-weight: 500;
-    color: var(--green-ink);
+    margin: 0.85rem 0 0;
+    font-family: var(--type);
+    font-size: clamp(1rem, 1.8vw, 1.15rem);
+    font-weight: 700;
+    color: var(--ink-2);
   }
   .lead {
-    margin: 1.4rem 0 0;
-    font-size: clamp(1.15rem, 2vw, 1.35rem);
-    line-height: 1.45;
+    --lh: 2.15rem;
+    margin: 1.1rem 0 0;
+    font-size: clamp(1.15rem, 2vw, 1.32rem);
     color: var(--ink);
     max-width: 40ch;
+  }
+  .cta-note {
+    font-size: 1.45rem;
+    margin-left: 0.35rem;
   }
   .ctas {
     display: flex;
@@ -322,9 +337,15 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     gap: 0.75rem;
     margin-top: 1.9rem;
   }
+  /* A photo print clipped to the card. */
   .portrait {
     grid-area: photo;
+    position: relative;
     margin: 0;
+    padding: 0.5rem 0.5rem 1.6rem;
+    background: var(--surface);
+    border: 1px solid color-mix(in oklch, var(--ink) 14%, transparent);
+    rotate: 1.2deg;
   }
   .portrait :global(.photo) {
     width: 100%;
@@ -333,9 +354,22 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     object-fit: cover;
     object-position: 50% 30%;
   }
+  .clip {
+    position: absolute;
+    top: -1.6rem;
+    left: 1.4rem;
+    width: 1.15rem;
+    height: auto;
+    rotate: -4deg;
+    fill: none;
+    stroke: oklch(58% 0.01 250);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    filter: drop-shadow(1px 1.5px 1px oklch(20% 0.02 250 / 0.28));
+  }
   .hero-facts {
     grid-area: facts;
-    margin-top: clamp(2rem, 4vw, 2.75rem);
+    margin-top: clamp(2.25rem, 4vw, 3rem);
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .hero-facts > div + div {
@@ -345,14 +379,18 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
 
   /* ---------- Why data ---------- */
   .why p {
+    --lh: 1.95rem;
     margin: 0;
     max-width: 62ch;
     font-size: clamp(1.05rem, 1.6vw, 1.15rem);
-    line-height: 1.6;
     color: var(--ink);
   }
   .why p + p {
-    margin-top: 0.9rem;
+    margin-top: var(--lh);
+  }
+  .side-note {
+    margin: 0.9rem 0 0;
+    text-align: right;
   }
 
   /* ---------- Logos: one board, each in its own colours on white ---------- */
@@ -363,8 +401,8 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1px;
-    background: oklch(89.5% 0.007 250);
-    border: 1px solid oklch(89.5% 0.007 250);
+    background: var(--line);
+    border-block: 1px solid var(--line);
   }
   .orgs li {
     display: grid;
@@ -372,7 +410,11 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     gap: 0.5rem;
     align-content: start;
     padding: 0.9rem 0.75rem 0.85rem;
-    background: #fff;
+    background: var(--grain) var(--bg);
+  }
+  /* Logos are printed on the card: their white grounds take the paper's colour. */
+  .orgs li:not(.dark) .o-logo {
+    mix-blend-mode: multiply;
   }
   .orgs li.dark {
     background: #10293a;
@@ -388,17 +430,20 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     object-fit: contain;
   }
   .o-what {
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     line-height: 1.35;
     text-align: center;
-    color: oklch(40% 0.014 256);
+    color: var(--ink-2);
   }
   .orgs li.dark .o-what {
     color: oklch(90% 0.01 250);
   }
-  :global([data-theme='dark']) .orgs {
-    background: var(--line);
-    border-color: var(--line);
+  /* At night the logos stay on a white card laid on the desk. */
+  :global([data-theme='dark']) .orgs li:not(.dark) {
+    background: oklch(96% 0.006 90);
+  }
+  :global([data-theme='dark']) .orgs li:not(.dark) .o-what {
+    color: oklch(35% 0.01 260);
   }
 
   /* ---------- References ---------- */
@@ -409,18 +454,18 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
   }
   .ref {
     margin: 0;
-    padding-top: 1rem;
-    border-top: 2px solid var(--green);
+    padding-top: 0.9rem;
     display: flex;
     flex-direction: column;
   }
   .ref blockquote {
-    margin: 0 0 0.9rem;
+    margin: 0 0 var(--lh);
   }
   .ref blockquote p {
+    --lh: 1.9rem;
     margin: 0;
-    font-size: clamp(1.05rem, 1.6vw, 1.15rem);
-    line-height: 1.55;
+    font-size: clamp(1.05rem, 1.6vw, 1.13rem);
+    font-style: italic;
     color: var(--heading);
   }
   .ref blockquote p::before {
@@ -438,17 +483,23 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     color: var(--ink-2);
   }
   .ref figcaption strong {
+    font-family: var(--type);
     color: var(--heading);
-    font-weight: 600;
+    font-weight: 700;
     font-size: 1rem;
   }
   .ref-rel {
     color: var(--ink-3);
   }
   .ref-note {
-    margin: 1.5rem 0 0;
+    margin: 1.75rem 0 0;
     font-size: 0.92rem;
     color: var(--ink-3);
+  }
+  .ref-note .pencil {
+    display: inline-block;
+    margin-left: 0.5rem;
+    font-size: 1.4rem;
   }
 
   /* ---------- Selected work: a directory board ---------- */
@@ -474,12 +525,14 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
   }
   .dir-title {
     display: block;
-    font-size: clamp(1.35rem, 2.4vw, 1.65rem);
-    font-weight: 650;
+    font-family: var(--type);
+    font-size: clamp(1.3rem, 2.3vw, 1.6rem);
+    font-weight: 700;
     line-height: 1.2;
-    letter-spacing: -0.015em;
     color: var(--heading);
-    transition: color 0.15s;
+    text-decoration: underline 1.5px transparent;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.15s;
   }
   .dir-line {
     display: block;
@@ -493,10 +546,10 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     padding-top: 0.15rem;
   }
   .dir-n {
-    font-size: 2rem;
-    font-weight: 600;
+    font-family: var(--type);
+    font-size: 2.1rem;
+    font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
     color: var(--heading);
   }
@@ -515,12 +568,11 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
   }
   .dir-row:hover .dir-title,
   .dir-row:focus-visible .dir-title {
-    color: var(--green-ink);
+    text-decoration-color: var(--red);
   }
   .dir-row:hover .dir-arrow,
   .dir-row:focus-visible .dir-arrow {
     transform: translateX(4px);
-    color: var(--green-ink);
   }
 
   /* ---------- Experience: a timeline whose details open on click ---------- */
@@ -528,8 +580,11 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     margin-top: 1.75rem;
   }
   .t-group-title {
-    font-size: 0.86rem;
-    font-weight: 600;
+    font-family: var(--type);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     color: var(--ink-3);
     padding-bottom: 0.45rem;
     border-bottom: 1px solid var(--line);
@@ -540,7 +595,8 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     gap: 0.15rem 1.5rem;
   }
   .t-when {
-    font-size: 0.92rem;
+    font-family: var(--type);
+    font-size: 0.88rem;
     color: var(--ink-3);
     font-variant-numeric: tabular-nums;
     padding-top: 0.1rem;
@@ -584,9 +640,9 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
   }
   .c-mail {
     margin: 0.6rem 0 0;
-    font-size: clamp(1.25rem, 3vw, 1.75rem);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-family: var(--type);
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    font-weight: 700;
     overflow-wrap: anywhere;
   }
   .c-links {

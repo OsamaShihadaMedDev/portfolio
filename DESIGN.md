@@ -1,224 +1,228 @@
 ---
 name: Osama Shihada · Portfolio
-description: A sober health-programme report read like a hospital directory board; headings and figures first, detail one click away.
+description: A researcher's card file; ruled white card stock, typed headings on a red line, details pulled out like cards.
 colors:
-  paper: "oklch(99.3% 0.0015 247)"
-  paper-deep: "oklch(96.8% 0.004 247)"
-  surface: "oklch(100% 0 0)"
-  surface-2: "oklch(96.6% 0.005 247)"
-  hairline: "oklch(89.5% 0.007 250)"
-  firm-line: "oklch(70% 0.012 252)"
-  heading: "oklch(19% 0.02 258)"
-  ink: "oklch(25% 0.018 256)"
-  ink-2: "oklch(37% 0.016 256)"
-  ink-3: "oklch(47% 0.014 256)"
-  ward-green: "oklch(43% 0.085 160)"
-  ward-green-hover: "oklch(36% 0.075 160)"
-  ward-green-ink: "oklch(39% 0.08 160)"
-  ward-green-wash: "oklch(95.6% 0.022 160)"
-  on-green: "oklch(100% 0 0)"
-  slate: "oklch(52% 0.075 252)"
-  slate-ink: "oklch(43% 0.07 252)"
-  slate-wash: "oklch(95.4% 0.014 252)"
-  was-bg: "oklch(94.5% 0.028 35)"
-  now-bg: "oklch(91% 0.12 95)"
-  before: "oklch(74% 0.012 252)"
-  night-paper: "oklch(18% 0.016 256)"
-  night-surface: "oklch(20.8% 0.017 256)"
-  night-ink: "oklch(92.5% 0.008 250)"
-  night-heading: "oklch(97.5% 0.005 250)"
-  night-green: "oklch(78% 0.11 162)"
+  paper: "oklch(98.9% 0.0035 95)"
+  paper-deep: "oklch(95.4% 0.008 88)"
+  sheet: "oklch(99.7% 0.0015 95)"
+  track: "oklch(95.6% 0.006 90)"
+  blue-rule: "oklch(84.5% 0.045 248)"
+  blue-rule-soft: "oklch(89.5% 0.035 248)"
+  blue-rule-strong: "oklch(60% 0.07 250)"
+  heading-ink: "oklch(21% 0.01 260)"
+  ink: "oklch(27% 0.008 260)"
+  ink-2: "oklch(37% 0.008 260)"
+  pencil: "oklch(46% 0.006 260)"
+  ribbon-red: "oklch(55% 0.165 28)"
+  manila: "oklch(87.5% 0.062 84)"
+  manila-edge: "oklch(73% 0.075 78)"
+  manila-ink: "oklch(33% 0.04 70)"
+  action-ink: "oklch(24% 0.01 260)"
+  action-hover: "oklch(36% 0.012 260)"
+  ochre: "oklch(62% 0.1 72)"
+  ochre-ink: "oklch(44% 0.08 66)"
+  was-bg: "oklch(94% 0.03 35)"
+  highlighter: "oklch(91% 0.13 98)"
+  night-paper: "oklch(20.5% 0.006 80)"
+  night-ink: "oklch(91% 0.008 90)"
+  night-red: "oklch(69% 0.15 30)"
+  night-manila: "oklch(37% 0.045 80)"
 typography:
   display:
-    fontFamily: "'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "clamp(2.6rem, 6vw, 4rem)"
-    fontWeight: 650
-    lineHeight: 1.02
-    letterSpacing: "-0.028em"
+    fontFamily: "'Courier Prime', 'Courier New', Courier, monospace"
+    fontSize: "clamp(2.3rem, 5.6vw, 3.7rem)"
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: "0"
   headline:
-    fontFamily: "'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "clamp(2.1rem, 4.4vw, 3.2rem)"
-    fontWeight: 650
-    lineHeight: 1.08
-    letterSpacing: "-0.022em"
+    fontFamily: "'Courier Prime', 'Courier New', Courier, monospace"
+    fontSize: "clamp(1.9rem, 4vw, 2.9rem)"
+    fontWeight: 700
+    lineHeight: 1.12
+    letterSpacing: "0"
   title:
-    fontFamily: "'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "clamp(1.2rem, 2.2vw, 1.65rem)"
-    fontWeight: 650
+    fontFamily: "'Courier Prime', 'Courier New', Courier, monospace"
+    fontSize: "clamp(1.25rem, 2.3vw, 1.6rem)"
+    fontWeight: 700
     lineHeight: 1.2
-    letterSpacing: "-0.015em"
-  figure:
-    fontFamily: "'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "clamp(2rem, 4vw, 2.75rem)"
-    fontWeight: 600
-    lineHeight: 1
-    letterSpacing: "-0.025em"
-    fontFeature: "'tnum'"
+    letterSpacing: "0"
   body:
-    fontFamily: "'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif"
+    fontFamily: "'Literata Variable', Literata, Georgia, serif"
     fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.65
   label:
-    fontFamily: "'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "0.84rem"
-    fontWeight: 600
-    lineHeight: 1.5
+    fontFamily: "'Courier Prime', 'Courier New', Courier, monospace"
+    fontSize: "0.8rem"
+    fontWeight: 700
+    lineHeight: 1.4
+    letterSpacing: "0.06em"
+  note:
+    fontFamily: "'Just Another Hand', 'Segoe Print', cursive"
+    fontSize: "1.65rem"
+    fontWeight: 400
+    lineHeight: 1.05
 rounded:
   none: "0"
+  tab: "0.3rem"
 spacing:
+  ruled-line: "1.75rem"
   wrap: "72rem"
   gutter: "clamp(1.1rem, 4.5vw, 2.5rem)"
   section: "clamp(2.5rem, 6vw, 4.25rem)"
   heading-column: "14rem"
 components:
   button-primary:
-    backgroundColor: "{colors.ward-green}"
-    textColor: "{colors.on-green}"
+    backgroundColor: "{colors.action-ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.label}"
     rounded: "{rounded.none}"
     padding: "0.6rem 1.15rem"
     height: "2.75rem"
   button-primary-hover:
-    backgroundColor: "{colors.ward-green-hover}"
+    backgroundColor: "{colors.action-hover}"
   button-ghost:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.heading}"
+    textColor: "{colors.heading-ink}"
     rounded: "{rounded.none}"
     padding: "0.6rem 1.15rem"
     height: "2.75rem"
+  file-tab:
+    backgroundColor: "{colors.manila}"
+    textColor: "{colors.manila-ink}"
+    rounded: "{rounded.tab}"
+    padding: "0.55rem 1rem 0.5rem"
+  file-tab-current:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.heading-ink}"
   fold-toggle:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.heading}"
+    textColor: "{colors.heading-ink}"
     rounded: "{rounded.none}"
     size: "1.75rem"
   fold-toggle-open:
-    backgroundColor: "{colors.heading}"
+    backgroundColor: "{colors.heading-ink}"
     textColor: "{colors.paper}"
-  nav-link-active:
-    textColor: "{colors.heading}"
-    typography: "{typography.label}"
 ---
 
 # Design System: Osama Shihada · Portfolio
 
 ## Overview
 
-**Creative North Star: "The Directory Board"**
+**Creative North Star: "The Research Card File"**
 
-A health-programme report you read the way you read a hospital's directory board. Each page opens on headings, figures and one line each, and the detail sits behind its heading like a room behind a door. The visitor is a recruiter screening many applications, often on a phone, so the first screen answers who, for what role, and where the proof is. Everything longer opens on click and prints open.
+Osama's record, kept the way a researcher keeps one. The whole site is ruled white card stock with a faint grain. Every section begins on a red heading line, like the top of a fresh index card. The menu is a row of manila divider tabs, and the open tab is the card itself. Headings, labels and figures are typed; reading text is set in a book face and sits on blue rules; short filing notes are pencilled in the margin. Details stay filed behind their heading and slide up like a card pulled from the box.
 
-The material is white report paper and ink. One accent, ward green, marks what acts or is open. Square corners, 1px hairlines and a 2px ink rule over each section replace the panels, shadows and pill chips of the previous look. Variety comes from the layout, not from containers: a directory list, a timeline, a row of key figures, framed figures, and plain prose.
-
-The system replaced the warm, rounded "Morning Clinic" look on 2026-12-17, after a viewer called it "too much in your face" and the owner asked for a neat, professional, sober look closer to a UN or WHO report, without imitating either. It rejects the stock clinic site (blue and white, stethoscope stock photos) and any red cross or red crescent imagery.
+The visitor is an NGO or UN recruiter, then a hiring manager, often on a phone. The first screen answers who, for what role and where the proof is; everything longer opens on click and prints open. The look replaced the sober report look on 2026-12-17, when the owner asked for "something more grounded like writing on paper background for the whole thing", neither a medical chart nor a developer portfolio. It rejects the stock clinic site, the developer console, cream-and-serif "warm" defaults, and any red cross or red crescent imagery.
 
 **Key Characteristics:**
-- Cool white paper (light) and ink-blue night (dark); never cream.
-- One family, Public Sans variable: semibold (650) heads, regular body, tabular figures.
-- Ward green acts and marks the open state; slate is the second data series; yellow only on corrected data.
-- No boxes as page structure: rules, hairlines, lists and folds.
+- Bright white card stock with grain, never cream; at night, the same card under a desk lamp.
+- Typed (Courier Prime) for headings, labels, figures and buttons; Literata for reading; a pencil hand only for short notes.
+- Blue rules under prose and between rows; one red line under every heading.
+- Manila tabs for the menu; a paper clip and a photo print on the profile.
 - At most four motions, all off under reduced motion.
 
 ## Colors
 
-A restrained palette: neutrals plus one accent, each defined for paper (light) and night (dark); print always uses the light values.
+A small palette in which every colour means one thing. Each is defined for day and night; print uses the day values.
 
 ### Primary
-- **Ward Green** (oklch(43% 0.085 160)): the primary button, the active nav underline, the selected filter tab, bar fills, the role line under the name, links (as Ward Green Ink, oklch(39% 0.08 160)). At night it lifts to oklch(78% 0.11 162).
+- **Ribbon Red** (oklch(55% 0.165 28)): the line under every heading (section rule, page title, the name), the open tab's underline, focus rings and the link hover underline. Night: oklch(69% 0.15 30).
 
 ### Secondary
-- **Slate** (oklch(52% 0.075 252)): the second data series in charts (the open-access funnel) and the outline marker for AI-assisted samples. Slate Wash (oklch(95.4% 0.014 252)) backs a note that belongs to that series.
+- **Blue Rule** (oklch(84.5% 0.045 248)) and **Soft Blue Rule** (oklch(89.5% 0.035 248)): the paper's ruling, under prose lines and between rows. **Strong Blue Rule** (oklch(60% 0.07 250)) outlines buttons and toggles and underlines links.
+- **Manila** (oklch(87.5% 0.062 84)) with **Manila Edge** (oklch(73% 0.075 78)): the file tabs and the header and footer edges. **Ochre** (oklch(62% 0.1 72)) is the second data series and the AI-assisted mark.
 
 ### Tertiary
-- **Highlighter Yellow** (oklch(91% 0.12 95)): behind corrected values only. **Correction Rose** (oklch(94.5% 0.028 35)) with a dotted underline marks values as received. **Before Grey** (oklch(74% 0.012 252)) is the "before" bar.
+- **Highlighter** (oklch(91% 0.13 98)): behind corrected values and selected text only. **Correction Rose** (oklch(94% 0.03 35)) with a dotted underline marks values as received.
 
 ### Neutral
-- **Paper** (oklch(99.3% 0.0015 247)) page ground; **Surface** (white) inside figure frames; **Surface 2** for chart tracks.
-- **Hairline** (oklch(89.5% 0.007 250)) between rows; **Firm Line** (oklch(70% 0.012 252)) for outline buttons and toggles at rest.
-- **Heading** (oklch(19% 0.02 258)) for headings and the 2px section rules; **Ink**, **Ink 2**, **Ink 3** for body, secondary text and labels (all at least 4.5:1 on paper).
+- **Paper** (oklch(98.9% 0.0035 95)) with a grain texture; **Paper Deep** for the header and footer strip; **Sheet** for figure frames and the photo print.
+- **Heading Ink**, **Ink**, **Ink 2** for text; **Pencil** (oklch(46% 0.006 260)) for labels, notes and secondary text (at least 4.5:1 on paper). Actions are ink-filled.
 
 ### Named Rules
-**The One Accent Rule.** Ward green is the only accent. A new element takes green if it acts or is open, slate if it is the second data series, otherwise ink.
-**The Highlighter Rule.** Yellow appears only behind data that was corrected. It is never decoration.
+**The One Meaning Rule.** Blue is ruling, red starts a heading, pencil grey is a note, manila is filing, yellow is a correction. A new element takes ink unless it is one of those.
+**The Highlighter Rule.** Yellow appears only behind corrected data and selected text.
 
 ## Typography
 
-**Display Font:** Public Sans Variable (with Segoe UI, system-ui)
-**Body Font:** Public Sans Variable
-**Label/Mono Font:** none
+**Display Font:** Courier Prime (with Courier New)
+**Body Font:** Literata Variable (with Georgia)
+**Label/Mono Font:** Courier Prime; notes in Just Another Hand
 
-**Character:** A neutral, legible public-service sans, the register of a government or programme report. Semibold at 650 with slight negative tracking for heads; regular for prose. Noto Naskh Arabic sets the Arabic letter in the samples.
+**Character:** A typed record card: typewriter bold for anything you scan (names, headings, labels, figures, buttons), a sturdy book face for anything you read, and a quick pencil hand for a few filing notes. Noto Naskh Arabic sets the Arabic letter in the samples.
 
 ### Hierarchy
-- **Display** (650, clamp(2.6rem, 6vw, 4rem), 1.02): the name on the home page only.
-- **Headline** (650, clamp(2.1rem, 4.4vw, 3.2rem), 1.08): inner page titles.
-- **Title** (650, 1.2–1.65rem, 1.2): directory rows, sample and fold headings; section heads at 1.3rem in the left column.
-- **Figure** (600, clamp(2rem, 4vw, 2.75rem), 1, tabular): key figures; 2rem in the directory.
-- **Body** (400, 1.0625rem, 1.6): prose at most 68ch; leads at 1.15–1.35rem.
-- **Label** (600, 0.82–0.86rem): field names, group titles, meta lines.
+- **Display** (700, clamp(2.3rem, 5.6vw, 3.7rem), 1.05): the name, on a red line.
+- **Headline** (700, clamp(1.9rem, 4vw, 2.9rem), 1.12): inner page titles, on a red line.
+- **Title** (700, 1.25 to 1.6rem, 1.2): section heads, directory rows and sample titles.
+- **Body** (400, 1.0625rem, 1.65; 1.75rem on ruled text): prose at most 68ch.
+- **Label** (700, 0.78 to 0.82rem, uppercase, 0.06em): field names, group titles, table heads.
+- **Note** (400, 1.65rem, rotated about 2 degrees): pencil notes, a few words each.
 
 ### Named Rules
-**The Tabular-Where-It-Counts Rule.** Tabular numerals in tables, frames, figures and dates; running text keeps proportional figures.
+**The Ruled Line Rule.** Ruled text sets its line height to the rule spacing, and each rule is lifted to sit just under the baseline. Paragraph gaps are a whole blank ruled line.
 
 ## Layout
 
-A 72rem column with a fluid gutter. Sections are a 2px ink rule spanning the text column, then a 14rem left column holding the section heading beside the content; below 860px the heading stacks. The home introduction is text beside a straight 4:5 portrait (16.5rem), then a four-column facts row with hairlines between. The directory is three rows of title and line, a figure column (11rem) and an arrow. The timeline puts dates in a 10.5rem column. On phones, facts and the timeline become single columns and the portrait sits beside the name at 6.5rem.
+A 72rem column with a fluid gutter. Sections open with a red line across the text column, then a 14rem heading column beside the content; below 860px the heading stacks. The profile opens on the typed name and lead on rules beside a clipped photo print, then four facts on blue-ruled rows. The logo board is a ruled grid; the directory, timeline and folds are ruled rows. On phones the tabs scroll sideways and the photo sits beside the name.
 
 ## Elevation & Depth
 
-Flat. No shadows anywhere. Depth comes from rules (2px ink over sections, 1px ink under table heads), hairlines between rows, and white figure frames on the paper ground.
+Flat paper. The only depth is physical: the paper clip's small shadow, the current tab's slight lift, and the tilted photo print. Everything else is rules and the grain.
 
 ### Named Rules
-**The Flat Paper Rule.** Nothing floats. A hover changes a colour or moves an arrow; it never lifts a surface.
+**The Desk Rule.** Only objects that would cast a shadow on a real desk (a clip, a lifted tab) get one. Panels never float.
 
 ## Shapes
 
-Square. Corners are 0 everywhere except the round grip of the before/after wipe. Borders are 1px hairlines; the plus/minus toggle is a 1.75rem square. Photos and screenshots are plain rectangles.
+Square corners everywhere except the file tabs (0.3rem on top) and the round grip of the before/after wipe. Lines are 1px blue rules and 1.5px red heading lines. The plus/minus toggle is a 1.75rem square.
 
 ## Components
 
 ### Buttons
-- **Shape:** square (0), min height 2.75rem.
-- **Primary:** Ward Green field, white text, 600 weight; hover darkens to oklch(36% 0.075 160).
-- **Ghost:** transparent with a 1px Firm Line border; hover turns the border to Heading.
-- **Focus:** 2px Ward Green outline, 3px offset.
-- **Text link with arrow (`.go`):** 600 weight; the arrow moves 3px on hover.
+- **Shape:** square (0), min height 2.75rem, typed bold label.
+- **Primary:** ink field, paper text; hover lightens the ink.
+- **Ghost:** paper field with a strong blue rule border; hover turns the border to ink.
+- **Focus:** 2px ribbon-red outline, 3px offset.
+- **Text link with arrow:** typed bold; the arrow moves 3px on hover.
+
+### File tabs (signature)
+Manila tabs with rounded top corners sit on the header's manila edge. Inactive tabs sit 0.2rem low and rise on hover. The current tab is paper, joins the page below and carries a red underline. On phones the row scrolls sideways.
 
 ### Folds (signature)
-A row with the heading (and on samples and case-study sections, one line and a meta line) and a square plus toggle on the right. Open, the toggle fills with Heading and the plus turns to a minus. The body opens with a 0.38s ease-out height and fade (motion 1). Links into a closed fold open it first; every fold prints open.
+A heading row with one line and a square plus toggle. Open, the toggle fills with ink and the plus becomes a minus; the body slides up 0.6rem and fades in over 0.42s, like a card pulled from the box. Links into a closed fold open it first; every fold prints open.
 
-### Directory board (signature)
-Numbered destinations without numbers: title, one line, a key figure with its unit, and an arrow. Rows are separated by hairlines; hover turns the title green and moves the arrow 4px (motion 2).
+### Ruled text
+Prose in folds, the lead, "Why data" and the reference quotes sit on soft blue rules.
 
-### Key figures and facts rows
-Figures: large tabular numbers over a short label, in four columns with hairlines between, under a 2px rule. Facts: label over value, hairlines between, no boxes.
+### Facts and figures
+Typed uppercase labels over values on blue-ruled rows; figures typed bold in fixed columns.
 
-### Figure frames
-Charts, tables and screenshots sit in white frames with a 1px hairline, captioned with a frame line (date, window, n).
+### Logo board
+A ruled grid of organisation logos in their own colours, printed onto the paper (multiply blend); at night the board stays a light card.
 
 ### Navigation
-Wordmark with the Health Icons mark (white glyph on a Heading square, same source as the favicon). Five text links; the current page is Heading, 600, with a 2px Ward Green underline. The theme toggle is a 2.4rem square with a hairline. Below 860px the links wrap to a second row.
-
-### Filter tabs
-Text tabs with counts; the selected tab is Heading with a 2px green underline. Used only on the work samples page.
+Wordmark with the Health Icons medical-records mark (paper glyph on an ink square), the five file tabs, and a square theme toggle.
 
 ### Motion (at most four)
-1. **Folds** open and close (height and opacity, 0.38s ease-out).
-2. **Arrows** lean the way they point on hover.
+1. **Folds** slide up and fade in (0.42s ease-out), and close the same way.
+2. **Arrows** lean the way they point; tabs rise on hover.
 3. **Wipe** between raw and cleaned data, driven by the reader.
-4. **Dashboard** bars grow and figures count up once when the dashboard opens.
+4. **Dashboard** bars grow and figures count up once when opened.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** open every page on headings, figures and one line each; put long text in folds.
-- **Do** separate with rules and hairlines; vary the layout (list, timeline, figures, frames) instead of adding containers.
-- **Do** keep every figure real or labelled fictional, with its date or frame beside it.
-- **Do** define every colour for both themes and check contrast in both.
-- **Do** let the CV stay a white sheet that prints on two A4 pages.
+- **Do** open every page on headings, figures and one line each; file long text in folds.
+- **Do** keep ruled text on its rules: line height equals the rule spacing.
+- **Do** keep pencil notes short, factual and in the third person.
+- **Do** define every colour for day and night and check contrast in both.
+- **Do** keep the CV a white sheet that prints on two A4 pages.
 
 ### Don't:
-- **Don't** use rounded panels, pill chips, shadows, gradients or glass.
-- **Don't** put a small label above a heading, or number sections.
-- **Don't** add a second accent colour; slate is for data only.
+- **Don't** use cream or parchment grounds, rounded panels, pill chips, gradients or glass.
+- **Don't** use red for anything but heading lines, focus and the hover underline.
+- **Don't** set body text in the typewriter face or the pencil hand.
+- **Don't** add a small label above a heading, or number sections.
 - **Don't** use a red cross, red crescent or another organisation's branding.
-- **Don't** use yellow for anything but corrected data.

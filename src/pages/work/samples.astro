@@ -695,10 +695,13 @@ const filters = [
     margin: 0;
     --illos-ground: var(--bg);
     --illos-ink: var(--ink-3);
-    --illos-ramp-1: var(--green);
-    --illos-ramp-2: color-mix(in oklch, var(--green) 70%, var(--bg));
-    --illos-ramp-3: color-mix(in oklch, var(--green) 42%, var(--bg));
-    --illos-ramp-4: color-mix(in oklch, var(--green) 18%, var(--bg));
+    --illos-ramp-1: var(--line-strong);
+    --illos-ramp-2: color-mix(in oklch, var(--line-strong) 70%, var(--bg));
+    --illos-ramp-3: color-mix(in oklch, var(--line-strong) 42%, var(--bg));
+    --illos-ramp-4: color-mix(in oklch, var(--line-strong) 18%, var(--bg));
+    --illos-mark: var(--slate);
+    --illos-play: var(--slate);
+    --illos-spark: var(--slate);
   }
   .art :global(svg) {
     display: block;
@@ -714,7 +717,7 @@ const filters = [
     gap: 0.4rem 1.25rem;
     margin-top: clamp(1.75rem, 4vw, 2.5rem);
     padding-bottom: 0.6rem;
-    border-bottom: 2px solid var(--heading);
+    border-bottom: 1.5px solid var(--red);
   }
   .filter[hidden] {
     display: none;
