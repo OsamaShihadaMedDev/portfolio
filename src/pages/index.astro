@@ -1,7 +1,20 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import alAzhar from '../assets/logos/al-azhar-university-gaza.png';
+import nasser from '../assets/logos/nasser-medical-complex.png';
+import amideast from '../assets/logos/amideast.png';
+import palmed from '../assets/logos/palmed.png';
+import taqat from '../assets/logos/taqat-academy.png';
+import flat6labs from '../assets/logos/flat6labs.png';
+import corti from '../assets/logos/corti.png';
+import upwork from '../assets/logos/upwork.png';
+import disasterready from '../assets/logos/disasterready.png';
+import toefl from '../assets/logos/toefl.png';
+import duolingo from '../assets/logos/duolingo.png';
+import anthropic from '../assets/logos/anthropic.png';
 import Photo from '../components/Photo.astro';
-import { profile, experience, skills, languages } from '../data/profile';
+import { profile, experience, skills, languages, references } from '../data/profile';
 import { samples } from '../data/samples.ts';
 import { funnel } from '../data/studybuddy';
 import { tools } from '../data/tools';
@@ -53,6 +66,26 @@ const directory = [
   },
 ];
 
+// Organisations on the CV, each with its official logo in its own colours (sources in the README).
+const orgs = [
+  { logo: alAzhar, name: 'Al-Azhar University – Gaza', what: 'MBBS, 2020–2026', h: '3.3' },
+  { logo: nasser, name: 'Nasser Medical Complex', what: 'Trauma bay volunteer', h: '3.6' },
+  { logo: amideast, name: 'AMIDEAST', what: 'Access English programme' },
+  { logo: palmed, name: 'PalMed', what: 'Competition winner, with PMSA Palestine', h: '3.6' },
+  { logo: taqat, name: 'TAQAT Academy', what: 'CodeMap programme' },
+  { logo: flat6labs, name: 'Flat6Labs', what: 'Nawah pre-accelerator' },
+  { logo: corti, name: 'Corti', what: 'Corti for Startups' },
+  { logo: upwork, name: 'Upwork', what: 'Freelance medical writing' },
+  { logo: disasterready, name: 'DisasterReady', what: 'PSEA certificate', dark: true },
+  { logo: toefl, name: 'TOEFL', what: 'TOEFL iBT 97' },
+  { logo: duolingo, name: 'Duolingo English Test', what: 'English Test 135' },
+  { logo: anthropic, name: 'Anthropic', what: 'AI Fluency certificate' },
+].map((o) => {
+  // Wide wordmarks sit lower, near-square marks taller, so every logo carries about the same weight.
+  const aspect = o.logo.width / o.logo.height;
+  return { ...o, h: o.h ?? Math.min(2.7, Math.max(1, 2.35 / Math.sqrt(aspect / 2.6))).toFixed(2) };
+});
+
 const arrow = 'M3 8h9M8.5 4l4 4-4 4';
 const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
 ---
@@ -92,6 +125,33 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
       </dl>
     </div>
   </header>
+
+  <section class="sec" aria-labelledby="why">
+    <div class="wrap sec-grid">
+      <h2 id="why" class="sec-head">Why data</h2>
+      <div class="sec-body why">
+        {profile.forYourTeam.slice(1).map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="orgs">
+    <div class="wrap sec-grid">
+      <h2 id="orgs" class="sec-head">Education, work and certification</h2>
+      <ul class="orgs">
+        {
+          orgs.map((o) => (
+            <li class:list={{ dark: o.dark }}>
+              <span class="o-logo-box">
+                <Image src={o.logo} alt={o.name} height={120} class="o-logo" style={`--h:${o.h}rem`} />
+              </span>
+              <span class="o-what">{o.what}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
   <section class="sec" aria-labelledby="work">
     <div class="wrap sec-grid">
@@ -160,8 +220,35 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
           ))
         }
         <p class="t-more">
-          Education, skills, languages, certificates and references are on the <a href={url('cv/')}>CV</a>.
+          Education, skills, languages and certificates are on the <a href={url('cv/')}>CV</a>.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="references">
+    <div class="wrap sec-grid">
+      <h2 id="references" class="sec-head">References</h2>
+      <div class="sec-body">
+        <div class="refs">
+          {
+            references.map((r) => (
+              <figure class="ref">
+                {r.quotes.map((q) => (
+                  <blockquote>
+                    <p>{q}</p>
+                  </blockquote>
+                ))}
+                <figcaption>
+                  <strong>{r.name}</strong>
+                  <span>{r.role}</span>
+                  <span class="ref-rel">{r.relation}</span>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <p class="ref-note">Extracts from signed reference letters. Full letters and contact details on request.</p>
       </div>
     </div>
   </section>
@@ -254,6 +341,114 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
   .hero-facts > div + div {
     padding-left: 1.25rem;
     border-left: 1px solid var(--line);
+  }
+
+  /* ---------- Why data ---------- */
+  .why p {
+    margin: 0;
+    max-width: 62ch;
+    font-size: clamp(1.05rem, 1.6vw, 1.15rem);
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .why p + p {
+    margin-top: 0.9rem;
+  }
+
+  /* ---------- Logos: one board, each in its own colours on white ---------- */
+  .orgs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    background: oklch(89.5% 0.007 250);
+    border: 1px solid oklch(89.5% 0.007 250);
+  }
+  .orgs li {
+    display: grid;
+    grid-template-rows: 4.25rem auto;
+    gap: 0.5rem;
+    align-content: start;
+    padding: 0.9rem 0.75rem 0.85rem;
+    background: #fff;
+  }
+  .orgs li.dark {
+    background: #10293a;
+  }
+  .o-logo-box {
+    display: grid;
+    place-items: center;
+  }
+  .o-logo {
+    height: var(--h);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .o-what {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    text-align: center;
+    color: oklch(40% 0.014 256);
+  }
+  .orgs li.dark .o-what {
+    color: oklch(90% 0.01 250);
+  }
+  :global([data-theme='dark']) .orgs {
+    background: var(--line);
+    border-color: var(--line);
+  }
+
+  /* ---------- References ---------- */
+  .refs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem clamp(1.5rem, 4vw, 3rem);
+  }
+  .ref {
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 2px solid var(--green);
+    display: flex;
+    flex-direction: column;
+  }
+  .ref blockquote {
+    margin: 0 0 0.9rem;
+  }
+  .ref blockquote p {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.6vw, 1.15rem);
+    line-height: 1.55;
+    color: var(--heading);
+  }
+  .ref blockquote p::before {
+    content: '“';
+  }
+  .ref blockquote p::after {
+    content: '”';
+  }
+  .ref figcaption {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    display: grid;
+    gap: 0.1rem;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+  .ref figcaption strong {
+    color: var(--heading);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .ref-rel {
+    color: var(--ink-3);
+  }
+  .ref-note {
+    margin: 1.5rem 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-3);
   }
 
   /* ---------- Selected work: a directory board ---------- */
@@ -403,7 +598,15 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     padding: 0;
   }
 
+  @media (max-width: 1000px) {
+    .orgs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
   @media (max-width: 860px) {
+    .refs {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .hero-facts {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -461,6 +664,9 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     }
     .ctas {
       grid-area: ctas;
+    }
+    .orgs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .hero-facts {
       grid-template-columns: minmax(0, 1fr);
