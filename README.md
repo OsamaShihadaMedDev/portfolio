@@ -76,7 +76,7 @@ The work samples use **Nabd Mobile Health**, a fictional organisation. All patie
 ## Credits
 
 - Organisation logos (src/assets/logos/) belong to their owners and are shown only to identify where Osama studied, worked or was certified. Sources: each organisation's own website (Al-Azhar, AMIDEAST, Flat6Labs, PalMed Europe, DisasterReady), Wikimedia Commons (Duolingo, Anthropic, Upwork, ETS TOEFL), Flags of the World (Nasser Medical Complex), the StudyBuddy pitch deck (Corti), and the TAQAT certificate (TAQAT wordmark).
-- Favicon and header mark: "heart-cardiogram" from [Health Icons](https://healthicons.org), public domain (CC0). Other options in scripts/icons/ are from the same set.
+- Favicon and header mark: "medical-records" from [Health Icons](https://healthicons.org), public domain (CC0). Other options in scripts/icons/ are from the same set.
 - The "Data warehouse" picture on the work samples page is from [Illos](https://illos.dev), free for commercial use ([licence](https://illos.dev/license)); its licence note stays inside the file.
 
 Content and documents © Osama Shihada. Built with the help of Claude (Anthropic) as a coding assistant.

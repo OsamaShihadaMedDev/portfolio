@@ -3,7 +3,7 @@
 //   node scripts/make-icons.mjs [icon]
 //
 // icon is one of the Health Icons (healthicons.org, public domain, CC0) kept in scripts/icons/:
-// heart-cardiogram (default), stethoscope, cardiogram, integrated-data_and_research.
+// medical-records (default), heart-cardiogram, stethoscope, cardiogram, integrated-data_and_research.
 // It is drawn white on an ink tile. The same glyph goes to src/assets/mark.svg, which the site header shows.
 // The PNG/ICO sizes are rendered with sharp. The preview card (og.png, 1200×630) is an HTML page set
 // in the site's own font, photographed by headless Chrome. Re-run after changing the icon, name, role or address.
@@ -23,7 +23,7 @@ const GREEN = '#1f6b4f';
 
 /* ---------- favicon and header mark ---------- */
 
-const icon = process.argv[2] ?? 'heart-cardiogram';
+const icon = process.argv[2] ?? 'medical-records';
 const source = fs.readFileSync(path.join(root, 'scripts/icons', `${icon}.svg`), 'utf8');
 const glyph = source.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
 
