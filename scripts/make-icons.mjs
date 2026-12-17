@@ -87,22 +87,22 @@ console.log('icons    favicon.svg, favicon.ico, apple-touch-icon.png, icon-192.p
 /* ---------- link-preview card ---------- */
 
 const fontFile = (p) => pathToFileURL(path.join(root, 'node_modules', p)).href;
-const typed = fontFile('@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2');
+const heading = fontFile('@fontsource/young-serif/files/young-serif-latin-400-normal.woff2');
 const book = fontFile('@fontsource-variable/literata/files/literata-latin-wght-normal.woff2');
 const photoFile = ['jpg', 'jpeg', 'png', 'webp'].map((x) => path.join(root, 'src/assets', `photo.${x}`)).find((p) => fs.existsSync(p));
 const photo = photoFile ? pathToFileURL(photoFile).href : '';
 const site = 'osama-shihada.vercel.app';
-// The site's own world: a ruled record card, the name typed on a red heading line, the photo clipped on.
+// The site's own world: a ruled record card, the name on a red heading line, the photo clipped on.
 const card = `<!doctype html><meta charset="utf-8"><style>
-@font-face { font-family: 'Courier Prime'; src: url(${typed}) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Young Serif'; src: url(${heading}) format('woff2'); font-weight: 400; }
 @font-face { font-family: 'Literata'; src: url(${book}) format('woff2-variations'); font-weight: 200 900; }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 1200px; height: 630px; overflow: hidden; color: ${INK}; font-family: 'Literata', serif; }
 body { background: ${CARD} repeating-linear-gradient(to bottom, transparent 0 51px, ${RULE} 51px 53px) 0 22px / 100% 53px; }
 .text { position: absolute; left: 80px; top: 78px; width: ${photo ? 700 : 1040}px; }
-h1 { font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 92px; line-height: 1.02; padding-bottom: 18px; border-bottom: 3px solid ${RED}; }
+h1 { font-family: 'Young Serif', serif; font-weight: 400; font-size: 96px; line-height: 1.02; padding-bottom: 18px; border-bottom: 3px solid ${RED}; }
 .role { margin-top: 26px; font-size: 35px; font-weight: 450; line-height: 1.5; }
-.foot { position: absolute; left: 80px; right: 80px; bottom: 46px; display: flex; justify-content: space-between; font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 25px; color: #43464c; }
+.foot { position: absolute; left: 80px; right: 80px; bottom: 46px; display: flex; justify-content: space-between; font-weight: 500; font-size: 26px; color: #43464c; }
 .print { position: absolute; right: 84px; top: 66px; padding: 12px 12px 40px; background: #fff; border: 1px solid #d9d6cd; transform: rotate(1.4deg); }
 .photo { display: block; width: 272px; height: 340px; object-fit: cover; object-position: 50% 30%; }
 .clip { position: absolute; left: 34px; top: -40px; width: 28px; transform: rotate(-4deg); }

@@ -1,6 +1,6 @@
 ---
 name: Osama Shihada · Portfolio
-description: A researcher's card file; ruled white card stock, typed headings on a red line, details pulled out like cards.
+description: A researcher's card file; ruled white card stock, serif headings on a red line, details pulled out like cards.
 colors:
   paper: "oklch(98.9% 0.0035 95)"
   paper-deep: "oklch(95.4% 0.008 88)"
@@ -29,21 +29,21 @@ colors:
   night-manila: "oklch(37% 0.045 80)"
 typography:
   display:
-    fontFamily: "'Courier Prime', 'Courier New', Courier, monospace"
+    fontFamily: "'Young Serif', Georgia, serif"
     fontSize: "clamp(2.3rem, 5.6vw, 3.7rem)"
-    fontWeight: 700
+    fontWeight: 400
     lineHeight: 1.05
     letterSpacing: "0"
   headline:
-    fontFamily: "'Courier Prime', 'Courier New', Courier, monospace"
+    fontFamily: "'Young Serif', Georgia, serif"
     fontSize: "clamp(1.9rem, 4vw, 2.9rem)"
-    fontWeight: 700
+    fontWeight: 400
     lineHeight: 1.12
     letterSpacing: "0"
   title:
-    fontFamily: "'Courier Prime', 'Courier New', Courier, monospace"
+    fontFamily: "'Young Serif', Georgia, serif"
     fontSize: "clamp(1.25rem, 2.3vw, 1.6rem)"
-    fontWeight: 700
+    fontWeight: 400
     lineHeight: 1.2
     letterSpacing: "0"
   body:
@@ -52,9 +52,9 @@ typography:
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: "'Courier Prime', 'Courier New', Courier, monospace"
-    fontSize: "0.8rem"
-    fontWeight: 700
+    fontFamily: "'Literata Variable', Literata, Georgia, serif"
+    fontSize: "0.74rem"
+    fontWeight: 650
     lineHeight: 1.4
     letterSpacing: "0.06em"
   note:
@@ -111,13 +111,13 @@ components:
 
 **Creative North Star: "The Research Card File"**
 
-Osama's record, kept the way a researcher keeps one. The whole site is ruled white card stock with a faint grain. Every section begins on a red heading line, like the top of a fresh index card. The menu is a row of manila divider tabs, and the open tab is the card itself. Headings, labels and figures are typed; reading text is set in a book face and sits on blue rules; short filing notes are pencilled in the margin. Details stay filed behind their heading and slide up like a card pulled from the box.
+Osama's record, kept the way a researcher keeps one. The whole site is ruled white card stock with a faint grain. Every section begins on a red heading line, like the top of a fresh index card. The menu is a row of manila divider tabs, and the open tab is the card itself. Headings and figures are set in a sturdy old-style serif; reading text and labels are set in a book face, and prose sits on blue rules; short filing notes are pencilled in the margin. Details stay filed behind their heading and slide up like a card pulled from the box.
 
 The visitor is an NGO or UN recruiter, then a hiring manager, often on a phone. The first screen answers who, for what role and where the proof is; everything longer opens on click and prints open. The look replaced the sober report look on 2026-12-17, when the owner asked for "something more grounded like writing on paper background for the whole thing", neither a medical chart nor a developer portfolio. It rejects the stock clinic site, the developer console, cream-and-serif "warm" defaults, and any red cross or red crescent imagery.
 
 **Key Characteristics:**
 - Bright white card stock with grain, never cream; at night, the same card under a desk lamp.
-- Typed (Courier Prime) for headings, labels, figures and buttons; Literata for reading; a pencil hand only for short notes.
+- Young Serif for headings, figures, tabs and buttons; Literata for reading and labels; a pencil hand only for short notes. No typewriter or monospace face: the owner found it too technical.
 - Blue rules under prose and between rows; one red line under every heading.
 - Manila tabs for the menu; a paper clip and a photo print on the profile.
 - At most four motions, all off under reduced motion.
@@ -146,18 +146,18 @@ A small palette in which every colour means one thing. Each is defined for day a
 
 ## Typography
 
-**Display Font:** Courier Prime (with Courier New)
+**Display Font:** Young Serif (with Georgia)
 **Body Font:** Literata Variable (with Georgia)
-**Label/Mono Font:** Courier Prime; notes in Just Another Hand
+**Label/Mono Font:** Literata semibold uppercase for labels; notes in Just Another Hand
 
-**Character:** A typed record card: typewriter bold for anything you scan (names, headings, labels, figures, buttons), a sturdy book face for anything you read, and a quick pencil hand for a few filing notes. Noto Naskh Arabic sets the Arabic letter in the samples.
+**Character:** A written record card: a warm, sturdy old-style serif for anything you scan (names, headings, figures, tabs, buttons), a book face for anything you read, and a quick pencil hand for a few filing notes. Young Serif has one weight; weight synthesis is off so it is never faked bold. Noto Naskh Arabic sets the Arabic letter in the samples.
 
 ### Hierarchy
-- **Display** (700, clamp(2.3rem, 5.6vw, 3.7rem), 1.05): the name, on a red line.
-- **Headline** (700, clamp(1.9rem, 4vw, 2.9rem), 1.12): inner page titles, on a red line.
-- **Title** (700, 1.25 to 1.6rem, 1.2): section heads, directory rows and sample titles.
+- **Display** (400, clamp(2.3rem, 5.6vw, 3.7rem), 1.05): the name, on a red line.
+- **Headline** (400, clamp(1.9rem, 4vw, 2.9rem), 1.12): inner page titles, on a red line.
+- **Title** (400, 1.25 to 1.6rem, 1.2): section heads, directory rows and sample titles.
 - **Body** (400, 1.0625rem, 1.65; 1.75rem on ruled text): prose at most 68ch.
-- **Label** (700, 0.78 to 0.82rem, uppercase, 0.06em): field names, group titles, table heads.
+- **Label** (Literata 650, 0.74rem, uppercase, 0.06em): field names, group titles, table heads.
 - **Note** (400, 1.65rem, rotated about 2 degrees): pencil notes, a few words each.
 
 ### Named Rules
@@ -165,7 +165,7 @@ A small palette in which every colour means one thing. Each is defined for day a
 
 ## Layout
 
-A 72rem column with a fluid gutter. Sections open with a red line across the text column, then a 14rem heading column beside the content; below 860px the heading stacks. The profile opens on the typed name and lead on rules beside a clipped photo print, then four facts on blue-ruled rows. The logo board is a ruled grid; the directory, timeline and folds are ruled rows. On phones the tabs scroll sideways and the photo sits beside the name.
+A 72rem column with a fluid gutter. Sections open with a red line across the text column, then a 14rem heading column beside the content; below 860px the heading stacks. The profile opens on the name and lead on rules beside a clipped photo print, then four facts on blue-ruled rows. The logo board is a ruled grid; the directory, timeline and folds are ruled rows. On phones the tabs scroll sideways and the photo sits beside the name.
 
 ## Elevation & Depth
 
@@ -181,11 +181,11 @@ Square corners everywhere except the file tabs (0.3rem on top) and the round gri
 ## Components
 
 ### Buttons
-- **Shape:** square (0), min height 2.75rem, typed bold label.
+- **Shape:** square (0), min height 2.75rem, label in the heading serif.
 - **Primary:** ink field, paper text; hover lightens the ink.
 - **Ghost:** paper field with a strong blue rule border; hover turns the border to ink.
 - **Focus:** 2px ribbon-red outline, 3px offset.
-- **Text link with arrow:** typed bold; the arrow moves 3px on hover.
+- **Text link with arrow:** heading serif; the arrow moves 3px on hover.
 
 ### File tabs (signature)
 Manila tabs with rounded top corners sit on the header's manila edge. Inactive tabs sit 0.2rem low and rise on hover. The current tab is paper, joins the page below and carries a red underline. On phones the row scrolls sideways.
@@ -197,7 +197,7 @@ A heading row with one line and a square plus toggle. Open, the toggle fills wit
 Prose in folds, the lead, "Why data" and the reference quotes sit on soft blue rules.
 
 ### Facts and figures
-Typed uppercase labels over values on blue-ruled rows; figures typed bold in fixed columns.
+Small uppercase labels over values on blue-ruled rows; figures in the heading serif in fixed columns.
 
 ### Logo board
 A ruled grid of organisation logos in their own colours, printed onto the paper (multiply blend); at night the board stays a light card.
@@ -223,6 +223,6 @@ Wordmark with the Health Icons medical-records mark (paper glyph on an ink squar
 ### Don't:
 - **Don't** use cream or parchment grounds, rounded panels, pill chips, gradients or glass.
 - **Don't** use red for anything but heading lines, focus and the hover underline.
-- **Don't** set body text in the typewriter face or the pencil hand.
+- **Don't** set body text in the heading serif or the pencil hand, and don't bring back a typewriter or monospace face.
 - **Don't** add a small label above a heading, or number sections.
 - **Don't** use a red cross, red crescent or another organisation's branding.

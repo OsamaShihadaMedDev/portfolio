@@ -1,11 +1,10 @@
-@import '@fontsource/courier-prime/400.css';
-@import '@fontsource/courier-prime/700.css';
+@import '@fontsource/young-serif/400.css';
 @import '@fontsource-variable/literata/wght.css';
 @import '@fontsource-variable/literata/wght-italic.css';
 @import '@fontsource/just-another-hand/400.css';
 
-/* A research card file: ruled white card stock, a red line under every heading, typewriter ink for headings,
-   labels and figures, a book face for reading, pencil for short filing notes, manila tabs for the menu.
+/* A research card file: ruled white card stock, a red line under every heading, a sturdy old-style serif for
+   headings and figures, a book face for reading and labels, pencil for short filing notes, manila tabs for the menu.
    Colour always means one thing: blue is the paper's ruling, red starts a heading, pencil grey is a note,
    manila is filing, yellow marks corrected data. */
 :root {
@@ -60,7 +59,8 @@
   --shadow-lift: none;
 
   --font: 'Literata Variable', Literata, Georgia, serif;
-  --type: 'Courier Prime', 'Courier New', Courier, monospace;
+  /* Young Serif has one weight; synthesis is off so headings never get a fake bold. */
+  --type: 'Young Serif', Georgia, serif;
   --hand: 'Just Another Hand', 'Segoe Print', cursive;
 
   /* One line of ruled paper. */
@@ -126,6 +126,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  font-synthesis-weight: none;
   scroll-padding-top: 5rem;
   scrollbar-color: var(--manila-edge) var(--bg-deep);
   accent-color: var(--heading);
@@ -174,7 +175,7 @@ a:hover {
   outline-offset: 3px;
 }
 
-/* Headings are typed. */
+/* Headings are set in the heading serif. */
 h1,
 h2,
 h3,
@@ -245,7 +246,7 @@ strong {
   letter-spacing: 0.01em;
 }
 
-/* Typed labels, as on a printed card form. */
+/* Heading-face text outside headings. */
 .typed {
   font-family: var(--type);
 }
@@ -259,7 +260,7 @@ table,
 
 /* A measurement frame: date, window, n. */
 .frame {
-  font-family: var(--type);
+  font-family: var(--font);
   font-size: 0.84rem;
   color: var(--ink-3);
 }
@@ -317,9 +318,9 @@ table,
   border-bottom: 1px solid var(--line);
 }
 .facts-row dt {
-  font-family: var(--type);
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-family: var(--font);
+  font-size: 0.74rem;
+  font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-3);
@@ -434,9 +435,9 @@ table,
 .capsule {
   display: inline;
   color: var(--ink-3);
-  font-family: var(--type);
+  font-family: var(--font);
   font-size: 0.84rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.5;
 }
 .capsule.coral {
@@ -547,8 +548,8 @@ table.data {
 }
 table.data th {
   text-align: left;
-  font-family: var(--type);
-  font-weight: 700;
+  font-family: var(--font);
+  font-weight: 650;
   font-size: 0.82rem;
   color: var(--ink-3);
   padding: 0.55rem 1rem 0.55rem 0;
