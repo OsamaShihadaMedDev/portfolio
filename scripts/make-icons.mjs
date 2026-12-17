@@ -17,11 +17,11 @@ import { profile } from '../src/data/profile.ts';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = (f) => path.join(root, 'public', f);
 
-const INK = '#23262b';
-const PAPER = '#f3f1ea';
-const CARD = '#fbfaf6';
-const RULE = '#cfdbec';
-const RED = '#c0463a';
+const INK = '#1d2b52';
+const PAPER = '#e6edf5';
+const CARD = '#f5f8fc';
+const RULE = '#c9d7ea';
+const RED = '#24386b';
 
 /* ---------- favicon and header mark ---------- */
 
@@ -102,7 +102,7 @@ body { background: ${CARD} repeating-linear-gradient(to bottom, transparent 0 51
 .text { position: absolute; left: 80px; top: 78px; width: ${photo ? 700 : 1040}px; }
 h1 { font-family: 'Young Serif', serif; font-weight: 400; font-size: 96px; line-height: 1.02; padding-bottom: 18px; border-bottom: 3px solid ${RED}; }
 .role { margin-top: 26px; font-size: 35px; font-weight: 450; line-height: 1.5; }
-.foot { position: absolute; left: 80px; right: 80px; bottom: 46px; display: flex; justify-content: space-between; font-weight: 500; font-size: 26px; color: #43464c; }
+.foot { position: absolute; left: 80px; right: 80px; bottom: 46px; display: flex; justify-content: space-between; font-weight: 500; font-size: 26px; color: #3a4668; }
 .print { position: absolute; right: 84px; top: 66px; padding: 12px 12px 40px; background: #fff; border: 1px solid #d9d6cd; transform: rotate(1.4deg); }
 .photo { display: block; width: 272px; height: 340px; object-fit: cover; object-position: 50% 30%; }
 .clip { position: absolute; left: 34px; top: -40px; width: 28px; transform: rotate(-4deg); }

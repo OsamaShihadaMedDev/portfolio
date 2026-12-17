@@ -1,32 +1,32 @@
 ---
 name: Osama Shihada · Portfolio
-description: A researcher's card file; ruled white card stock, serif headings on a red line, details pulled out like cards.
+description: A researcher's card file in blue ink; pale blue ruled paper, serif headings on a navy line, details pulled out like cards.
 colors:
-  paper: "oklch(98.9% 0.0035 95)"
-  paper-deep: "oklch(95.4% 0.008 88)"
-  sheet: "oklch(99.7% 0.0015 95)"
-  track: "oklch(95.6% 0.006 90)"
-  blue-rule: "oklch(84.5% 0.045 248)"
-  blue-rule-soft: "oklch(89.5% 0.035 248)"
-  blue-rule-strong: "oklch(60% 0.07 250)"
-  heading-ink: "oklch(21% 0.01 260)"
-  ink: "oklch(27% 0.008 260)"
-  ink-2: "oklch(37% 0.008 260)"
-  pencil: "oklch(46% 0.006 260)"
-  ribbon-red: "oklch(55% 0.165 28)"
-  manila: "oklch(87.5% 0.062 84)"
-  manila-edge: "oklch(73% 0.075 78)"
-  manila-ink: "oklch(33% 0.04 70)"
-  action-ink: "oklch(24% 0.01 260)"
-  action-hover: "oklch(36% 0.012 260)"
+  paper: "oklch(98% 0.008 240)"
+  paper-deep: "oklch(93.5% 0.02 242)"
+  sheet: "oklch(99.6% 0.003 240)"
+  track: "oklch(95.2% 0.012 242)"
+  blue-rule: "oklch(85% 0.04 245)"
+  blue-rule-soft: "oklch(90% 0.03 245)"
+  blue-rule-strong: "oklch(55% 0.08 255)"
+  heading-ink: "oklch(23% 0.07 262)"
+  ink: "oklch(28% 0.05 262)"
+  ink-2: "oklch(37% 0.04 262)"
+  pencil: "oklch(46% 0.03 260)"
+  navy-line: "oklch(42% 0.13 262)"
+  tab-blue: "oklch(87.5% 0.04 240)"
+  tab-edge: "oklch(70% 0.06 245)"
+  tab-ink: "oklch(29% 0.07 260)"
+  action-navy: "oklch(29% 0.1 262)"
+  action-hover: "oklch(37% 0.11 262)"
   ochre: "oklch(62% 0.1 72)"
   ochre-ink: "oklch(44% 0.08 66)"
   was-bg: "oklch(94% 0.03 35)"
   highlighter: "oklch(91% 0.13 98)"
-  night-paper: "oklch(20.5% 0.006 80)"
-  night-ink: "oklch(91% 0.008 90)"
-  night-red: "oklch(69% 0.15 30)"
-  night-manila: "oklch(37% 0.045 80)"
+  night-paper: "oklch(19.5% 0.025 258)"
+  night-ink: "oklch(91% 0.012 240)"
+  night-line: "oklch(74% 0.1 252)"
+  night-tab: "oklch(32% 0.045 252)"
 typography:
   display:
     fontFamily: "'Young Serif', Georgia, serif"
@@ -73,7 +73,7 @@ spacing:
   heading-column: "14rem"
 components:
   button-primary:
-    backgroundColor: "{colors.action-ink}"
+    backgroundColor: "{colors.action-navy}"
     textColor: "{colors.paper}"
     typography: "{typography.label}"
     rounded: "{rounded.none}"
@@ -88,8 +88,8 @@ components:
     padding: "0.6rem 1.15rem"
     height: "2.75rem"
   file-tab:
-    backgroundColor: "{colors.manila}"
-    textColor: "{colors.manila-ink}"
+    backgroundColor: "{colors.tab-blue}"
+    textColor: "{colors.tab-ink}"
     rounded: "{rounded.tab}"
     padding: "0.55rem 1rem 0.5rem"
   file-tab-current:
@@ -111,37 +111,38 @@ components:
 
 **Creative North Star: "The Research Card File"**
 
-Osama's record, kept the way a researcher keeps one. The whole site is ruled white card stock with a faint grain. Every section begins on a red heading line, like the top of a fresh index card. The menu is a row of manila divider tabs, and the open tab is the card itself. Headings and figures are set in a sturdy old-style serif; reading text and labels are set in a book face, and prose sits on blue rules; short filing notes are pencilled in the margin. Details stay filed behind their heading and slide up like a card pulled from the box.
+Osama's record, kept the way a researcher keeps one and written in blue ink. The whole site is pale blue ruled paper with a faint grain. Every section begins on a navy heading line, like the top of a fresh index card. The menu is a row of pale blue divider tabs, and the open tab is the card itself. Headings and figures are set in a sturdy old-style serif; reading text and labels are set in a book face, and prose sits on blue rules; short filing notes are pencilled in the margin. Details stay filed behind their heading and slide up like a card pulled from the box.
 
 The visitor is an NGO or UN recruiter, then a hiring manager, often on a phone. The first screen answers who, for what role and where the proof is; everything longer opens on click and prints open. The look replaced the sober report look on 2026-12-17, when the owner asked for "something more grounded like writing on paper background for the whole thing", neither a medical chart nor a developer portfolio. It rejects the stock clinic site, the developer console, cream-and-serif "warm" defaults, and any red cross or red crescent imagery.
 
 **Key Characteristics:**
-- Bright white card stock with grain, never cream; at night, the same card under a desk lamp.
+- Pale blue letter paper with grain, never cream; navy ink; at night, the same letter on a navy desk.
 - Young Serif for headings, figures, tabs and buttons; Literata for reading and labels; a pencil hand only for short notes. No typewriter or monospace face: the owner found it too technical.
-- Blue rules under prose and between rows; one red line under every heading.
-- Manila tabs for the menu; a paper clip and a photo print on the profile.
+- Light blue rules under prose and between rows; one navy line under every heading.
+- Pale blue file tabs for the menu; a paper clip and a photo print on the profile.
 - At most four motions, all off under reduced motion.
 
 ## Colors
 
-A small palette in which every colour means one thing. Each is defined for day and night; print uses the day values.
+Blue ink on pale blue paper: one hue family, with ochre for the second data series and yellow for corrections. Each colour is defined for day and night; print uses the day values. Chosen by the owner on 2026-12-17 from four palettes ("Blue ink letter").
 
 ### Primary
-- **Ribbon Red** (oklch(55% 0.165 28)): the line under every heading (section rule, page title, the name), the open tab's underline, focus rings and the link hover underline. Night: oklch(69% 0.15 30).
+- **Navy Line** (oklch(42% 0.13 262)): the line under every heading (section rule, page title, the name), the open tab's underline, focus rings and the link hover underline. Night: oklch(74% 0.1 252).
+- **Action Navy** (oklch(29% 0.1 262)): buttons and links; hover oklch(37% 0.11 262).
 
 ### Secondary
-- **Blue Rule** (oklch(84.5% 0.045 248)) and **Soft Blue Rule** (oklch(89.5% 0.035 248)): the paper's ruling, under prose lines and between rows. **Strong Blue Rule** (oklch(60% 0.07 250)) outlines buttons and toggles and underlines links.
-- **Manila** (oklch(87.5% 0.062 84)) with **Manila Edge** (oklch(73% 0.075 78)): the file tabs and the header and footer edges. **Ochre** (oklch(62% 0.1 72)) is the second data series and the AI-assisted mark.
+- **Blue Rule** (oklch(85% 0.04 245)) and **Soft Blue Rule** (oklch(90% 0.03 245)): the paper's ruling, under prose lines and between rows. **Strong Blue Rule** (oklch(55% 0.08 255)) outlines buttons and toggles and underlines links.
+- **Tab Blue** (oklch(87.5% 0.04 240)) with **Tab Edge** (oklch(70% 0.06 245)): the file tabs and the header and footer edges. **Ochre** (oklch(62% 0.1 72)) is the second data series and the AI-assisted mark.
 
 ### Tertiary
 - **Highlighter** (oklch(91% 0.13 98)): behind corrected values and selected text only. **Correction Rose** (oklch(94% 0.03 35)) with a dotted underline marks values as received.
 
 ### Neutral
-- **Paper** (oklch(98.9% 0.0035 95)) with a grain texture; **Paper Deep** for the header and footer strip; **Sheet** for figure frames and the photo print.
-- **Heading Ink**, **Ink**, **Ink 2** for text; **Pencil** (oklch(46% 0.006 260)) for labels, notes and secondary text (at least 4.5:1 on paper). Actions are ink-filled.
+- **Paper** (oklch(98% 0.008 240)) with a grain texture; **Paper Deep** for the header and footer strip; **Sheet** for figure frames and the photo print.
+- **Heading Ink**, **Ink**, **Ink 2** are navy-tinted; **Pencil** (oklch(46% 0.03 260)) for labels, notes and secondary text (at least 4.5:1 on paper).
 
 ### Named Rules
-**The One Meaning Rule.** Blue is ruling, red starts a heading, pencil grey is a note, manila is filing, yellow is a correction. A new element takes ink unless it is one of those.
+**The One Meaning Rule.** Light blue is ruling, navy is ink and starts a heading, pencil grey is a note, ochre is the second series, yellow is a correction. A new element takes ink unless it is one of those.
 **The Highlighter Rule.** Yellow appears only behind corrected data and selected text.
 
 ## Typography
@@ -153,8 +154,8 @@ A small palette in which every colour means one thing. Each is defined for day a
 **Character:** A written record card: a warm, sturdy old-style serif for anything you scan (names, headings, figures, tabs, buttons), a book face for anything you read, and a quick pencil hand for a few filing notes. Young Serif has one weight; weight synthesis is off so it is never faked bold. Noto Naskh Arabic sets the Arabic letter in the samples.
 
 ### Hierarchy
-- **Display** (400, clamp(2.3rem, 5.6vw, 3.7rem), 1.05): the name, on a red line.
-- **Headline** (400, clamp(1.9rem, 4vw, 2.9rem), 1.12): inner page titles, on a red line.
+- **Display** (400, clamp(2.3rem, 5.6vw, 3.7rem), 1.05): the name, on a navy line.
+- **Headline** (400, clamp(1.9rem, 4vw, 2.9rem), 1.12): inner page titles, on a navy line.
 - **Title** (400, 1.25 to 1.6rem, 1.2): section heads, directory rows and sample titles.
 - **Body** (400, 1.0625rem, 1.65; 1.75rem on ruled text): prose at most 68ch.
 - **Label** (Literata 650, 0.74rem, uppercase, 0.06em): field names, group titles, table heads.
@@ -165,7 +166,7 @@ A small palette in which every colour means one thing. Each is defined for day a
 
 ## Layout
 
-A 72rem column with a fluid gutter. Sections open with a red line across the text column, then a 14rem heading column beside the content; below 860px the heading stacks. The profile opens on the name and lead on rules beside a clipped photo print, then four facts on blue-ruled rows. The logo board is a ruled grid; the directory, timeline and folds are ruled rows. On phones the tabs scroll sideways and the photo sits beside the name.
+A 72rem column with a fluid gutter. Sections open with a navy line across the text column, then a 14rem heading column beside the content; below 860px the heading stacks. The profile opens on the name and lead on rules beside a clipped photo print, then four facts on blue-ruled rows. The logo board is a ruled grid; the directory, timeline and folds are ruled rows. On phones the tabs scroll sideways and the photo sits beside the name.
 
 ## Elevation & Depth
 
@@ -176,22 +177,22 @@ Flat paper. The only depth is physical: the paper clip's small shadow, the curre
 
 ## Shapes
 
-Square corners everywhere except the file tabs (0.3rem on top) and the round grip of the before/after wipe. Lines are 1px blue rules and 1.5px red heading lines. The plus/minus toggle is a 1.75rem square.
+Square corners everywhere except the file tabs (0.3rem on top) and the round grip of the before/after wipe. Lines are 1px blue rules and 1.5px navy heading lines. The plus/minus toggle is a 1.75rem square.
 
 ## Components
 
 ### Buttons
 - **Shape:** square (0), min height 2.75rem, label in the heading serif.
-- **Primary:** ink field, paper text; hover lightens the ink.
+- **Primary:** navy field, paper text; hover lightens the navy.
 - **Ghost:** paper field with a strong blue rule border; hover turns the border to ink.
-- **Focus:** 2px ribbon-red outline, 3px offset.
+- **Focus:** 2px navy outline, 3px offset.
 - **Text link with arrow:** heading serif; the arrow moves 3px on hover.
 
 ### File tabs (signature)
-Manila tabs with rounded top corners sit on the header's manila edge. Inactive tabs sit 0.2rem low and rise on hover. The current tab is paper, joins the page below and carries a red underline. On phones the row scrolls sideways.
+Pale blue tabs with rounded top corners sit on the header's edge. Inactive tabs sit 0.2rem low and rise on hover. The current tab is paper, joins the page below and carries a navy underline. On phones the row scrolls sideways.
 
 ### Folds (signature)
-A heading row with one line and a square plus toggle. Open, the toggle fills with ink and the plus becomes a minus; the body slides up 0.6rem and fades in over 0.42s, like a card pulled from the box. Links into a closed fold open it first; every fold prints open.
+A heading row with one line and a square plus toggle. Open, the toggle fills with navy and the plus becomes a minus; the body slides up 0.6rem and fades in over 0.42s, like a card pulled from the box. Links into a closed fold open it first; every fold prints open.
 
 ### Ruled text
 Prose in folds, the lead, "Why data" and the reference quotes sit on soft blue rules.
@@ -222,7 +223,7 @@ Wordmark with the Health Icons medical-records mark (paper glyph on an ink squar
 
 ### Don't:
 - **Don't** use cream or parchment grounds, rounded panels, pill chips, gradients or glass.
-- **Don't** use red for anything but heading lines, focus and the hover underline.
+- **Don't** bring back red or a second accent hue; navy and its blues carry the page.
 - **Don't** set body text in the heading serif or the pencil hand, and don't bring back a typewriter or monospace face.
 - **Don't** add a small label above a heading, or number sections.
 - **Don't** use a red cross, red crescent or another organisation's branding.

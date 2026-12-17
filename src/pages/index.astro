@@ -310,7 +310,7 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     font-size: clamp(2.3rem, 5.6vw, 3.7rem);
     line-height: 1.05;
     padding-bottom: 0.7rem;
-    background: linear-gradient(var(--red), var(--red)) 0 100% / 100% 1.5px no-repeat;
+    background: linear-gradient(var(--head-line), var(--head-line)) 0 100% / 100% 1.5px no-repeat;
   }
   .role {
     margin: 0.85rem 0 0;
@@ -439,7 +439,7 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
   }
   /* At night the logos stay on a white card laid on the desk. */
   :global([data-theme='dark']) .orgs li:not(.dark) {
-    background: oklch(96% 0.006 90);
+    background: oklch(96.5% 0.008 240);
   }
   :global([data-theme='dark']) .orgs li:not(.dark) .o-what {
     color: oklch(35% 0.01 260);
@@ -567,7 +567,7 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
   }
   .dir-row:hover .dir-title,
   .dir-row:focus-visible .dir-title {
-    text-decoration-color: var(--red);
+    text-decoration-color: var(--head-line);
   }
   .dir-row:hover .dir-arrow,
   .dir-row:focus-visible .dir-arrow {
