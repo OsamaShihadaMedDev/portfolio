@@ -37,7 +37,9 @@ const unaided = s.made === 'Osama’s own work.';
   h2 {
     font-size: clamp(1.25rem, 2.2vw, 1.5rem);
     line-height: 1.25;
-    max-width: 40ch;
+    /* As wide as the line under it: a narrow balanced title broke short ones in two. */
+    max-width: 68ch;
+    text-wrap: pretty;
     scroll-margin-top: 5rem;
   }
   .task {

@@ -146,6 +146,8 @@ body {
   font-size: 1.0625rem;
   line-height: 1.65;
   font-optical-sizing: auto;
+  /* Young Serif's default figures are old-style (a short 2, a dropping 3); lining figures keep every number one height. */
+  font-variant-numeric: lining-nums;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -256,7 +258,7 @@ strong {
 table,
 .frame,
 .tnum {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* A measurement frame: date, window, n. */
@@ -274,6 +276,12 @@ table,
 
 .prose {
   max-width: 68ch;
+}
+
+/* The way back at the foot of every inner page. */
+.back {
+  margin: 3rem 0 0;
+  font-weight: 600;
 }
 .prose ul,
 .prose ol {
@@ -632,10 +640,10 @@ td .now {
   :root,
   :root[data-theme='dark'] {
     --bg: #fff;
-    --bg-deep: #f4f2ec;
+    --bg-deep: #eef2f7;
     --surface: #fff;
     --head-line: #24386b;
-    --manila: #efe0b5;
+    --manila: #dfe8f2;
     --surface-2: #f3f5f7;
     --line: #d5dbe1;
     --line-strong: #9aa6b2;

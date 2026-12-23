@@ -106,12 +106,12 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
       <div class="wrap footer-inner">
         <div>
           <p class="footer-name">{profile.name}</p>
-          <p>{profile.title} · {profile.location}</p>
+          <p>{profile.title}<br />{profile.location}</p>
         </div>
         <ul class="footer-links">
           <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
           <li><a href={profile.linkedin} rel="me">LinkedIn profile</a></li>
-          <li><a href={url('cv/')}>CV (print or save as PDF)</a></li>
+          <li><a href={url('cv/')}>CV to print or save as PDF</a></li>
           <li><a href={url('Osama-Shihada-CV.docx')} download>CV as a Word file</a></li>
         </ul>
         <div class="footer-meta">

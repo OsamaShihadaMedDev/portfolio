@@ -261,6 +261,8 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
     font-weight: 700;
     color: var(--ink);
     line-height: 1.3;
+    /* Fill the line before breaking; balanced wrapping split "(trauma / bay)" and "Al- / Azhar". */
+    text-wrap: pretty;
   }
   .place {
     font-weight: 500;

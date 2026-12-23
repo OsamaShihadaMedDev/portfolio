@@ -9,7 +9,7 @@ export const profile = {
   email: 'osama200az@gmail.com',
   linkedin: 'https://www.linkedin.com/in/osamashihada',
   linkedinLabel: 'linkedin.com/in/osamashihada',
-  updated: '2026-12-14',
+  updated: '2026-12-23',
   availability: 'Available immediately',
   pitch:
     'MBBS graduate with clinical experience from a war-time trauma bay, research on displaced patients across several Gaza hospitals, and practical skills in Excel, reporting and data protection. Creator of StudyBuddy AI, a study platform supporting medical students in Gaza. Looking for health information, MEAL and data roles with humanitarian organisations in Gaza.',

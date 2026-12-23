@@ -281,7 +281,7 @@ const arrow = 'M3 8h9M8.5 4l4 4-4 4';
   }
   .steps li::marker {
     color: var(--ink-3);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
   }
   .steps strong {
     display: block;
@@ -343,7 +343,7 @@ const arrow = 'M3 8h9M8.5 4l4 4-4 4';
     background: var(--before);
   }
   .n {
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
     font-size: 1rem;
     font-weight: 650;
     color: var(--heading);
@@ -358,18 +358,11 @@ const arrow = 'M3 8h9M8.5 4l4 4-4 4';
   .limits li {
     margin-bottom: 0.4rem;
   }
-  .back {
-    margin: 3rem 0 0;
-    font-weight: 600;
-  }
 
   @media (max-width: 860px) {
     .t-grid,
     .shots {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .t-cover {
-      order: -1;
     }
   }
   @media print {
