@@ -120,7 +120,7 @@ The visitor is an NGO or UN recruiter, then a hiring manager, often on a phone. 
 - Young Serif for headings, figures, tabs and buttons; Literata for reading and labels; a pencil hand only for short notes. No typewriter or monospace face: the owner found it too technical.
 - Light blue rules under prose and between rows; one navy line under every heading.
 - Pale blue file tabs for the menu; a paper clip and a photo print on the profile.
-- At most four motions, all off under reduced motion.
+- Motion is the ink and paper being handled: lines drawn in, notes written, the print laid down. Under reduced motion the page arrives finished.
 
 ## Colors
 
@@ -185,15 +185,16 @@ Square corners everywhere except the file tabs (0.3rem on top) and the round gri
 - **Shape:** square (0), min height 2.75rem, label in the heading serif.
 - **Primary:** navy field, paper text; hover lightens the navy.
 - **Ghost:** paper field with a strong blue rule border; hover turns the border to ink.
-- **Pressed:** the button sinks 1px; a primary returns to full navy, a ghost takes a pale blue fill. The theme switch and the fold toggle sink the same way.
+- **Pressed:** the button sinks 1px over 0.12s; a primary returns to full navy, a ghost takes a pale blue fill. The theme switch and the fold toggle sink the same way.
+- **Hover is for a mouse only:** every hover style sits inside `@media (hover: hover) and (pointer: fine)`, because a tap on a phone leaves :hover stuck on. Touch gets the pressed state instead, and taps never flash grey.
 - **Focus:** 2px navy outline, 3px offset.
 - **Text link with arrow:** heading serif; the arrow moves 3px on hover.
 
 ### File tabs (signature)
-Pale blue tabs with rounded top corners sit on the header's edge. Inactive tabs sit 0.2rem low and rise on hover. The current tab is paper, joins the page below and carries a navy underline. On phones the row scrolls sideways.
+Pale blue tabs with rounded top corners sit on the header's edge. Inactive tabs sit 0.2rem low and rise on hover (on a phone, while pressed). The current tab is paper, joins the page below and carries a navy underline. On phones the row scrolls sideways.
 
 ### Folds (signature)
-A heading row with one line and a square plus toggle. Open, the toggle fills with navy and the plus becomes a minus; the body slides up 0.6rem and fades in over 0.42s, like a card pulled from the box. Links into a closed fold open it first; every fold prints open.
+A heading row with one line and a square plus toggle. Open, the toggle fills with navy and the plus becomes a minus; the body slides up 0.6rem and fades in over 0.3s, like a card pulled from the box. Links into a closed fold open it first; every fold prints open.
 
 ### Ruled text
 Prose in folds, the lead, "Why data" and the reference quotes sit on soft blue rules.
@@ -207,11 +208,19 @@ A ruled grid of organisation logos in their own colours, printed onto the paper 
 ### Navigation
 Wordmark with the Health Icons medical-records mark (paper glyph on an ink square), the five file tabs, and a square theme toggle.
 
-### Motion (at most four)
-1. **Folds** slide up and fade in (0.42s ease-out), and close the same way.
-2. **Arrows** lean the way they point; tabs rise on hover.
-3. **Wipe** between raw and cleaned data, driven by the reader.
-4. **Dashboard** bars grow and figures count up once when opened.
+### Motion
+Everything moves as ink or paper would, and only once. Text never moves. Without JavaScript, under reduced motion and in print, every line, note and photo is simply there.
+
+1. **Ink lines** (the navy line under each heading, above each section and tool, and under the filter) draw left to right in 0.8s ease-out the first time they scroll into view, once per page per visit (sessionStorage). The class `ink-rule` (`rule-foot` for a line at the bottom) opts an element in; `--ink-delay` staggers it.
+2. **Pencil notes** write themselves in left to right (a 0.9s clip) after their line is drawn.
+3. **Photo print** on the profile is laid down on the first view (0.7s, straightening from a slight tilt), then the paper clip goes on (0.35s).
+4. **Photo lift**: under a mouse the print straightens a little and casts a shadow (0.4s). Not on touch.
+5. **Page turn**: moving between pages crossfades (0.22s), and the open tab's underline slides to the new tab (0.32s). Off under reduced motion.
+6. **Theme toggle**: sun and moon swap with a turn and fade (0.24s).
+7. **Folds** slide up and fade in (0.3s ease-out, inside the 300ms a UI motion gets), and close the same way.
+8. **Arrows** lean the way they point; tabs rise on hover.
+9. **Wipe** between raw and cleaned data, driven by the reader.
+10. **Dashboard** bars grow and figures count up once when opened.
 
 ## Do's and Don'ts
 

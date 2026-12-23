@@ -126,6 +126,8 @@
 }
 
 html {
+  /* No grey flash on tap: every control has its own pressed state instead. */
+  -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
   font-synthesis-weight: none;
   scroll-padding-top: 5rem;
@@ -160,6 +162,18 @@ body {
 img {
   max-width: 100%;
   display: block;
+}
+
+/* Taps answer at once (no double-tap-zoom wait), and holding a control does not select its label. */
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+button,
+.btn {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* Links are ink, underlined with the paper's blue rule. */
@@ -249,6 +263,55 @@ strong {
   letter-spacing: 0.01em;
 }
 
+/* ---------- Ink: the navy lines are drawn and the pencil notes written, once per page per visit ----------
+   Every heading line is a 1.5px strip that grows from the left (transform only). The head script adds .ink to
+   <html> only when motion is welcome and this page has not been seen this visit; the script at the foot of the
+   page marks each line .inked as it comes into view. Without .ink, everything is simply drawn. */
+.sec-grid,
+.page-head h1,
+.ink-rule {
+  position: relative;
+}
+.sec-grid::before,
+.page-head h1::before,
+.ink-rule::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--rule-inset, 0);
+  right: var(--rule-inset, 0);
+  height: 1.5px;
+  background: var(--head-line);
+  transform-origin: left center;
+  pointer-events: none;
+  transition: transform 0.8s var(--ease-out) var(--ink-delay, 0s);
+}
+/* Lines under a heading sit at its foot. */
+.page-head h1::before,
+.ink-rule.rule-foot::before {
+  top: auto;
+  bottom: 0;
+}
+.page-head h1::before {
+  right: auto;
+  width: min(100%, 34rem);
+}
+.sec-grid {
+  --rule-inset: var(--gutter);
+}
+.pencil {
+  transition: clip-path 0.9s cubic-bezier(0.45, 0.05, 0.35, 1) var(--ink-delay, 0.25s);
+}
+:root.ink :is(.sec-grid, .page-head h1, .ink-rule):not(.inked)::before {
+  transform: scaleX(0);
+}
+:root.ink .pencil:not(.inked) {
+  clip-path: inset(-0.3em 100% -0.4em -0.2em);
+}
+:root.ink .pencil.inked {
+  clip-path: inset(-0.3em -0.4em -0.4em -0.2em);
+}
+
 /* Heading-face text outside headings. */
 .typed {
   font-family: var(--type);
@@ -303,9 +366,8 @@ table,
   font-size: clamp(1.9rem, 4vw, 2.9rem);
   line-height: 1.12;
   max-width: 26ch;
+  /* The navy heading line is drawn by ::before (see Ink). */
   padding-bottom: 0.55rem;
-  /* The card's red heading line. */
-  background: linear-gradient(var(--head-line), var(--head-line)) 0 100% / min(100%, 34rem) 1.5px no-repeat;
 }
 .page-head .sub {
   margin: 1rem 0 0;
@@ -352,7 +414,6 @@ table,
   text-decoration: none;
   cursor: pointer;
   background: none;
-  -webkit-tap-highlight-color: transparent;
 }
 .btn > span {
   display: inline-flex;
@@ -364,7 +425,8 @@ table,
   transition:
     background-color 0.15s,
     color 0.15s,
-    border-color 0.15s;
+    border-color 0.15s,
+    translate 0.12s var(--ease-out);
 }
 .btn svg {
   width: 1rem;
@@ -376,17 +438,20 @@ table,
   color: var(--on-green);
   border: 1px solid var(--green);
 }
-.btn.primary:hover > span {
-  background: var(--green-hover);
-  border-color: var(--green-hover);
-}
 .btn.ghost > span {
   color: var(--heading);
   border: 1px solid var(--line-strong);
   background: var(--bg);
 }
-.btn.ghost:hover > span {
-  border-color: var(--heading);
+/* Hover only where there is a mouse: on a phone a tap leaves :hover stuck on until the next tap elsewhere. */
+@media (hover: hover) and (pointer: fine) {
+  .btn.primary:hover > span {
+    background: var(--green-hover);
+    border-color: var(--green-hover);
+  }
+  .btn.ghost:hover > span {
+    border-color: var(--heading);
+  }
 }
 /* Pressed: the button sinks a hair into the paper, and the hover tint gives way to a firmer one. */
 .btn:active > span {
@@ -419,7 +484,7 @@ details.fold > summary:active .pm {
   font-weight: 700;
   text-decoration: none;
 }
-.go:hover {
+.go:focus-visible {
   text-decoration: underline;
 }
 .go svg {
@@ -434,24 +499,35 @@ details.fold > summary:active .pm {
 .go svg {
   transition: transform 0.3s var(--ease-out);
 }
-.btn:hover svg.to-right,
-.nudge:hover svg.to-right,
-.go:hover svg.to-right,
-.nudge:focus-visible svg.to-right {
+.nudge:focus-visible svg.to-right,
+.go:focus-visible svg.to-right {
   transform: translateX(3px);
 }
-.btn:hover svg.to-down,
-.nudge:hover svg.to-down,
-.go:hover svg.to-down,
-.nudge:focus-visible svg.to-down {
+.nudge:focus-visible svg.to-down,
+.go:focus-visible svg.to-down {
   transform: translateY(2px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .go:hover {
+    text-decoration: underline;
+  }
+  .btn:hover svg.to-right,
+  .nudge:hover svg.to-right,
+  .go:hover svg.to-right {
+    transform: translateX(3px);
+  }
+  .btn:hover svg.to-down,
+  .nudge:hover svg.to-down,
+  .go:hover svg.to-down {
+    transform: translateY(2px);
+  }
+  .lift:hover {
+    border-color: var(--line-strong);
+  }
 }
 
 .lift {
   transition: border-color 0.15s;
-}
-.lift:hover {
-  border-color: var(--line-strong);
 }
 
 /* A small label: tool names, notices. Text only, no pill. */
@@ -482,7 +558,6 @@ details.fold > summary {
   padding: 1rem 0 1.05rem;
   cursor: pointer;
   list-style: none;
-  -webkit-tap-highlight-color: transparent;
 }
 details.fold > summary::-webkit-details-marker {
   display: none;
@@ -490,9 +565,14 @@ details.fold > summary::-webkit-details-marker {
 details.fold > summary:focus-visible {
   outline-offset: 2px;
 }
-details.fold > summary:hover .fold-title {
-  text-decoration: underline 1.5px var(--head-line);
-  text-underline-offset: 0.22em;
+@media (hover: hover) and (pointer: fine) {
+  details.fold > summary:hover .fold-title {
+    text-decoration: underline 1.5px var(--head-line);
+    text-underline-offset: 0.22em;
+  }
+  details.fold > summary:hover .pm {
+    border-color: var(--heading);
+  }
 }
 .fold-title {
   font-weight: 640;
@@ -511,7 +591,8 @@ details.fold > summary:hover .fold-title {
   color: var(--heading);
   transition:
     border-color 0.15s,
-    background-color 0.15s;
+    background-color 0.15s,
+    translate 0.12s var(--ease-out);
 }
 .pm::before,
 .pm::after {
@@ -531,9 +612,6 @@ details.fold > summary:hover .fold-title {
 details.fold[open] > summary .pm::after {
   rotate: 0deg;
 }
-details.fold > summary:hover .pm {
-  border-color: var(--heading);
-}
 details.fold[open] > summary .pm {
   background: var(--heading);
   border-color: var(--heading);
@@ -545,11 +623,12 @@ details.fold::details-content {
   overflow-y: clip;
   opacity: 0;
   translate: 0 0.6rem;
+  /* 0.3s: folds open often here, so they stay inside the 300ms a UI motion gets. */
   transition:
-    block-size 0.42s var(--ease-out),
-    opacity 0.3s var(--ease-out),
-    translate 0.42s var(--ease-out),
-    content-visibility 0.42s allow-discrete;
+    block-size 0.3s var(--ease-out),
+    opacity 0.22s var(--ease-out),
+    translate 0.3s var(--ease-out),
+    content-visibility 0.3s allow-discrete;
 }
 details.fold[open]::details-content {
   block-size: auto;
@@ -622,8 +701,7 @@ td .now {
   grid-template-columns: 14rem minmax(0, 1fr);
   gap: 1rem clamp(2rem, 5vw, 4rem);
   padding-top: 1.1rem;
-  /* The card's red heading line spans the text column, not the page margins. */
-  background: linear-gradient(var(--head-line), var(--head-line)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1.5px no-repeat;
+  /* The navy heading line (::before, see Ink) spans the text column, not the page margins. */
 }
 .sec-head {
   font-size: 1.25rem;
@@ -637,6 +715,23 @@ td .now {
   .sec-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ---------- Page changes: a quick cross-fade, and the open tab slides to its new place ----------
+   Browsers without cross-document view transitions change pages as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-group(current-tab) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -699,6 +794,13 @@ td .now {
   .no-print,
   .pm {
     display: none !important;
+  }
+  /* Paper never waits for ink. */
+  :root.ink :is(.sec-grid, .page-head h1, .ink-rule)::before {
+    transform: none !important;
+  }
+  :root.ink .pencil {
+    clip-path: none !important;
   }
   a {
     color: inherit;

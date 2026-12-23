@@ -94,7 +94,7 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
   <header class="hero" aria-label="Introduction">
     <div class="wrap hero-grid" data-photo={hasPhoto ? '' : undefined}>
       <div class="hero-main">
-        <h1>{profile.name}</h1>
+        <h1 class="ink-rule rule-foot">{profile.name}</h1>
         <p class="role">{profile.title} · {profile.focus}</p>
         <h2 class="sr-only">Summary</h2>
         <p class="lead ruled">{profile.forYourTeam[0]}</p>
@@ -307,12 +307,12 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     grid-area: main;
     padding-bottom: 0.25rem;
   }
-  /* The name is typed on the card's red heading line. */
+  /* The name sits on a navy line, drawn in when the page first opens (see Ink in global.css). */
   h1 {
+    --ink-delay: 0.1s;
     font-size: clamp(2.3rem, 5.6vw, 3.7rem);
     line-height: 1.05;
     padding-bottom: 0.7rem;
-    background: linear-gradient(var(--head-line), var(--head-line)) 0 100% / 100% 1.5px no-repeat;
   }
   .role {
     margin: 0.85rem 0 0;
@@ -328,6 +328,7 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     max-width: 40ch;
   }
   .cta-note {
+    --ink-delay: 1.05s;
     font-size: 1.45rem;
     margin-left: 0.35rem;
   }
@@ -347,6 +348,38 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     background: var(--surface);
     border: 1px solid color-mix(in oklch, var(--ink) 14%, transparent);
     rotate: 1.2deg;
+    transition:
+      rotate 0.4s var(--ease-out),
+      translate 0.4s var(--ease-out),
+      box-shadow 0.4s var(--ease-out);
+  }
+  /* Under the mouse the print is picked up off the desk: it straightens a little and casts a shadow (the Desk Rule). */
+  @media (hover: hover) and (pointer: fine) {
+    .portrait:hover {
+      rotate: 0.3deg;
+      translate: 0 -4px;
+      box-shadow: 0 16px 24px -16px oklch(20% 0.04 260 / 0.45);
+    }
+  }
+  /* First view this visit: the print is laid on the card after the name's line is drawn, then clipped on. */
+  :global(:root.ink) .portrait {
+    animation: print-down 0.7s var(--ease-out) 0.35s backwards;
+  }
+  :global(:root.ink) .clip {
+    animation: clip-on 0.35s var(--ease-out) 0.95s backwards;
+  }
+  @keyframes print-down {
+    from {
+      opacity: 0;
+      translate: 0 -14px;
+      rotate: -1.8deg;
+    }
+  }
+  @keyframes clip-on {
+    from {
+      opacity: 0;
+      translate: 0 -8px;
+    }
   }
   .portrait :global(.photo) {
     width: 100%;
@@ -570,12 +603,22 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
     color: var(--heading);
     transition: transform 0.3s var(--ease-out);
   }
-  .dir-row:hover .dir-title,
   .dir-row:focus-visible .dir-title {
     text-decoration-color: var(--head-line);
   }
-  .dir-row:hover .dir-arrow,
   .dir-row:focus-visible .dir-arrow {
+    transform: translateX(4px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .dir-row:hover .dir-title {
+      text-decoration-color: var(--head-line);
+    }
+    .dir-row:hover .dir-arrow {
+      transform: translateX(4px);
+    }
+  }
+  /* On a touch screen the row answers the press instead. */
+  .dir-row:active .dir-arrow {
     transform: translateX(4px);
   }
 

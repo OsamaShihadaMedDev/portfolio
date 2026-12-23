@@ -22,7 +22,7 @@ const times = (a: number, b: number) => (b / a).toFixed(1);
         StudyBuddy AI · Gaza · October – November 2026
       </p>
 
-      <ul class="figures" aria-label="Key figures">
+      <ul class="figures ink-rule" aria-label="Key figures">
         <li><span class="f-n">{funnel[0].n}</span><span class="f-l">medical students enrolled</span></li>
         <li><span class="f-n">{funnel[1].n}</span><span class="f-l">redeemed their access code in the first 8 days</span></li>
         <li><span class="f-n">{times(activity[0].before, activity[0].during)}×</span><span class="f-l">question-bank answers against the 8 days before</span></li>
@@ -38,7 +38,7 @@ const times = (a: number, b: number) => (b / a).toFixed(1);
     </div>
   </section>
 
-  <div class="wrap folds">
+  <div class="wrap folds ink-rule">
   {/* Bars grow and figures count up when the dashboard is opened (script at the end). */}
   <details class="fold dash" id="dashboard" data-dash>
     <summary>
@@ -425,7 +425,6 @@ const times = (a: number, b: number) => (b / a).toFixed(1);
     list-style: none;
     margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
     padding: 1.1rem 0 0;
-    border-top: 1.5px solid var(--head-line);
   }
   .figures li {
     display: grid;
@@ -461,7 +460,7 @@ const times = (a: number, b: number) => (b / a).toFixed(1);
   /* ---------- the folds ---------- */
   .folds {
     margin-top: clamp(1.5rem, 4vw, 2.5rem);
-    background: linear-gradient(var(--head-line), var(--head-line)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1.5px no-repeat;
+    --rule-inset: var(--gutter);
     padding-top: 2px;
   }
   .s-text {
@@ -573,7 +572,7 @@ const times = (a: number, b: number) => (b / a).toFixed(1);
   .panel.in .b-fill {
     transform: scaleX(var(--p));
     transition: transform 1.1s var(--ease-out);
-    transition-delay: calc(0.08s + var(--i) * 0.11s);
+    transition-delay: calc(0.08s + var(--i) * 0.07s);
   }
 
   .pairs {

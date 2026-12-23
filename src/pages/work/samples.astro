@@ -47,7 +47,7 @@ const filters = [
 
   <div class="wrap">
     {/* Hidden until the script runs: without JavaScript every sample simply shows. */}
-    <div class="filter no-print" data-filter data-map={JSON.stringify(tagMap)} hidden>
+    <div class="filter no-print ink-rule rule-foot" data-filter data-map={JSON.stringify(tagMap)} hidden>
       <span class="filter-label" id="filter-label">Show</span>
       <div class="chips" role="group" aria-labelledby="filter-label">
         {
@@ -717,7 +717,6 @@ const filters = [
     gap: 0.4rem 1.25rem;
     margin-top: clamp(1.75rem, 4vw, 2.5rem);
     padding-bottom: 0.6rem;
-    border-bottom: 1.5px solid var(--head-line);
   }
   .filter[hidden] {
     display: none;
@@ -743,9 +742,14 @@ const filters = [
     cursor: pointer;
     color: var(--ink-2);
   }
-  .chip:hover {
+  @media (hover: hover) and (pointer: fine) {
+    .chip:hover {
+      color: var(--heading);
+      border-bottom-color: var(--line-strong);
+    }
+  }
+  .chip:active {
     color: var(--heading);
-    border-bottom-color: var(--line-strong);
   }
   .chip[aria-pressed='true'] {
     color: var(--heading);
@@ -860,9 +864,13 @@ const filters = [
     cursor: grab;
     transition: transform 0.5s var(--spring);
   }
-  .grip:hover,
   .dragging .grip {
     transform: scale(1.12);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .grip:hover {
+      transform: scale(1.12);
+    }
   }
   .dragging .grip {
     cursor: grabbing;

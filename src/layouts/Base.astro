@@ -61,6 +61,13 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
         var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         document.querySelector('meta[name="theme-color"]').content = dark ? '#121826' : '#e6edf5';
+        // Ink: draw this page's lines and notes only on its first view this visit, and only when motion is welcome.
+        try {
+          var seen = JSON.parse(sessionStorage.getItem('inked') || '[]');
+          if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches && seen.indexOf(location.pathname) < 0) {
+            document.documentElement.classList.add('ink');
+          }
+        } catch (e) {}
       })();
     </script>
   </head>
@@ -146,6 +153,25 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
         } catch {}
         if (!saved) apply(e.matches);
       });
+
+      // Ink: each heading line draws, and each pencil note is written, as it comes into view; once, then left alone.
+      if (root.classList.contains('ink')) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('inked');
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        document.querySelectorAll('.sec-grid, .page-head h1, .ink-rule, .pencil').forEach((el) => io.observe(el));
+        try {
+          const seen: string[] = JSON.parse(sessionStorage.getItem('inked') || '[]');
+          if (!seen.includes(location.pathname)) sessionStorage.setItem('inked', JSON.stringify([...seen, location.pathname]));
+        } catch {}
+      }
 
       // Folds: a link to something inside a closed fold opens it first, so the link lands where it points.
       const reveal = (hash: string) => {
@@ -262,7 +288,13 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
       translate 0.2s var(--ease-out),
       background-color 0.15s;
   }
-  nav a:hover {
+  /* A tab rises under the mouse; on a phone it rises while pressed, so nothing stays raised after a tap. */
+  @media (hover: hover) and (pointer: fine) {
+    nav a:hover {
+      translate: 0 0;
+    }
+  }
+  nav a:active {
     translate: 0 0;
   }
   /* The open tab is the page itself: paper, joined to the card below. */
@@ -273,6 +305,8 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
     color: var(--heading);
     border-color: var(--manila-edge);
     box-shadow: 0 -2px 6px -3px oklch(30% 0.06 260 / 0.25);
+    /* On a page change the open tab slides from the old place to the new one. */
+    view-transition-name: current-tab;
   }
   nav a[aria-current='page']::after {
     content: '';
@@ -295,10 +329,15 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
     background: var(--bg);
     color: var(--heading);
     cursor: pointer;
-    transition: border-color 0.15s;
+    transition:
+      border-color 0.15s,
+      background-color 0.12s,
+      translate 0.12s var(--ease-out);
   }
-  .theme:hover {
-    border-color: var(--heading);
+  @media (hover: hover) and (pointer: fine) {
+    .theme:hover {
+      border-color: var(--heading);
+    }
   }
   .theme:active {
     background: var(--green-soft);
@@ -317,15 +356,23 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
     fill: currentColor;
     stroke: none;
   }
-  /* Shows the mode you would switch to. */
-  .t-sun {
-    display: none;
+  /* Shows the mode you would switch to. The two icons share one cell and trade places with a quarter turn. */
+  .theme svg {
+    transition:
+      opacity 0.18s var(--ease-out),
+      scale 0.24s var(--ease-out),
+      rotate 0.24s var(--ease-out);
+  }
+  .t-sun,
+  :global([data-theme='dark']) .t-moon {
+    opacity: 0;
+    scale: 0.55;
+    rotate: -70deg;
   }
   :global([data-theme='dark']) .t-sun {
-    display: block;
-  }
-  :global([data-theme='dark']) .t-moon {
-    display: none;
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
   }
 
   @media (max-width: 920px) {
