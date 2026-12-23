@@ -185,6 +185,7 @@ Square corners everywhere except the file tabs (0.3rem on top) and the round gri
 - **Shape:** square (0), min height 2.75rem, label in the heading serif.
 - **Primary:** navy field, paper text; hover lightens the navy.
 - **Ghost:** paper field with a strong blue rule border; hover turns the border to ink.
+- **Pressed:** the button sinks 1px; a primary returns to full navy, a ghost takes a pale blue fill. The theme switch and the fold toggle sink the same way.
 - **Focus:** 2px navy outline, 3px offset.
 - **Text link with arrow:** heading serif; the arrow moves 3px on hover.
 

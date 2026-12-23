@@ -300,6 +300,10 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
   .theme:hover {
     border-color: var(--heading);
   }
+  .theme:active {
+    background: var(--green-soft);
+    translate: 0 1px;
+  }
   .theme svg {
     grid-area: 1 / 1;
     width: 1.15rem;

@@ -388,6 +388,20 @@ table,
 .btn.ghost:hover > span {
   border-color: var(--heading);
 }
+/* Pressed: the button sinks a hair into the paper, and the hover tint gives way to a firmer one. */
+.btn:active > span {
+  translate: 0 1px;
+}
+.btn.primary:active > span {
+  background: var(--green);
+  border-color: var(--green);
+}
+.btn.ghost:active > span {
+  background: var(--green-soft);
+}
+details.fold > summary:active .pm {
+  translate: 0 1px;
+}
 .btn:focus-visible {
   outline: none;
 }

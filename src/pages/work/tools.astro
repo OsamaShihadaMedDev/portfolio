@@ -23,7 +23,7 @@ const arrow = 'M3 8h9M8.5 4l4 4-4 4';
 
   <div class="wrap">
     {
-      tools.map((t) => (
+      tools.map((t, i) => (
         <article class="tool" aria-labelledby={t.id}>
           <div class="t-grid">
             <div class="t-text">
@@ -59,7 +59,7 @@ const arrow = 'M3 8h9M8.5 4l4 4-4 4';
             </div>
             <figure class="t-cover">
               <div class="shot-frame">
-                <Image src={t.cover} widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 34rem" alt={t.coverAlt} />
+                <Image src={t.cover} widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 34rem" alt={t.coverAlt} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
               </div>
               <figcaption>
                 {t.id === 'clinical-reasoning' ? 'The start page. The scores on the right are the tool’s own sample, not a real patient.' : 'The start page.'}
