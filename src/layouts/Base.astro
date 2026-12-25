@@ -124,6 +124,20 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
             }
           </ul>
         </nav>
+        {
+          shown('ar') && (
+            <a
+              class="lang"
+              href={url(ar ? '' : 'ar/')}
+              lang={ar ? 'en' : 'ar'}
+              hreflang={ar ? 'en' : 'ar'}
+              dir={ar ? 'ltr' : 'rtl'}
+              title={ar ? 'This page in English' : 'الصفحة بالعربية'}
+            >
+              {ar ? 'English' : 'العربية'}
+            </a>
+          )
+        }
         <button class="theme" type="button" aria-label={t?.dark ?? 'Dark mode'} aria-pressed="false" title={t?.dark ?? 'Dark mode'}>
           <svg class="t-sun" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4.2"></circle>
@@ -151,7 +165,6 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
           <li><a href={profile.linkedin} rel="me">{t?.linkedin ?? 'LinkedIn profile'}</a></li>
           <li><a href={url('cv/')}>{t?.print ?? 'CV to print or save as PDF'}</a></li>
           <li><a href={url('Osama-Shihada-CV.docx')} download>{t?.word ?? 'CV as a Word file'}</a></li>
-          {ar ? <li><a href={url('')} lang="en" dir="ltr">English</a></li> : shown('ar') && <li><a href={url('ar/')} lang="ar" dir="rtl" hreflang="ar">بالعربية</a></li>}
         </ul>
         <div class="footer-meta">
           <p>{ar ? `${t!.updated}: ${new Date(profile.updated + 'T00:00:00Z').toLocaleDateString('ar-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}` : `Updated ${formatDate(profile.updated)}.`}</p>
@@ -375,6 +388,41 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
     background: var(--head-line);
   }
 
+  /* The other language, beside the theme switch: the same square-cornered key, with a word in it. */
+  .lang {
+    display: grid;
+    place-items: center;
+    align-self: center;
+    height: 2.4rem;
+    padding: 0 0.75rem;
+    flex: none;
+    margin-inline-end: -1rem;
+    border: 1px solid var(--manila-edge);
+    background: var(--bg);
+    color: var(--heading);
+    font-family: var(--type);
+    font-size: 0.92rem;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+      border-color 0.15s,
+      background-color 0.12s,
+      translate 0.12s var(--ease-out);
+  }
+  .lang:lang(ar) {
+    font-family: 'Noto Naskh Arabic Variable', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lang:hover {
+      border-color: var(--heading);
+    }
+  }
+  .lang:active {
+    background: var(--green-soft);
+    translate: 0 1px;
+  }
   .theme {
     display: grid;
     place-items: center;

@@ -12,6 +12,7 @@ The portfolio of Osama Shihada, an MBBS graduate in Gaza looking for health info
 | [NGO work samples](https://osama-shihada.vercel.app/work/samples/) | Data and office tasks on a fictional mobile-clinic project, grouped by where they sit in a programme (collect, register and clean, count and report, listen and respond, run the office), each with its table, a screenshot or form, and the file to download. |
 | [StudyBuddy AI](https://osama-shihada.vercel.app/work/studybuddy/) | Case study of a study platform built by a medical student in Gaza to support fellow students: a programme dashboard, then the early-access programme for 156 participants, its indicators, results, consent and limits. |
 | [Health tools](https://osama-shihada.vercel.app/work/tools/) | Luminary (clinical questions answered with cited, graded evidence) and the Clinical Reasoning Assistant (what to ask a patient next): how each works, an example, and its limits. |
+| [Arabic](https://osama-shihada.vercel.app/ar/) | The profile in Arabic, opened from the language button in the top bar. |
 | [CV](https://osama-shihada.vercel.app/cv/) | One-column CV as a [PDF](https://osama-shihada.vercel.app/Osama-Shihada-CV.pdf), a [Word file](https://osama-shihada.vercel.app/Osama-Shihada-CV.docx) and a [plain-text version](https://osama-shihada.vercel.app/Osama-Shihada-CV.txt) for application forms. |
 
 Not in the menu and kept out of search results, for linking from an application:
@@ -20,7 +21,6 @@ Not in the menu and kept out of search results, for linking from an application:
 |---|---|
 | [One page](https://osama-shihada.vercel.app/one-page/) | An A4 summary with the work samples by stage and a QR code that opens them; also as a [PDF](https://osama-shihada.vercel.app/Osama-Shihada-portfolio.pdf). |
 | [For MEAL and data roles](https://osama-shihada.vercel.app/for/meal/), [for health field roles](https://osama-shihada.vercel.app/for/health/), [for office roles](https://osama-shihada.vercel.app/for/office/) | What postings of that kind ask for, each need linked to the work that shows it, and the experience that fits. Edit them in [`src/data/roles.ts`](src/data/roles.ts). |
-| ar/ (draft) | The profile in Arabic. Built only once Osama has read it (see Drafts below). |
 
 ## How it is built
 
@@ -33,7 +33,7 @@ Not in the menu and kept out of search results, for linking from an application:
   - schema.org `Person` data for search engines.
 - **Work samples read from the real files.** The before/after tables are built at build time from the Excel, Word and CSV files in [`public/downloads/`](public/downloads/) and [`samples/`](samples/), using a small zero-dependency reader in [`src/lib/office.ts`](src/lib/office.ts). Replace a file and the page follows.
 - **Headlines first.** Every page opens on headings, key figures and one line each. Longer text sits in sections that open on click, and links into a closed section open it. When printed, every section prints open.
-- **Drafts stay off the live site.** Work that waits for Osama's word is listed in [`src/data/pending.ts`](src/data/pending.ts): two samples whose authorship he has to confirm, and the Arabic page. Their pages, skills, links and download files are left out of the live build, and `npm run dev` shows them with a yellow note. `SHOW_DRAFTS=1 npm run build` builds them too, for a local check. To publish one, remove its entry (and, for a sample, set its `made` line in `samples.ts`).
+- **Drafts stay off the live site.** Work that waits for Osama's word is listed in [`src/data/pending.ts`](src/data/pending.ts), such as a sample whose authorship he has yet to confirm. Their pages, skills, links and download files are left out of the live build, and `npm run dev` shows them with a yellow note. `SHOW_DRAFTS=1 npm run build` builds them too, for a local check. To publish one, remove its entry (and, for a sample, set its `made` line in `samples.ts`).
 - **Visit counts without cookies.** [Vercel Web Analytics](https://vercel.com/docs/analytics) counts page views (switch it on in the Vercel project, under Analytics). To see which application a visit came from, add `?ref=` and a short tag to the link you send, such as `https://osama-shihada.vercel.app/for/meal/?ref=tfp-meal`. The tag is kept for the visit and shows in the counts as a path starting `/ref/tfp-meal/`; the address the visitor sees does not change.
 - **Four animations, no more.** Sections slide open like a card pulled from a file, arrows lean the way they point, a slider wipes between raw and cleaned clinic data, and the StudyBuddy dashboard counts up when opened. All of it switches off for visitors who ask their system for reduced motion.
 - **Design.** A researcher's card file in blue ink: pale blue ruled paper, navy ink, a navy line under every heading, headings in [Young Serif](https://fonts.google.com/specimen/Young+Serif), reading text in [Literata](https://fonts.google.com/specimen/Literata), short pencil notes in [Just Another Hand](https://fonts.google.com/specimen/Just+Another+Hand), and pale blue file tabs for the menu. Yellow highlighter marks corrected data. Light and dark modes follow the visitor's system until they choose. The design system is written up in [`DESIGN.md`](DESIGN.md).
@@ -44,7 +44,7 @@ Not in the menu and kept out of search results, for linking from an application:
 src/
   data/profile.ts       facts: experience, skills (with proof links), education, certificates
   data/samples.ts       the work samples, read from their files, and the stages they sit in
-  data/pending.ts       drafts kept off the live site until Osama answers (two samples, the Arabic page)
+  data/pending.ts       drafts kept off the live site until Osama answers
   data/roles.ts         the pages for one kind of job each (for/meal, for/health, for/office)
   data/studybuddy.ts    the StudyBuddy programme figures (home preview, dashboard, and the CSV at work/studybuddy/figures.csv)
   data/tools.ts         Luminary and the Clinical Reasoning Assistant (work/tools; demoReady shows or hides the live link)
@@ -54,7 +54,7 @@ src/
   assets/tools/         screenshots of Luminary and the Clinical Reasoning Assistant
   lib/office.ts         reads .xlsx / .docx / .zip; writes .zip (for the Word CV)
   lib/cv.ts             builds the Word and plain-text CV
-  pages/                index (profile), work/studybuddy, work/tools, work/samples, cv, one-page, for/[role], ar/ (draft),
+  pages/                index (profile), work/studybuddy, work/tools, work/samples, cv, one-page, for/[role], ar/,
                         the CV file endpoints, and downloads/ (the feedback CSV, and the form files of samples on the build)
   components/Keep.astro keeps hyphenated words whole, so a PDF reader does not join them ("AlAzhar")
   layouts/Base.astro    page shell: top bar, footer, meta tags, favicon, opening sections from links and for print

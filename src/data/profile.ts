@@ -238,9 +238,7 @@ export const languages = [
 export type Credential = { name: string; issuer: string; date?: string; url?: string; todo?: string };
 
 export const credentials: Credential[] = [
-  { name: 'Prevention of Sexual Exploitation and Abuse (PSEA)', issuer: 'DisasterReady', date: 'December 2026', todo: 'Add certificate link.' },
-  { name: 'Microsoft Excel', issuer: '', todo: 'Which Excel course or test? Add issuer, date and link.' },
-  { name: 'Infection Prevention and Control, Risk Communication and Emergency Preparedness', issuer: '', todo: 'Add issuer and date.' },
+  { name: 'Prevention of Sexual Exploitation and Abuse (PSEA)', issuer: 'DisasterReady', date: 'December 2026' },
   {
     name: 'CodeMap software development programme, 144 hours',
     issuer: 'TAQAT Academy',
@@ -257,7 +255,6 @@ export const awards: Award[] = [
     name: 'Winner, Palestine-wide medical knowledge competition',
     issuer: 'PalMed with PMSA Palestine',
     detail: 'One of a university team of three, against teams from universities across Palestine. USMLE-style Step 1 and Step 2 questions.',
-    todo: 'Add the year of the competition.',
   },
 ];
 

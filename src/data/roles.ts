@@ -60,7 +60,7 @@ export const roles: Role[] = [
       {
         need: 'Health education and risk communication',
         line: 'Public-health guidance to displaced families, and health-education content for public campaigns, checked for clinical accuracy and cultural fit.',
-        proof: [cv('IPC and RCCE training, on the CV')],
+        proof: [{ href: '#exp', label: 'Experience, below' }],
       },
       { need: 'Working with communities', line: 'Feedback and complaints handled by sensitivity; notices about service changes in both languages.', proof: [{ sample: 'triage' }, { sample: 'letter' }] },
       { need: 'Screening and field data', line: 'Forms for nutrition screening and patient interviews; research data collected across several Gaza hospitals.', proof: [{ sample: 'screening' }, { sample: 'survey' }] },

@@ -215,7 +215,7 @@ The survey questions, the fix log and the feedback log are plain ruled tables: A
 The CV and the one-page summary are white A4 sheets on screen as in print, with a navy rule under the name. The one-page summary carries a QR code (navy on white, about 27mm) to the work samples; it must print on exactly one page, and scripts/make-pdfs.mjs checks that.
 
 ### Navigation
-Wordmark with the Health Icons medical-records mark (paper glyph on an ink square), the five file tabs, and a square theme toggle. The role pages, the one-page summary and the Arabic page are reached by link only, never by a tab.
+Wordmark with the Health Icons medical-records mark (paper glyph on an ink square), the five file tabs, and a square theme toggle. Beside the theme switch, a language key of the same height names the other language ("العربية" on English pages, "English" on the Arabic page). The role pages and the one-page summary are reached by link only, never by a tab.
 
 ### Right to left
 The Arabic page sets dir="rtl" on the page: the tabs, columns and lists mirror, heading lines start at the right edge, and anything that sits off to one side is placed with inline-start and inline-end, never left and right. Space off the left of a right-to-left page becomes scrollable, so hidden things move up, not sideways.

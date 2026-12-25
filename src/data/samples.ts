@@ -699,7 +699,7 @@ const catalogue: { id: SampleId; title: string; short: string; tool: string; tas
     tool: 'KoboToolbox · XLSForm',
     task: 'A five-minute interview for patients leaving a mobile clinic, built as a phone form: consent first, questions that appear only when they apply, and answers the form refuses.',
     why: 'Patient satisfaction and accountability monitoring, collected on phones with KoboToolbox or ODK.',
-    made: 'To be confirmed.',
+    made: 'Osama’s own work.',
   },
   {
     id: 'screening',

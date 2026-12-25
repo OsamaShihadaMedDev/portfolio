@@ -1,7 +1,7 @@
 ---
 // The profile in Arabic, for Arabic-reading hiring staff and local partners: ar/.
 // The facts are those of src/data/profile.ts, written in Arabic here; when profile.ts changes, change this page too.
-// Built only while `ar` is shown (src/data/pending.ts): Osama confirms the Arabic and the spelling of his name first.
+// Osama confirmed the Arabic and the spelling of his name on 2026-12-25. Listing `ar` in src/data/pending.ts would hold it back again.
 import '@fontsource-variable/noto-naskh-arabic';
 import Base from '../../layouts/Base.astro';
 import { profile } from '../../data/profile';
@@ -15,6 +15,7 @@ export function getStaticPaths() {
 
 const name = 'أسامة شحادة';
 const kobo = shown('survey');
+const fixedForm = shown('screening');
 const n = samples.length;
 // Arabic counts: 3 to 10 take a plural noun, 11 and above a singular one.
 const tasks = n >= 3 && n <= 10 ? `${n} مهام` : `${n} مهمة`;
@@ -132,7 +133,7 @@ const skills = [
       <h2 id="work" class="sec-head">نماذج العمل</h2>
       <div class="sec-body prose">
         <p>
-          {tasks} على مشروع عيادة افتراضي ببيانات غير حقيقية، لكل منها ملفها الأصلي للتحميل: {kobo && 'استمارات على KoboToolbox بالعربية والإنجليزية، '}سجل
+          {tasks} على مشروع عيادة افتراضي ببيانات غير حقيقية، لكل منها ملفها الأصلي للتحميل: {kobo && 'استبيان للمرضى على KoboToolbox بالعربية والإنجليزية، '}{fixedForm && 'واستمارة فحص تغذية للأطفال وُجدت معطّلة فأُصلحت، '}سجل
           مرضى بقواعد للإدخال، وتنظيف التقارير الأسبوعية، وعدّ الزيارات، وتوجيه ملاحظات المجتمع، ومراجعة عملية شراء وموازنة، وتنظيم مجلد ملفات
           مشترك، ومراجعة رسالة إلى جهة مانحة، ورسالة رسمية بالعربية والإنجليزية. صفحات النماذج باللغة الإنجليزية.
         </p>
