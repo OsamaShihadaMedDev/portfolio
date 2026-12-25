@@ -7,6 +7,9 @@ dist/
 .impeccable/live/
 
 # Kept off the public repository (the site does not need them)
+# The scripts that copy sample files in name the source folders and the wording they remove.
+scripts/prepare-samples.mjs
+scripts/prepare-forms.mjs
 .impeccable/
 archive/
 PRODUCT.md

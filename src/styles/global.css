@@ -296,6 +296,14 @@ strong {
   right: auto;
   width: min(100%, 34rem);
 }
+/* Right to left (the Arabic page): the lines start at the right edge. */
+[dir='rtl'] :is(.sec-grid, .page-head h1, .ink-rule)::before {
+  transform-origin: right center;
+}
+[dir='rtl'] .page-head h1::before {
+  left: auto;
+  right: 0;
+}
 .sec-grid {
   --rule-inset: var(--gutter);
 }
@@ -348,7 +356,7 @@ table,
 }
 .prose ul,
 .prose ol {
-  padding-left: 1.2rem;
+  padding-inline-start: 1.2rem;
   margin: 0 0 1em;
 }
 .prose li {
@@ -385,7 +393,8 @@ table,
   border-top: 1px solid var(--line);
 }
 .facts-row > div {
-  padding: 0.8rem 1.25rem 0.9rem 0;
+  padding-block: 0.8rem 0.9rem;
+  padding-inline: 0 1.25rem;
   border-bottom: 1px solid var(--line);
 }
 .facts-row dt {

@@ -1,13 +1,15 @@
 ---
 // The clickable heading row of one work sample (title, the task in a sentence, tool and how it was made),
 // then the first lines inside it. Used as the first child of a <details class="fold sample">.
-import { sample, type SampleId } from '../data/samples.ts';
+import Todo from './Todo.astro';
+import { sample, pendingNote, type SampleId } from '../data/samples.ts';
 
 interface Props {
   id: SampleId;
 }
 const s = sample(Astro.props.id);
 const unaided = s.made === 'Osama’s own work.';
+const open = pendingNote(s.id);
 ---
 
 <summary class="s-sum">
@@ -23,7 +25,7 @@ const unaided = s.made === 'Osama’s own work.';
 </summary>
 <dl class="s-facts">
   <div><dt>Where this is used</dt><dd>{s.why}</dd></div>
-  <div><dt>How it was made</dt><dd>{s.made}</dd></div>
+  <div><dt>How it was made</dt><dd>{s.made}{open && <Todo>{open} Hidden on the live site until answered (src/data/pending.ts).</Todo>}</dd></div>
 </dl>
 
 <style>

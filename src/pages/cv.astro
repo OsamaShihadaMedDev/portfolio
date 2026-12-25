@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Todo from '../components/Todo.astro';
+import Keep from '../components/Keep.astro';
 import { profile, experience, skills, education, languages, credentials, awards, references } from '../data/profile';
 import { url } from '../lib';
 
@@ -9,13 +10,20 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
 
 <Base title="CV" description={`CV of ${profile.name}, ${profile.title}.`}>
   <div class="wrap tools no-print">
-    <p>One column with standard headings, for printing and for online application forms.</p>
+    <p>
+      One column with standard headings, for printing and for online application forms. Also as <a href={url('one-page/')}>one page</a>, with a
+      code that opens the work samples.
+    </p>
     <div class="tool-buttons">
-      <button class="btn primary" type="button" onclick="window.print()">
+      <a class="btn primary" href={url('Osama-Shihada-CV.pdf')} download>
+        <span>PDF
+        <svg class="to-down" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v9M4 7.5l4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></span>
+      </a>
+      <button class="btn ghost" type="button" onclick="window.print()">
         <span><svg viewBox="0 0 16 16" aria-hidden="true"
           ><path d="M4 6V2h8v4M4 12H2V6h12v6h-2M4 10h8v4H4z" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg
         >
-        Print or save as PDF</span>
+        Print</span>
       </button>
       <a class="btn ghost" href={url('Osama-Shihada-CV.docx')} download>
         <span>Word file
@@ -64,13 +72,13 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
             <div class="item">
               <div class="item-head">
                 <h3>
-                  {e.role}, <span class="place">{e.org}{e.place && ` · ${e.place}`}</span>
+                  <Keep text={e.role} />, <span class="place"><Keep text={e.org} />{e.place && <Keep text={` · ${e.place}`} />}</span>&nbsp;
                 </h3>
                 <span class="period">{e.period}</span>
               </div>
               <ul>
                 {e.points.map((p) => (
-                  <li>{p}</li>
+                  <li><Keep text={p} /></li>
                 ))}
               </ul>
             </div>
@@ -86,7 +94,7 @@ const site = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
           <div class="item">
             <div class="item-head">
               <h3>
-                {e.degree}, <span class="place">{e.org}</span>
+                <Keep text={e.degree} />, <span class="place"><Keep text={e.org} /></span>&nbsp;
               </h3>
               <span class="period">{e.period}</span>
             </div>

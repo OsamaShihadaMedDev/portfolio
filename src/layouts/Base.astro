@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { profile } from '../data/profile';
+import { shown } from '../data/pending.ts';
 import { url, formatDate } from '../lib';
 // The same Health Icons glyph as the favicon; scripts/make-icons.mjs writes both.
 import mark from '../assets/mark.svg?raw';
@@ -10,9 +11,30 @@ interface Props {
   description?: string;
   /** schema.org structured data for this page (the home page describes the person). */
   jsonld?: Record<string, unknown>;
+  /** Language of the page. Arabic pages read right to left and get Arabic menu and footer words. */
+  lang?: 'en' | 'ar';
+  /** Keep the page out of search results: pages made to be linked from an application, not found by search. */
+  noindex?: boolean;
+  /** The same content in the other language, for the hreflang links (site-relative). */
+  alternate?: { en: string; ar: string };
 }
 
-const { title, description = profile.pitch, jsonld } = Astro.props;
+const { title, description = profile.pitch, jsonld, lang = 'en', noindex = false, alternate } = Astro.props;
+const ar = lang === 'ar';
+const site = Astro.site ?? Astro.url;
+const t = ar
+  ? {
+      labels: ['الملف الشخصي', 'نماذج العمل', 'StudyBuddy AI', 'أدوات صحية', 'السيرة الذاتية'],
+      skip: 'انتقل إلى المحتوى',
+      dark: 'الوضع الداكن',
+      print: 'السيرة الذاتية للطباعة أو الحفظ PDF',
+      word: 'السيرة الذاتية بصيغة Word',
+      linkedin: 'الملف على LinkedIn',
+      updated: 'آخر تحديث',
+      aggregate: 'الأرقام عن أشخاص حقيقيين تُعرض مجمّعة فقط.',
+      main: 'القائمة الرئيسية',
+    }
+  : null;
 const fullTitle = title === profile.name ? `${profile.name} · ${profile.title} · ${profile.focus}` : `${title} · ${profile.name}`;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site ?? Astro.url).toString();
@@ -29,13 +51,22 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} dir={ar ? 'rtl' : 'ltr'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {
+      alternate && (
+        <>
+          <link rel="alternate" hreflang="en" href={new URL(url(alternate.en), site).toString()} />
+          <link rel="alternate" hreflang="ar" href={new URL(url(alternate.ar), site).toString()} />
+        </>
+      )
+    }
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -72,7 +103,7 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t?.skip ?? 'Skip to content'}</a>
 
     <header class="topbar no-print">
       <div class="wrap topbar-inner">
@@ -80,20 +111,20 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
           <span class="brand-mark" aria-hidden="true"><Fragment set:html={mark} /></span>
           <span class="brand-name">{profile.name}</span>
         </a>
-        <nav aria-label="Main">
+        <nav aria-label={t?.main ?? 'Main'}>
           <ul>
             {
-              nav.map((item) => (
+              nav.map((item, i) => (
                 <li>
                   <a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
-                    {item.label}
+                    {t?.labels[i] ?? item.label}
                   </a>
                 </li>
               ))
             }
           </ul>
         </nav>
-        <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Dark mode">
+        <button class="theme" type="button" aria-label={t?.dark ?? 'Dark mode'} aria-pressed="false" title={t?.dark ?? 'Dark mode'}>
           <svg class="t-sun" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4.2"></circle>
             <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"></path>
@@ -117,13 +148,14 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
         </div>
         <ul class="footer-links">
           <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-          <li><a href={profile.linkedin} rel="me">LinkedIn profile</a></li>
-          <li><a href={url('cv/')}>CV to print or save as PDF</a></li>
-          <li><a href={url('Osama-Shihada-CV.docx')} download>CV as a Word file</a></li>
+          <li><a href={profile.linkedin} rel="me">{t?.linkedin ?? 'LinkedIn profile'}</a></li>
+          <li><a href={url('cv/')}>{t?.print ?? 'CV to print or save as PDF'}</a></li>
+          <li><a href={url('Osama-Shihada-CV.docx')} download>{t?.word ?? 'CV as a Word file'}</a></li>
+          {ar ? <li><a href={url('')} lang="en" dir="ltr">English</a></li> : shown('ar') && <li><a href={url('ar/')} lang="ar" dir="rtl" hreflang="ar">بالعربية</a></li>}
         </ul>
         <div class="footer-meta">
-          <p>Updated {formatDate(profile.updated)}.</p>
-          <p>Figures about real people appear only in aggregate.</p>
+          <p>{ar ? `${t!.updated}: ${new Date(profile.updated + 'T00:00:00Z').toLocaleDateString('ar-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}` : `Updated ${formatDate(profile.updated)}.`}</p>
+          <p>{t?.aggregate ?? 'Figures about real people appear only in aggregate.'}</p>
         </div>
       </div>
     </footer>
@@ -205,21 +237,46 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
       });
       addEventListener('afterprint', () => closed.forEach((d) => (d.open = false)));
     </script>
+
+    <script>
+      // Visit counts with Vercel Web Analytics: no cookies, and nothing that identifies a visitor.
+      // A link sent with an application can end in ?ref=<name> (for example ?ref=msf-hr). Every page of that visit
+      // is then counted under /ref/<name>/..., so the dashboard shows which application led to which pages.
+      import { inject } from '@vercel/analytics';
+      let tag: string | null = null;
+      try {
+        const asked = new URLSearchParams(location.search).get('ref');
+        if (asked && /^[a-z0-9-]{1,40}$/i.test(asked)) sessionStorage.setItem('ref', asked.toLowerCase());
+        tag = sessionStorage.getItem('ref');
+      } catch {}
+      inject({
+        mode: import.meta.env.PROD ? 'production' : 'development',
+        debug: false,
+        beforeSend: (event) => {
+          const u = new URL(event.url);
+          u.search = '';
+          if (tag) u.pathname = `/ref/${tag}${u.pathname}`;
+          return { ...event, url: u.toString() };
+        },
+      });
+    </script>
   </body>
 </html>
 
 <style>
+  /* Hidden above the page, not beside it: space to the side becomes scrollable on a right-to-left page. */
   .skip {
     position: absolute;
-    left: -999px;
+    inset-inline-start: 0;
     top: 0;
+    translate: 0 -120%;
     background: var(--heading);
     color: var(--bg);
     padding: 0.6rem 1rem;
     z-index: 100;
   }
   .skip:focus {
-    left: 0;
+    translate: none;
   }
 
   /* The top of the card file: a darker strip with manila divider tabs; the current tab is the card itself. */
@@ -240,7 +297,7 @@ const isActive = (href: string) => (href === '' ? path === url('') : path.starts
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    margin-right: auto;
+    margin-inline-end: auto;
     align-self: center;
     color: var(--heading);
     text-decoration: none;

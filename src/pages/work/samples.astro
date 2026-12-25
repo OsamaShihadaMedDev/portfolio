@@ -3,30 +3,45 @@ import Base from '../../layouts/Base.astro';
 import SampleHead from '../../components/SampleHead.astro';
 import Shot from '../../components/Shot.astro';
 import Files from '../../components/Files.astro';
-import { data, samples, money } from '../../data/samples.ts';
+import { data, samples, stages, money } from '../../data/samples.ts';
 import { url } from '../../lib';
+// Arabic text (the survey form and the letter) in Noto Naskh Arabic; only the Arabic subset is fetched.
+import '@fontsource-variable/noto-naskh-arabic';
 // "Data warehouse" from Illos.dev (free licence, https://illos.dev/license); its licence comment stays inside the file.
 import warehouse from '../../assets/illos/data-warehouse.svg?raw';
 
-const { weekly: w, monthly: m, procurement: p, filing: f, email: e, budget: b, register: r, letter: l } = data;
+const { weekly: w, monthly: m, procurement: p, filing: f, email: e, budget: b, register: r, letter: l, survey: sv, screening: sc, triage: tr } = data;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const price = (x: number) => x.toFixed(2);
+const kobo = !!(sv || sc);
 
 // Filter tags: which tool, and whether the piece was done with no AI help at all.
 const tagsOf = (s: (typeof samples)[number]) =>
-  [s.tool.includes('Excel') && 'excel', s.tool.includes('Word') && 'word', s.made === 'Osama’s own work.' && 'unaided'].filter(Boolean).join(' ');
+  [s.tool.includes('Excel') && 'excel', s.tool.includes('Word') && 'word', s.tool.includes('KoboToolbox') && 'kobo', s.made === 'Osama’s own work.' && 'unaided']
+    .filter(Boolean)
+    .join(' ');
 const tagMap = Object.fromEntries(samples.map((s) => [s.id, tagsOf(s)]));
 const filters = [
   { tag: 'all', label: 'All' },
   { tag: 'excel', label: 'Excel' },
+  { tag: 'kobo', label: 'KoboToolbox' },
   { tag: 'word', label: 'Word' },
   { tag: 'unaided', label: 'Done with no AI help' },
-].map((x) => ({ ...x, n: x.tag === 'all' ? samples.length : samples.filter((s) => tagMap[s.id].split(' ').includes(x.tag)).length }));
+]
+  .map((x) => ({ ...x, n: x.tag === 'all' ? samples.length : samples.filter((s) => tagMap[s.id].split(' ').includes(x.tag)).length }))
+  .filter((x) => x.n > 0);
+const arrow = 'M3 8h9M8.5 4l4 4-4 4';
+// Latin text inside Arabic (a placeholder such as [hotline number]) keeps its own direction, so its brackets stay together.
+const ltrRuns = (s: string) =>
+  s
+    .split(/(\[[A-Za-z ]+\])/)
+    .filter(Boolean)
+    .map((text) => ({ text, ltr: /^\[[A-Za-z ]+\]$/.test(text) }));
 ---
 
 <Base
   title="NGO work samples"
-  description="Data and office tasks done on a fictional mobile-clinic project: cleaning clinic data in Excel, monthly counts, a purchase file, a budget check, a donor email and a letter in English and Arabic."
+  description={`Data and office tasks done on a fictional mobile-clinic project: ${kobo ? 'KoboToolbox survey forms in English and Arabic, ' : ''}cleaning clinic data in Excel, monthly counts, community feedback, a purchase file, a budget check, a donor email and a letter in English and Arabic.`}
 >
   <section class="page-head">
     <div class="wrap head-grid">
@@ -40,8 +55,29 @@ const filters = [
       <dl class="facts-row glance">
         <div><dt>The project</dt><dd>Nabd Mobile Health, a fictional organisation running mobile clinics in Deir al-Balah and Khan Younis</dd></div>
         <div><dt>The data</dt><dd>Invented. No real patients, staff or suppliers</dd></div>
-        <div><dt>Tools</dt><dd>Excel (Power Query, pivot tables, formulas, entry rules) and Word (track changes)</dd></div>
+        <div><dt>Tools</dt><dd>Excel (Power Query, pivot tables, formulas, entry rules){kobo ? ', KoboToolbox forms' : ''} and Word (track changes)</dd></div>
       </dl>
+      {/* The samples in the order a clinic programme's work happens; each link opens its sample below. */}
+      <nav class="flow no-print" aria-labelledby="flow-title">
+        <h2 id="flow-title" class="sr-only">The samples by stage of the work</h2>
+        <ol>
+          {
+            stages.map((st) => (
+              <li>
+                <span class="flow-name">{st.name}</span>
+                <span class="flow-line">{st.line}</span>
+                <ul>
+                  {st.items.map((s) => (
+                    <li>
+                      <a href={`#${s.id}`}>{s.short}</a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
     </div>
   </section>
 
@@ -388,6 +424,240 @@ const filters = [
               </li>
             </ul>
           </div>
+        </div>
+        </details>
+      )
+    }
+
+    {
+      sv && (
+        <details class="fold sample" aria-labelledby="survey">
+          <SampleHead id="survey" />
+          <div class="fold-body s-body">
+          <figure class="exhibit sheet">
+            <figcaption>
+              <span class="fc-title">The form, question by question</span>
+              <span class="frame">
+                {sv.questions} questions · {sv.skips} asked only when they apply · {sv.rules} with limits · English and Arabic
+              </span>
+            </figcaption>
+            <div class="table-scroll">
+              <table class="data mini form">
+                <thead>
+                  <tr>
+                    <th scope="col">Question</th>
+                    <th scope="col" class="ar" lang="ar" dir="rtl">السؤال</th>
+                    <th scope="col">When it is asked, and what it refuses</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sv.rows.map((q) =>
+                    q.kind === 'group' ? (
+                      <tr class="f-group">
+                        <td colspan="3">{q.when}, the questions below are asked:</td>
+                      </tr>
+                    ) : (
+                      <tr class:list={{ 'f-note': q.kind === 'note' }}>
+                        <td class="wrap-cell">
+                          {q.kind === 'note' && <span class="f-tag">Note to the interviewer</span>}
+                          {q.en}
+                        </td>
+                        <td class="wrap-cell ar" lang="ar" dir="rtl">{ltrRuns(q.ar).map((x) => (x.ltr ? <bdi dir="ltr">{x.text}</bdi> : x.text))}</td>
+                        <td class="wrap-cell f-logic">
+                          {q.when && <span>{q.when}</span>}
+                          {q.rule && <span>Refuses other values: “{q.rule.en}”</span>}
+                        </td>
+                      </tr>
+                    ),
+                  )}
+                </tbody>
+              </table>
+            </div>
+            <p class="legend">
+              <span>The file converts without errors in pyxform, the program KoboToolbox uses to read XLSForms (checked 24 December 2026).</span>
+            </p>
+          </figure>
+
+          <div class="did">
+            <h3>What the form does</h3>
+            <ul>
+              <li>Asks for consent first, in plain words: anonymous, about five minutes, and no effect on care if the answer is no. Without a yes, the form goes straight to the end.</li>
+              <li>Asks the patient’s age only when a caregiver answers for them, the reason only when “Other” is chosen, and about taking medicines only when some were received.</li>
+              <li>Refuses an age under 18 or over 110 for the person answering, with the message in both languages.</li>
+              <li>Marks a wait of 60 minutes or more, so long waits can be counted for each site in the monthly report.</li>
+              <li>When a patient does not know how to complain, it reminds the interviewer to tell them about the free hotline and the feedback box.</li>
+              {sv.identifying === 0 && <li>Asks for no name, phone number or location, so the answers stay anonymous.</li>}
+              <li>The Arabic works for a man or a woman (<bdi lang="ar">تعرف/ين</bdi>, <bdi lang="ar">راضٍ/ية</bdi>), since the form is read aloud to both.</li>
+            </ul>
+          </div>
+          {
+            sv.live && (
+              <p class="live no-print">
+                <a class="btn ghost" href={sv.live}>
+                  <span>
+                    Open the form in KoboToolbox
+                    <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" /></svg>
+                  </span>
+                </a>
+                <span class="frame">A test copy: answers typed there are not kept.</span>
+              </p>
+            )
+          }
+          <Files items={sv.downloads} />
+        </div>
+        </details>
+      )
+    }
+
+    {
+      sc && (
+        <details class="fold sample" aria-labelledby="screening">
+          <SampleHead id="screening" />
+          <div class="fold-body s-body">
+          <figure class="exhibit sheet">
+            <figcaption>
+              <span class="fc-title">The fix log: what was wrong, and how it was found</span>
+              <span class="frame">
+                {sc.byKobo} stopped the form loading · {sc.byTesting} found by testing · {sc.byReading} found by reading the rules · fictional form
+              </span>
+            </figcaption>
+            <div class="table-scroll">
+              <table class="data mini log">
+                <thead>
+                  <tr>
+                    <th scope="col">What was wrong</th>
+                    <th scope="col">What was changed</th>
+                    <th scope="col">Found by</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sc.log.map((x) => (
+                    <tr>
+                      <td class="wrap-cell">{x.problem}</td>
+                      <td class="wrap-cell">{x.fix}</td>
+                      <td>{x.found}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="legend">
+              <span>The form as received fails in pyxform, the program KoboToolbox uses to read XLSForms; the fixed form converts without errors (checked 24 December 2026).</span>
+            </p>
+          </figure>
+
+          <div class="did">
+            <h3>Why the clinical rules mattered</h3>
+            <ul>
+              <li>
+                Severe acute malnutrition in children aged 6 to 59 months is an arm measurement (MUAC) under 11.5 cm, or swelling of both feet. The form used
+                under 12.5 cm, so every moderately malnourished child would have been counted as severe and sent to the wrong treatment.
+              </li>
+              <li>Moderate malnutrition did not rule out swelling, so one child could be counted as both.</li>
+              <li>The MUAC limit refused every real child (30 cm or more), while its message said 6 to 26 cm.</li>
+              <li>“Days of diarrhoea” was skipped whenever diarrhoea was ticked together with another symptom.</li>
+            </ul>
+          </div>
+          <Files items={sc.downloads} />
+        </div>
+        </details>
+      )
+    }
+
+    {
+      tr && (
+        <details class="fold sample" aria-labelledby="triage">
+          <SampleHead id="triage" />
+          <div class="fold-body s-body">
+          <figure class="exhibit sheet">
+            <figcaption>
+              <span class="fc-title">The feedback log</span>
+              <span class="frame">{tr.log.length} messages · {tr.sensitive} sensitive, kept on their own track · invented messages</span>
+            </figcaption>
+            <div class="table-scroll">
+              <table class="data mini log">
+                <thead>
+                  <tr>
+                    <th scope="col">What the person said</th>
+                    <th scope="col">Came by</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Sent to</th>
+                    <th scope="col">Answer within</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {tr.log.map((x) => (
+                    <tr class:list={{ sens: x.sensitive }}>
+                      <td class="wrap-cell">“{x.message}”</td>
+                      <td class="wrap-cell">{x.channel}</td>
+                      <td class="wrap-cell">
+                        {x.sensitive && <span class="sens-tag">Sensitive</span>}
+                        {x.category}
+                      </td>
+                      <td class="wrap-cell">{x.to}</td>
+                      <td class="wrap-cell">{x.within}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </figure>
+
+          <figure class="exhibit sheet">
+            <figcaption>
+              <span class="fc-title">The route every message follows</span>
+              <span class="frame">Sensitive cases take their own track at every step</span>
+            </figcaption>
+            <div class="table-scroll">
+              <table class="data mini log">
+                <thead>
+                  <tr>
+                    <th scope="col">Step</th>
+                    <th scope="col">Who</th>
+                    <th scope="col">Where it is recorded</th>
+                    <th scope="col">Time limit</th>
+                    <th scope="col">Sensitive cases</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {tr.flow.map((x) => (
+                    <tr>
+                      <th scope="row">{x.step}</th>
+                      <td class="wrap-cell">{x.who}</td>
+                      <td class="wrap-cell">{x.where}</td>
+                      <td class="wrap-cell">{x.within}</td>
+                      <td class="wrap-cell">{x.sensitive}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </figure>
+
+          <div class="did">
+            <h3>What was done</h3>
+            <ul>
+              <li>Sent the report of a man offering a 14-year-old girl food to meet him alone to the PSEA focal point, the same day.</li>
+              <li>Sent the pharmacist asking for a bribe and the clerk registering his relatives twice to the focal point for staff misconduct, the same day, and kept the bribe report away from the team it names.</li>
+              <li>Logged a request the clinic cannot meet (a burned tent), and pointed the family to another organisation working on shelter.</li>
+              <li>Logged thanks and praise too, so the monthly review sees what works as well as what does not.</li>
+              <li>
+                Named one weakness of each channel in Gaza:
+                <ul>
+                  {tr.channels.map((c) => (
+                    <li>
+                      <strong>{c.channel}:</strong> {c.weakness}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            </ul>
+            <p class="made-note">
+              Every category, sensitivity, referral and deadline above is Osama’s, made without AI help. An AI assistant corrected the spelling and
+              capitals for this page; the original entries are kept unchanged in the project’s files.
+            </p>
+          </div>
+          <Files items={tr.downloads} />
         </div>
         </details>
       )
@@ -1109,7 +1379,7 @@ const filters = [
     gap: 1rem;
   }
   .letter[lang='ar'] {
-    font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-family: 'Noto Naskh Arabic Variable', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
     font-size: 1.02rem;
     line-height: 1.8;
   }
@@ -1133,6 +1403,160 @@ const filters = [
   .did li::marker {
     color: var(--teal);
   }
+  .did ul ul {
+    margin-top: 0.4rem;
+  }
+
+  /* ---------- the stages strip: five steps of a clinic programme's work, each linking to its samples ---------- */
+  .flow {
+    grid-column: 1 / -1;
+    margin-top: 1.75rem;
+  }
+  .flow ol {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .flow ol > li {
+    position: relative;
+    padding-top: 0.7rem;
+    border-top: 1.5px solid var(--head-line);
+  }
+  /* A small arrowhead at the end of each step's line points to the next step. */
+  .flow ol > li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: -0.32rem;
+    right: -0.15rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-top: 1.5px solid var(--head-line);
+    border-right: 1.5px solid var(--head-line);
+    transform: rotate(45deg);
+  }
+  .flow-name {
+    display: block;
+    font-family: var(--type);
+    font-size: 1.05rem;
+    color: var(--heading);
+  }
+  .flow-line {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--ink-3);
+    margin-bottom: 0.35rem;
+  }
+  .flow ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.92rem;
+  }
+  .flow ul li {
+    padding: 0.28rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .flow ul a {
+    text-decoration: none;
+    color: var(--ink);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .flow ul a:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--head-line);
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  /* ---------- survey form and logs ---------- */
+  table.form,
+  table.log {
+    min-width: 40rem;
+  }
+  table.form th:nth-child(1),
+  table.form th:nth-child(2) {
+    width: 34%;
+  }
+  table.mini.form td,
+  table.mini.log td,
+  table.mini.log tbody th {
+    height: auto;
+    vertical-align: top;
+    padding-block: 0.55rem;
+  }
+  table.mini.log tbody th {
+    white-space: nowrap;
+  }
+  td.ar,
+  th.ar {
+    font-family: 'Noto Naskh Arabic Variable', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+    text-align: right;
+  }
+  td.ar {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  table.data th.ar {
+    font-size: 0.92rem;
+  }
+  .f-logic span {
+    display: block;
+    color: var(--ink-2);
+    font-size: 0.86rem;
+  }
+  .f-logic span + span {
+    margin-top: 0.25rem;
+  }
+  tr.f-group td {
+    padding-top: 1rem;
+    font-weight: 650;
+    color: var(--heading);
+  }
+  tr.f-note td {
+    color: var(--ink-2);
+  }
+  .f-tag,
+  .sens-tag {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+  /* Sensitive cases: a word and a heavier rule, so the mark survives greyscale printing. */
+  tr.sens td {
+    border-bottom-color: var(--heading);
+  }
+  .sens-tag {
+    color: var(--heading);
+  }
+  @media (max-width: 960px) {
+    .flow ol {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .flow ol > li::after {
+      display: none;
+    }
+  }
+  @media (max-width: 600px) {
+    .flow ol {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+  .live {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin: 1.5rem 0 0;
+  }
+
   .made-note {
     margin: 1rem 0 0;
     padding: 0.75rem 1rem;

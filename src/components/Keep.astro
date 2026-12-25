@@ -1,0 +1,14 @@
+---
+// Text whose hyphenated words never break at the hyphen. A PDF reader joins a word broken there into one,
+// so "Al-Azhar" at a line end is read as "AlAzhar" by application systems.
+const { text } = Astro.props as { text: string };
+const parts = text.split(/(\S*\w-\w\S*)/);
+---
+
+{parts.map((part, i) => (i % 2 ? <span class="nw">{part}</span> : part))}
+
+<style>
+  .nw {
+    white-space: nowrap;
+  }
+</style>

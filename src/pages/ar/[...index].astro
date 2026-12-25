@@ -1,0 +1,300 @@
+---
+// The profile in Arabic, for Arabic-reading hiring staff and local partners: ar/.
+// The facts are those of src/data/profile.ts, written in Arabic here; when profile.ts changes, change this page too.
+// Built only while `ar` is shown (src/data/pending.ts): Osama confirms the Arabic and the spelling of his name first.
+import '@fontsource-variable/noto-naskh-arabic';
+import Base from '../../layouts/Base.astro';
+import { profile } from '../../data/profile';
+import { samples } from '../../data/samples.ts';
+import { shown } from '../../data/pending.ts';
+import { url } from '../../lib';
+
+export function getStaticPaths() {
+  return shown('ar') ? [{ params: { index: undefined } }] : [];
+}
+
+const name = 'أسامة شحادة';
+const kobo = shown('survey');
+const n = samples.length;
+// Arabic counts: 3 to 10 take a plural noun, 11 and above a singular one.
+const tasks = n >= 3 && n <= 10 ? `${n} مهام` : `${n} مهمة`;
+
+const pitch = `خريج طب يجمع بين خبرة سريرية في قسم الإصابات خلال الحرب، وبحث علمي عن مرضى نازحين في عدة مستشفيات في غزة، ومهارات عملية في Excel${kobo ? ' وKoboToolbox' : ''} وإعداد التقارير وحماية البيانات. أسّس StudyBuddy AI، وهي منصة دراسية تدعم طلاب الطب في غزة. يبحث عن عمل في المعلومات الصحية والرصد والتقييم والبيانات مع المنظمات الإنسانية العاملة في غزة.`;
+
+const experience = [
+  {
+    role: 'متطوع في الدعم الطبي الطارئ (غرفة الإصابات)',
+    org: 'مجمع ناصر الطبي، خان يونس',
+    period: 'مايو 2024 – أكتوبر 2025',
+    points: [
+      'المساعدة في فرز المرضى وترتيب أولوياتهم خلال حوادث الإصابات الجماعية.',
+      'متابعة العلامات الحيوية، وملاحظة تدهور الحالة وإبلاغ الفريق الطبي.',
+      'تقديم إرشادات صحية للعائلات النازحة، مع الالتزام بإجراءات مكافحة العدوى والسرية.',
+    ],
+  },
+  {
+    role: 'طالب طب متدرب، عيادة خارجية للنساء والتوليد',
+    org: 'عيادة خاصة، خان يونس',
+    period: 'يوليو 2021 – مايو 2025',
+    points: [
+      'استقبال المرضى وقياس العلامات الحيوية والتقييم الأولي بإشراف الطبيب.',
+      'التوثيق السريري وتنسيق المواعيد، والتثقيف الصحي قبل الولادة وبعدها.',
+    ],
+  },
+  {
+    role: 'الباحث الرئيسي في بحث التخرج',
+    org: 'متلازمة غيلان باريه بين النازحين بسبب الحرب في غزة، جامعة الأزهر',
+    period: '2025 – حتى الآن',
+    points: [
+      'سلسلة حالات استعادية في عدة مستشفيات في غزة، تغطي الفترة 2023–2025.',
+      'تنسيق جمع البيانات مع أقسام الباطنة والأعصاب ومع السجلات الطبية، وفق إجراءات لضمان جودة البيانات.',
+    ],
+  },
+  {
+    role: 'مؤسس',
+    org: 'StudyBuddy AI',
+    period: 'أبريل 2026 – حتى الآن',
+    points: [
+      'منصة دراسية لطلاب الطب في غزة ومنطقة الشرق الأوسط وشمال أفريقيا: ملخصات دراسية وبطاقات مراجعة وبنك أسئلة.',
+      'إدارة ومتابعة برنامج وصول مبكر شارك فيه 156 طالب طب في غزة، ثم فتح المنصة لجميع الطلاب في نوفمبر 2026.',
+      'اختيرت للمشاركة في برنامج ما قبل التسريع «نواة» (Flat6Labs بدعم من Google for Startups) وفي برنامج الشركات الناشئة لدى Corti.',
+    ],
+  },
+  {
+    role: 'متدرب في تطوير البرمجيات، برنامج CodeMap',
+    org: 'أكاديمية طاقات، غزة',
+    period: 'يوليو – أكتوبر 2026',
+    points: ['قيادة فريق صغير في مشروع التخرج بإشراف مرشدين، وتحديد الأولويات وتوزيع المهام.'],
+  },
+  {
+    role: 'كاتب ومترجم طبي مستقل',
+    org: 'Upwork',
+    period: 'يوليو 2022 – حتى الآن',
+    points: ['كتابة طبية وترجمة بين العربية والإنجليزية لعملاء دوليين في القطاع الصحي.'],
+  },
+  {
+    role: 'رئيس فريق الكتابة والتحرير الطبي',
+    org: 'فريق العلاقات العامة في PMSA، غزة',
+    period: 'نوفمبر 2022 – أكتوبر 2023',
+    points: ['قيادة إعداد محتوى للتثقيف الصحي في حملات عامة، مع التحقق من دقته الطبية وملاءمته الثقافية.'],
+  },
+];
+
+const skills = [
+  {
+    area: 'البيانات وإدارة المعلومات',
+    items: `Excel (Power Query، الجداول المحورية، XLOOKUP، SUMIFS)، وتنظيف البيانات وفحص جودتها، وقواعد إدخال البيانات${kobo ? '، ونماذج KoboToolbox (XLSForm)' : ''}، وSQL، وPython`,
+  },
+  {
+    area: 'الرصد والتقييم والمساءلة والتعلّم (MEAL)',
+    items: 'تصميم المؤشرات، ومتابعة البرامج وكتابة التقارير، والتعامل مع الملاحظات والشكاوى بما فيها إحالات الحماية من الاستغلال والانتهاك الجنسيين (PSEA)، وحماية البيانات والموافقة المستنيرة',
+  },
+  {
+    area: 'المكتب والعمليات',
+    items: 'المشتريات (عروض الأسعار، وتحليل العروض، وأمر الشراء، ومذكرة الاستلام)، ومقارنة الموازنة بالإنفاق، وإدارة الملفات والسجلات',
+  },
+  {
+    area: 'الكتابة واللغات',
+    items: 'رسائل رسمية بالعربية والإنجليزية، وترجمة طبية بين اللغتين، وكتابة محتوى التثقيف الصحي',
+  },
+];
+---
+
+<Base title={name} description={pitch} lang="ar" alternate={{ en: '', ar: 'ar/' }}>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>{name}</h1>
+      <p class="sub">خريج بكالوريوس الطب والجراحة · المعلومات الصحية والرصد والتقييم والبيانات</p>
+      <p class="latin" lang="en" dir="ltr">{profile.name} · {profile.title}</p>
+      <dl class="facts-row">
+        <div><dt>الموقع</dt><dd>غزة، فلسطين</dd></div>
+        <div><dt>التوفّر</dt><dd>متاح للعمل فورًا</dd></div>
+        <div><dt>اللغات</dt><dd>العربية (اللغة الأم)، والإنجليزية (مستوى متقدم C1)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="summary">
+    <div class="wrap sec-grid">
+      <h2 id="summary" class="sec-head">نبذة</h2>
+      <div class="sec-body prose">
+        <p>{pitch}</p>
+        <p>
+          عمل أسامة في قسم الإصابات وفي عيادة خارجية، وجمع سجلات مرضى من عدة مستشفيات في غزة لبحثه، فالسجلات وملفات المرضى والمصطلحات الطبية
+          مألوفة لديه.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="work">
+    <div class="wrap sec-grid">
+      <h2 id="work" class="sec-head">نماذج العمل</h2>
+      <div class="sec-body prose">
+        <p>
+          {tasks} على مشروع عيادة افتراضي ببيانات غير حقيقية، لكل منها ملفها الأصلي للتحميل: {kobo && 'استمارات على KoboToolbox بالعربية والإنجليزية، '}سجل
+          مرضى بقواعد للإدخال، وتنظيف التقارير الأسبوعية، وعدّ الزيارات، وتوجيه ملاحظات المجتمع، ومراجعة عملية شراء وموازنة، وتنظيم مجلد ملفات
+          مشترك، ومراجعة رسالة إلى جهة مانحة، ورسالة رسمية بالعربية والإنجليزية. صفحات النماذج باللغة الإنجليزية.
+        </p>
+        <p class="links">
+          <a class="btn primary" href={url('work/samples/')} hreflang="en"><span>نماذج العمل (بالإنجليزية)</span></a>
+          <a class="btn ghost" href={url('work/studybuddy/')} hreflang="en"><span>دراسة حالة StudyBuddy AI</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="experience">
+    <div class="wrap sec-grid">
+      <h2 id="experience" class="sec-head">الخبرة</h2>
+      <div class="sec-body">
+        <ul class="exp">
+          {
+            experience.map((e) => (
+              <li>
+                <h3>{e.role}</h3>
+                <p class="e-org">
+                  {e.org} · <span class="e-when">{e.period}</span>
+                </p>
+                <ul>
+                  {e.points.map((p) => (
+                    <li>{p}</li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="skills">
+    <div class="wrap sec-grid">
+      <h2 id="skills" class="sec-head">المهارات</h2>
+      <div class="sec-body">
+        <dl class="skills">
+          {
+            skills.map((s) => (
+              <div>
+                <dt>{s.area}</dt>
+                <dd>{s.items}.</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="education">
+    <div class="wrap sec-grid">
+      <h2 id="education" class="sec-head">التعليم</h2>
+      <div class="sec-body prose">
+        <ul>
+          <li>بكالوريوس الطب والجراحة، كلية الطب، جامعة الأزهر – غزة، 2020 – 2026. معدل تراكمي 80% فأكثر (جيد جدًا).</li>
+          <li>برنامج Access للغة الإنجليزية، AMIDEAST غزة، بتمويل من وزارة الخارجية الأمريكية، 2016 – 2018.</li>
+          <li>اللغة الإنجليزية: TOEFL iBT بدرجة 97، وDuolingo English Test بدرجة 135.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="contact">
+    <div class="wrap sec-grid">
+      <h2 id="contact" class="sec-head">التواصل</h2>
+      <div class="sec-body">
+        <p class="mail"><a href={`mailto:${profile.email}`} dir="ltr">{profile.email}</a></p>
+        <p class="links">
+          <a class="btn primary" href={url('cv/')} hreflang="en"><span>السيرة الذاتية (بالإنجليزية)</span></a>
+          <a class="btn ghost" href={profile.linkedin}><span>LinkedIn</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Arabic in Noto Naskh Arabic; Latin words and figures keep the site's faces. Letter spacing would break the joins. */
+  :global(:root[lang='ar']) {
+    --font: 'Literata Variable', 'Noto Naskh Arabic Variable', 'Noto Naskh Arabic', Tahoma, serif;
+    --type: 'Young Serif', 'Noto Naskh Arabic Variable', 'Noto Naskh Arabic', Tahoma, serif;
+  }
+  :global(:root[lang='ar'] :is(h1, h2, h3, p, li, dt, dd, a, span)) {
+    letter-spacing: 0;
+  }
+  :global(:root[lang='ar'] .facts-row dt) {
+    font-size: 0.85rem;
+  }
+  .latin {
+    margin: 0.6rem 0 0;
+    color: var(--ink-3);
+    text-align: end;
+    direction: ltr;
+    width: fit-content;
+  }
+  .prose p {
+    line-height: 1.85;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .exp {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .exp > li {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .exp > li:first-child {
+    padding-top: 0.2rem;
+  }
+  .exp h3 {
+    font-size: 1.15rem;
+    line-height: 1.5;
+  }
+  .e-org {
+    margin: 0.15rem 0 0.35rem;
+    color: var(--ink-2);
+  }
+  .e-when {
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .exp ul {
+    margin: 0;
+    padding-inline-start: 1.1rem;
+    color: var(--ink-2);
+    line-height: 1.8;
+  }
+  .skills {
+    margin: 0;
+  }
+  .skills > div {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .skills > div:first-child {
+    padding-top: 0.2rem;
+  }
+  .skills dt {
+    font-family: var(--type);
+    color: var(--heading);
+    font-size: 1.05rem;
+  }
+  .skills dd {
+    margin: 0.2rem 0 0;
+    color: var(--ink-2);
+    line-height: 1.8;
+  }
+  .mail {
+    margin: 0;
+    font-family: var(--type);
+    font-size: 1.2rem;
+  }
+</style>

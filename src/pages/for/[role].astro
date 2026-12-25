@@ -1,0 +1,214 @@
+---
+// One page per kind of job (src/data/roles.ts), to link from an application: what such postings ask for, and where
+// each is shown on this site. Not in the menu and kept out of search results.
+import Base from '../../layouts/Base.astro';
+import { roles, type Proof, type Role } from '../../data/roles';
+import { profile, experience } from '../../data/profile';
+import { samples } from '../../data/samples.ts';
+import { url } from '../../lib';
+
+export function getStaticPaths() {
+  return roles.map((role) => ({ params: { role: role.slug }, props: { role } }));
+}
+
+const { role } = Astro.props as { role: Role };
+
+/** A proof as a link, or nothing when its sample is not on this build of the site. */
+const link = (p: Proof) => {
+  if ('sample' in p) {
+    const s = samples.find((x) => x.id === p.sample);
+    return s ? { href: url(`work/samples/#${s.id}`), label: s.short } : null;
+  }
+  return { href: p.href.startsWith('#') ? p.href : url(p.href), label: p.label };
+};
+const needs = role.needs
+  .map((n) => ({ ...n, links: n.proof.map(link).filter((x): x is { href: string; label: string } => !!x) }))
+  .filter((n) => n.links.length > 0);
+
+const entries = experience.flatMap((g) => g.entries);
+const picked = role.experience
+  .map((org) => entries.find((e) => e.org === org))
+  .filter((e): e is (typeof entries)[number] => !!e);
+
+const arrow = 'M3 8h9M8.5 4l4 4-4 4';
+const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
+---
+
+<Base title={role.title} description={`${profile.name}, ${profile.title}: ${role.lead}`} noindex>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="who"><a href={url('')}>{profile.name}</a> · {profile.title}</p>
+      <h1>{role.title}</h1>
+      <p class="sub">{role.lead}</p>
+      <dl class="facts-row">
+        <div><dt>Postings like</dt><dd>{role.postings.join(', ')}</dd></div>
+        <div><dt>Languages</dt><dd>Arabic (native), English (C1)</dd></div>
+        <div><dt>Availability</dt><dd>{profile.availability}, {profile.location}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="asks">
+    <div class="wrap sec-grid">
+      <h2 id="asks" class="sec-head">What these postings ask for</h2>
+      <div class="sec-body">
+        <ul class="needs">
+          {
+            needs.map((n) => (
+              <li>
+                <span class="n-text">
+                  <span class="n-need">{n.need}</span>
+                  <span class="n-line">{n.line}</span>
+                </span>
+                <span class="n-links">
+                  {n.links.map((l) => (
+                    <a class="go" href={l.href}>
+                      {l.label}
+                      <svg class="to-right" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" /></svg>
+                    </a>
+                  ))}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="exp">
+    <div class="wrap sec-grid">
+      <h2 id="exp" class="sec-head">Experience that fits</h2>
+      <div class="sec-body">
+        <ul class="exp">
+          {
+            picked.map((e) => (
+              <li>
+                <span class="e-when">{e.period}</span>
+                <span class="e-what">
+                  <span class="e-role">{e.role}</span>
+                  <span class="e-org">
+                    {e.org}
+                    {e.place && ` · ${e.place}`}
+                  </span>
+                  <span class="e-point">{e.points[0]}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="next">
+    <div class="wrap sec-grid">
+      <h2 id="next" class="sec-head">CV and contact</h2>
+      <div class="sec-body">
+        <div class="ctas">
+          <a class="btn primary" href={url('cv/')}><span>Open the CV</span></a>
+          <a class="btn ghost" href={url('Osama-Shihada-CV.docx')} download>
+            <span>
+              CV as a Word file
+              <svg class="to-down" viewBox="0 0 16 16" aria-hidden="true"><path d={down} fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+            </span>
+          </a>
+        </div>
+        <p class="mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+        <p class="more">All the work: <a href={url('work/samples/')}>NGO work samples</a>, <a href={url('work/studybuddy/')}>StudyBuddy AI</a>, <a href={url('work/tools/')}>health tools</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><p class="back"><a href={url('')}>Back to profile</a></p></div>
+</Base>
+
+<style>
+  .who {
+    margin: 0 0 0.9rem;
+    font-size: 0.95rem;
+    color: var(--ink-3);
+  }
+  .who a {
+    color: inherit;
+  }
+  .needs,
+  .exp {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .needs li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 17rem);
+    gap: 0.4rem 2rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .needs li:first-child {
+    padding-top: 0.2rem;
+  }
+  .n-text,
+  .n-links,
+  .e-what {
+    display: grid;
+    gap: 0.2rem;
+    align-content: start;
+  }
+  .n-need,
+  .e-role {
+    font-family: var(--type);
+    font-size: 1.15rem;
+    color: var(--heading);
+    line-height: 1.3;
+  }
+  .n-line,
+  .e-point {
+    color: var(--ink-2);
+    max-width: 60ch;
+  }
+  .n-links .go {
+    font-size: 0.98rem;
+    width: fit-content;
+  }
+  .exp li {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 0.25rem 1.5rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .exp li:first-child {
+    padding-top: 0.2rem;
+  }
+  .e-when {
+    font-size: 0.9rem;
+    color: var(--ink-3);
+    font-variant-numeric: lining-nums tabular-nums;
+    padding-top: 0.2rem;
+  }
+  .e-org {
+    color: var(--ink-3);
+    font-size: 0.95rem;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .mail {
+    margin: 1.25rem 0 0;
+    font-family: var(--type);
+    font-size: 1.2rem;
+  }
+  .more {
+    margin: 0.75rem 0 0;
+    color: var(--ink-2);
+  }
+  @media (max-width: 760px) {
+    .needs li,
+    .exp li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

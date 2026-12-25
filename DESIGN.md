@@ -151,7 +151,7 @@ Blue ink on pale blue paper: one hue family, with ochre for the second data seri
 **Body Font:** Literata Variable (with Georgia)
 **Label/Mono Font:** Literata semibold uppercase for labels; notes in Just Another Hand
 
-**Character:** A written record card: a warm, sturdy old-style serif for anything you scan (names, headings, figures, tabs, buttons), a book face for anything you read, and a quick pencil hand for a few filing notes. Young Serif has one weight; weight synthesis is off so it is never faked bold. Noto Naskh Arabic sets the Arabic letter in the samples.
+**Character:** A written record card: a warm, sturdy old-style serif for anything you scan (names, headings, figures, tabs, buttons), a book face for anything you read, and a quick pencil hand for a few filing notes. Young Serif has one weight; weight synthesis is off so it is never faked bold. Noto Naskh Arabic sets all Arabic: the letter and the survey form in the samples, and the Arabic page, where it follows Literata and Young Serif in the font lists so Latin words keep the site faces. Arabic never gets letter spacing, which would break the joins.
 
 ### Hierarchy
 - **Display** (400, clamp(2.3rem, 5.6vw, 3.7rem), 1.05): the name, on a navy line.
@@ -205,8 +205,20 @@ Small uppercase labels over values on blue-ruled rows; figures in the heading se
 ### Logo board
 A ruled grid of organisation logos in their own colours, printed onto the paper (multiply blend); at night the board stays a light card.
 
+### Programme strip
+At the top of the work samples page, five stages of a clinic programme (collect, register and clean, count and report, listen and respond, run the office) side by side, joined by small navy arrowheads; each stage lists its samples as links. Three columns under 960px, one under 600px. A stage with no sample on the build drops out.
+
+### Form and log tables
+The survey questions, the fix log and the feedback log are plain ruled tables: Arabic in its own column, set right to left; a form group is a quiet full-width row; logic is written in words, not code. A sensitive feedback row carries a small navy uppercase label and a navy rule beneath it, never red.
+
+### Single sheets
+The CV and the one-page summary are white A4 sheets on screen as in print, with a navy rule under the name. The one-page summary carries a QR code (navy on white, about 27mm) to the work samples; it must print on exactly one page, and scripts/make-pdfs.mjs checks that.
+
 ### Navigation
-Wordmark with the Health Icons medical-records mark (paper glyph on an ink square), the five file tabs, and a square theme toggle.
+Wordmark with the Health Icons medical-records mark (paper glyph on an ink square), the five file tabs, and a square theme toggle. The role pages, the one-page summary and the Arabic page are reached by link only, never by a tab.
+
+### Right to left
+The Arabic page sets dir="rtl" on the page: the tabs, columns and lists mirror, heading lines start at the right edge, and anything that sits off to one side is placed with inline-start and inline-end, never left and right. Space off the left of a right-to-left page becomes scrollable, so hidden things move up, not sideways.
 
 ### Motion
 Everything moves as ink or paper would, and only once. Text never moves. Without JavaScript, under reduced motion and in print, every line, note and photo is simply there.

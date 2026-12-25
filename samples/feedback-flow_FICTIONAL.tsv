@@ -1,0 +1,7 @@
+step	what_happens	who	recorded_in	time_limit	sensitive_track
+1 Receive	Feedback arrives through any channel	Operator or one on the desk	logged digital in a register	within 24 hrs	its own register that is password-locked
+2 Register	Logged with date, channel, site, category, consent to follow up	Data entry or MEAL assistant	an established sheet with specific columns keeping information minimal	24hrs	its own sheet locked away by passowrd
+3 Categorise	Category + sensitivity decided	MEAL assistant	dropdown menu in excel column	24hrs	be registered into its own seprate sheet
+4 Refer and respond	Sent to the person who can act; action taken	specfic releent team member inoled with the C/F query	team mail or whatsapp for nonsesitie complaints	24 hrs	sent to specfic designated focal point that handles them
+5 Close the loop	The person is told what happened	communication officer	hotline or sms…same channel they used	24-48hrs	reached out to if possible without any promise
+6 Analyse and adapt	Monthly trends reviewed; programme changed; community told	MEAL officers	Excel sheet and piot tables and SUMIFS and counts	Monthly	same proceedure but thru a safe collection system

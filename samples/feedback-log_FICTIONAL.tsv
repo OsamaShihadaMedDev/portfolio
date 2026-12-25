@@ -1,0 +1,11 @@
+no	channel	message	category	sensitive	referred_to	respond_within
+1	Hotline	When will the clinic come to Site F again? The day changed and nobody told us.	Request for information	No	community officers	24-48hrs
+2	Help desk	The doctor was very kind with my son.	Positive feedback	No	Senior MEAL officer to log	liberal
+3	Hotline	We waited 4 hours and were sent home without seeing anyone.	Complaint (service)	No	The field officers team	24-48hrs
+4	Hotline	The pharmacist told me I would get the medicine faster if I paid him 20 shekels.	Serious: fraud or staff misconduct	Yes	The designated focal point for handling staff miscoundcut	same 24hrs
+5	Site committee	Please bring a female doctor. My wife will not be examined by a man.	Suggestion	No	Refer to project management and HR team	24-48 nout urgent
+6	Hotline	My neighbour's 14-year-old daughter says a man from the clinic team offered her food if she meets him alone.	Serious: SEA (sexual exploitation and abuse)	Yes	refer to PSEA focal point	same 24hrs
+7	Exit survey (open question)	No paracetamol at Site C for two weeks.	Complaint (service)	No	Refer to field officers for the site and pharmacy team	24-48hrs
+8	Help desk	Our tent burned. Can you give us a new tent?	Request for assistance	No	log it in the MEAL system. Don't refer to team members	24-48hrs
+9	Hotline (SMS)	Thank you, but the hotline never answers after 2 pm.	Complaint (service)	No	refer to communication officers and CFM team	24-48hrs
+10	Suggestion box (anonymous)	The registration clerk registers his relatives twice so they get extra hygiene kits.	Serious: fraud or staff misconduct	Yes	refer to designated focal point that handles staff misconduct	same 24hrs

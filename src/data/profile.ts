@@ -1,4 +1,5 @@
 // Single source of truth for facts about Osama. Edit here; every page reads from it.
+import { shown } from './pending.ts';
 // Anything marked `todo` shows a yellow note in `npm run dev` only, never on the live site.
 
 export const profile = {
@@ -12,14 +13,14 @@ export const profile = {
   updated: '2026-12-23',
   availability: 'Available immediately',
   pitch:
-    'MBBS graduate with clinical experience from a war-time trauma bay, research on displaced patients across several Gaza hospitals, and practical skills in Excel, reporting and data protection. Creator of StudyBuddy AI, a study platform supporting medical students in Gaza. Looking for health information, MEAL and data roles with humanitarian organisations in Gaza.',
+    `MBBS graduate with clinical experience from a war-time trauma bay, research on displaced patients across several Gaza hospitals, and practical skills in Excel${shown('survey') ? ', KoboToolbox' : ''}, reporting and data protection. Creator of StudyBuddy AI, a study platform supporting medical students in Gaza. Looking for health information, MEAL and data roles with humanitarian organisations in Gaza.`,
   openTo: 'Health information, MEAL, information management and data roles',
   /** One line on the home page: current work. Keep it up to date. */
   now: 'Analysing data for the Guillain-Barré study, and running StudyBuddy AI in the Nawah pre-accelerator.',
   /** What a hiring team gets. Facts only, written for the reader. */
   forYourTeam: [
     'Clinical training and data skills in one person, for teams that depend on accurate health records.',
-    'Osama has worked in a trauma bay and an outpatient clinic, and has collected patient records from several Gaza hospitals for research, so registers, patient files and medical terms are familiar. The work samples below cover the office side: cleaning weekly clinic reports, counting visits, checking a purchase and a budget, and reviewing a donor email.',
+    `Osama has worked in a trauma bay and an outpatient clinic, and has collected patient records from several Gaza hospitals for research, so registers, patient files and medical terms are familiar. The work samples below cover the office side: ${shown('survey') ? 'a patient survey form in English and Arabic, ' : ''}cleaning weekly clinic reports, counting visits, routing community feedback, checking a purchase and a budget, and reviewing a donor email.`,
   ],
 };
 
@@ -148,7 +149,7 @@ const sample = (id: string, label: string): Proof => ({ href: `work/samples/#${i
 const study = (id: string, label: string): Proof => ({ href: `work/studybuddy/#${id}`, label });
 
 // Every proof link points at real work on this site. A skill with no public evidence has no link.
-export const skills: { area: string; items: Skill[] }[] = [
+const allSkills: { area: string; items: Skill[] }[] = [
   {
     area: 'Data and information management',
     items: [
@@ -156,6 +157,8 @@ export const skills: { area: string; items: Skill[] }[] = [
       { name: 'Data cleaning and quality checks', proof: sample('weekly', 'Weekly reports, cleaned and merged') },
       { name: 'Cross-checking totals and reconciling counts', proof: sample('monthly', 'Monthly visits, counted two ways') },
       { name: 'Data entry rules and validation', proof: sample('register', 'Patient register with entry rules') },
+      { name: 'KoboToolbox forms (XLSForm): skip logic, limits, English and Arabic', proof: sample('survey', 'Patient exit survey') },
+      { name: 'Testing and fixing data-collection forms', proof: sample('screening', 'Nutrition screening form, fixed') },
       { name: 'Survey and enrolment form design', proof: study('design', 'StudyBuddy enrolment') },
       { name: 'SQL (PostgreSQL)', proof: study('indicators', 'StudyBuddy usage indicators') },
       { name: 'Python' },
@@ -167,6 +170,7 @@ export const skills: { area: string; items: Skill[] }[] = [
       { name: 'Indicator design: definition, source and frequency', proof: study('indicators', 'StudyBuddy indicators') },
       { name: 'Programme monitoring and plain reporting of results', proof: study('results', 'StudyBuddy results') },
       { name: 'Acting on participant feedback', proof: study('learning', 'What changed because of the data') },
+      { name: 'Feedback and complaints handling, including PSEA referrals', proof: sample('triage', 'Community feedback, routed') },
       { name: 'Data protection and informed consent', proof: study('protection', 'StudyBuddy consent') },
     ],
   },
@@ -201,6 +205,12 @@ export const skills: { area: string; items: Skill[] }[] = [
     ],
   },
 ];
+
+/** Skills whose proof is a sample still waiting for Osama's word (src/data/pending.ts) stay off this build. */
+export const skills = allSkills.map((g) => ({
+  ...g,
+  items: g.items.filter((i) => !i.proof || !i.proof.href.startsWith('work/samples/#') || shown(i.proof.href.split('#')[1])),
+}));
 
 export const education = [
   {

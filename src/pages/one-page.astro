@@ -1,0 +1,332 @@
+---
+// One A4 page to hand over or attach: who Osama is, the work samples by stage, and a QR code that opens them.
+// scripts/make-pdfs.mjs prints it to public/Osama-Shihada-portfolio.pdf. Not in the menu or in search results.
+import QRCode from 'qrcode';
+import Base from '../layouts/Base.astro';
+import Keep from '../components/Keep.astro';
+import { profile, experience, education, languages, credentials } from '../data/profile';
+import { stages, samples } from '../data/samples.ts';
+import { url } from '../lib';
+
+const root = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
+const bare = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const samplesUrl = `${root}work/samples/`;
+// ?ref=qr lets the visit counter tell a scan of this page apart from other visits (see Base.astro).
+const qr = await QRCode.toString(`${samplesUrl}?ref=qr`, {
+  type: 'svg',
+  margin: 0,
+  errorCorrectionLevel: 'M',
+  color: { dark: '#111c26', light: '#ffffff' },
+});
+const entries = experience.flatMap((g) => g.entries);
+const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
+---
+
+<Base title="One-page summary" description={`${profile.name}, ${profile.title}: a one-page summary with ${samples.length} work samples.`} noindex>
+  <div class="wrap tools no-print">
+    <p>One page to print, attach or hand over. The code opens the work samples.</p>
+    <div class="tool-buttons">
+      <a class="btn primary" href={url('Osama-Shihada-portfolio.pdf')} download>
+        <span>
+          PDF
+          <svg class="to-down" viewBox="0 0 16 16" aria-hidden="true"><path d={down} fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        </span>
+      </a>
+      <a class="btn ghost" href={url('cv/')}><span>Full CV</span></a>
+    </div>
+  </div>
+
+  <article class="one sheet">
+    <header class="o-head">
+      <div>
+        <h1>{profile.name}</h1>
+        <p class="o-role">{profile.title} · {profile.focus}</p>
+        <ul class="o-contact">
+          <li>{profile.location}</li>
+          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a href={profile.linkedin}>{profile.linkedinLabel}</a></li>
+          <li><a href={root}>{bare(root)}</a></li>
+          <li>{profile.availability}</li>
+        </ul>
+      </div>
+      <figure class="qr">
+        <Fragment set:html={qr} />
+        <figcaption>Scan to open the work samples</figcaption>
+      </figure>
+    </header>
+
+    <p class="o-pitch">{profile.pitch}</p>
+
+    <section class="o-work">
+      <h2>{samples.length} work samples on a fictional clinic project</h2>
+      <p class="o-note">
+        Each one opens on the site with its files to download: <a href={samplesUrl}>{bare(samplesUrl)}</a>
+      </p>
+      <ol class="o-stages">
+        {
+          stages.map((st) => (
+            <li>
+              <span class="st-name">{st.name}</span>
+              <ul>
+                {st.items.map((s) => (
+                  <li>
+                    <a href={`${samplesUrl}#${s.id}`}>{s.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="o-note">
+        Also on the site: StudyBuddy AI, a study platform for medical students, with the indicators, results and consent of its early-access
+        programme for 156 students in Gaza (<a href={`${root}work/studybuddy/`}>case study</a>), and two clinical tools
+        (<a href={`${root}work/tools/`}>health tools</a>).
+      </p>
+    </section>
+
+    <div class="o-cols">
+      <section>
+        <h2>Experience</h2>
+        <ul class="o-exp">
+          {
+            entries.map((e) => (
+              <li>
+                <span class="e-role"><Keep text={e.role} /></span>, <span class="e-org"><Keep text={e.org} /></span> <span class="e-when">{e.period}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+      <div>
+        <section>
+          <h2>Education</h2>
+          <ul class="o-list">
+            {
+              education.map((e) => (
+                <li>
+                  <Keep text={`${e.degree}, ${e.org}`} /> <span class="e-when">{e.period}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section>
+          <h2>Languages</h2>
+          <ul class="o-list">
+            {
+              languages.map((l) => (
+                <li>
+                  {l.name}: {l.level}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section>
+          <h2>Certificates</h2>
+          <ul class="o-list">
+            {
+              credentials.map((c) => (
+                <li>
+                  {c.name}
+                  {c.issuer && `, ${c.issuer}`}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 2rem 1.25rem;
+    max-width: calc(210mm + 2 * var(--gutter));
+  }
+  .tools p {
+    margin: 0;
+    color: var(--ink-2);
+    max-width: 52ch;
+  }
+  .tool-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  /* A sheet of paper on screen, white in dark mode too, the way it prints (as the CV). */
+  .one {
+    --surface: #fff;
+    --line: #d5dde2;
+    --ink: #17222c;
+    --ink-2: #33414d;
+    --ink-3: #4f5d68;
+    --heading: #111c26;
+    --teal: #24386b;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    max-width: 210mm;
+    margin: 0 auto 4rem;
+    padding: 13mm 15mm 12mm;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .one a {
+    color: var(--teal);
+  }
+  .o-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding-bottom: 0.8rem;
+    border-bottom: 1.5px solid var(--teal);
+  }
+  h1 {
+    font-size: 2.3rem;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--heading);
+  }
+  .o-role {
+    margin: 0.4rem 0 0.5rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .o-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+  }
+  .o-contact a {
+    color: inherit;
+  }
+  .qr {
+    flex: none;
+    width: 27mm;
+    margin: 0;
+    text-align: center;
+  }
+  .qr :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .qr figcaption {
+    margin-top: 0.3rem;
+    font-size: 0.7rem;
+    line-height: 1.25;
+    color: var(--ink-3);
+  }
+  .o-pitch {
+    margin: 0.8rem 0 0;
+    max-width: none;
+  }
+  section {
+    margin-top: 0.85rem;
+  }
+  h2 {
+    font-size: 1rem;
+    color: var(--heading);
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 0.4rem;
+  }
+  .o-note {
+    margin: 0 0 0.45rem;
+    color: var(--ink-2);
+    font-size: 0.86rem;
+  }
+  .o-stages {
+    list-style: none;
+    margin: 0 0 0.5rem;
+    padding: 0;
+  }
+  .o-stages > li {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 0 1rem;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .st-name {
+    font-family: var(--type);
+    color: var(--heading);
+  }
+  .o-stages ul {
+    margin: 0;
+    padding-left: 0.9rem;
+  }
+  .o-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 0 1.6rem;
+  }
+  .o-exp,
+  .o-list {
+    margin: 0;
+    padding-left: 0.9rem;
+  }
+  .o-exp li,
+  .o-list li {
+    margin-bottom: 0.15rem;
+  }
+  .e-role {
+    font-weight: 650;
+  }
+  .e-org {
+    color: var(--ink-2);
+  }
+  .e-when {
+    color: var(--ink-3);
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 720px) {
+    .one {
+      padding: 1.25rem 1.1rem;
+      margin-inline: var(--gutter);
+    }
+    .o-head {
+      flex-direction: column;
+    }
+    .o-stages > li,
+    .o-cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    .one {
+      max-width: none;
+      margin: 0;
+      box-shadow: none;
+      padding: 12mm 14mm 0;
+      font-size: 8.8pt;
+      line-height: 1.36;
+    }
+    .o-head {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+</style>

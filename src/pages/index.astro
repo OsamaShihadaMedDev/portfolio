@@ -19,6 +19,7 @@ import { samples } from '../data/samples.ts';
 import { funnel } from '../data/studybuddy';
 import { tools } from '../data/tools';
 import { url } from '../lib';
+import { shown } from '../data/pending.ts';
 
 const home = (Astro.site?.toString() ?? '').replace(/\/$/, '') + url('');
 const hasPhoto = Object.keys(import.meta.glob('../assets/photo.{jpg,jpeg,png,webp}')).length > 0;
@@ -40,6 +41,7 @@ const jsonld = {
 };
 
 const unaided = samples.filter((s) => s.made === 'Osama’s own work.').length;
+const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen'];
 
 // The three main pieces of work, NGO office work first: it is what Osama is applying for.
 const directory = [
@@ -90,7 +92,7 @@ const arrow = 'M3 8h9M8.5 4l4 4-4 4';
 const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
 ---
 
-<Base title={profile.name} jsonld={jsonld}>
+<Base title={profile.name} jsonld={jsonld} alternate={shown('ar') ? { en: '', ar: 'ar/' } : undefined}>
   <header class="hero" aria-label="Introduction">
     <div class="wrap hero-grid" data-photo={hasPhoto ? '' : undefined}>
       <div class="hero-main">
@@ -106,7 +108,7 @@ const down = 'M8 2.5v9M4 7.5l4 4 4-4M3 14h10';
             </span>
           </a>
           <a class="btn ghost" href={url('cv/')}><span>Open CV</span></a>
-          <span class="pencil cta-note" aria-hidden="true">eight tasks, each with its file</span>
+          <span class="pencil cta-note" aria-hidden="true">{words[samples.length] ?? samples.length} tasks, each with its file</span>
         </div>
       </div>
 
